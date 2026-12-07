@@ -1,0 +1,42 @@
+<link rel="stylesheet" href="{{ '/assets/css/spotify-playlists.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div class="spotify-playlists">
+{% for key in page.playlists %}
+  {% assign playlist = site.data.spotify_playlists[key] %}
+  <section class="spotify-playlist" aria-labelledby="spotify-{{ key }}">
+    <div class="spotify-playlist-head">
+      <a href="{{ playlist.url | escape }}" aria-label="在 Spotify 打开 {{ playlist.name | escape }}">
+        <img src="{{ playlist.cover | escape }}" alt="" width="300" height="300" loading="lazy" decoding="async">
+      </a>
+      <div>
+        <h2 id="spotify-{{ key }}">{{ playlist.name | escape }}</h2>
+        <p>{{ playlist.description | escape }}</p>
+        <a href="{{ playlist.url | escape }}">在 Spotify 打开 {% include studio/icon.html name='external' %}</a>
+      </div>
+    </div>
+    <details class="spotify-tracks">
+      <summary>曲目列表<span>{{ playlist.tracks.size }} 首</span></summary>
+      <div class="spotify-track-scroll" role="region" tabindex="0" aria-label="{{ playlist.name | escape }} 曲目">
+        <table data-spotify-tracks aria-label="{{ playlist.name | escape }}">
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-track-sort disabled>歌曲名<span aria-hidden="true">↕</span></button></th>
+              <th scope="col"><button type="button" data-track-sort disabled>艺人／乐队<span aria-hidden="true">↕</span></button></th>
+              <th scope="col"><button type="button" data-track-sort disabled>专辑<span aria-hidden="true">↕</span></button></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for track in playlist.tracks %}
+            <tr>
+              <td><a href="{{ track.url | escape }}">{{ track.name | escape }}</a></td>
+              <td>{{ track.artists | default: '—' | escape }}</td>
+              <td>{{ track.album | default: '—' | escape }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+{% endfor %}
+</div>
+<script src="{{ '/assets/js/spotify-playlists.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

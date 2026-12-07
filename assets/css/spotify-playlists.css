@@ -1,0 +1,118 @@
+.spotify-playlists {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 32px;
+}
+.spotify-playlist {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.spotify-playlist-head {
+  display: grid;
+  grid-template-columns: clamp(72px, 15vw, 112px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+}
+.prose .spotify-playlist-head img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  background: var(--soft);
+}
+.prose .spotify-playlist-head h2 {
+  margin: 0;
+  font-size: clamp(17px, 3vw, 23px);
+  line-height: 1.4;
+}
+.prose .spotify-playlist-head p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.spotify-playlist-head a {
+  font-size: 13px;
+}
+.spotify-playlist-head a .icon {
+  vertical-align: middle;
+}
+.spotify-tracks {
+  border-top: 1px solid var(--line);
+}
+.spotify-tracks summary {
+  padding: 8px 16px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.spotify-tracks summary span {
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.spotify-track-scroll {
+  max-height: min(58vh, 480px);
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 12px 12px;
+}
+.prose .spotify-track-scroll table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  line-height: 1.55;
+}
+.prose .spotify-track-scroll :is(th, td) {
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+}
+.prose .spotify-track-scroll th {
+  position: sticky;
+  top: 0;
+}
+.spotify-track-scroll th:first-child { width: 38%; }
+.spotify-track-scroll th:nth-child(2) { width: 29%; }
+.spotify-track-scroll td {
+  color: var(--muted);
+}
+.spotify-track-scroll th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+}
+.spotify-track-scroll th[aria-sort] button,
+.spotify-track-scroll th button:not(:disabled):hover {
+  color: var(--green);
+}
+.spotify-track-scroll th button span {
+  flex: none;
+}
+.spotify-track-scroll th button:disabled span {
+  display: none;
+}
+@media (max-width: 540px) {
+  .spotify-playlist-head {
+    gap: 12px;
+    padding: 12px;
+  }
+  .prose .spotify-track-scroll :is(th, td) {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+}
