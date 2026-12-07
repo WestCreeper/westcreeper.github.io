@@ -6,10 +6,15 @@
   const list = dialog.querySelector("[data-save-list]"),
     status = dialog.querySelector("[data-save-status]");
   const fileInput = dialog.querySelector("[data-save-file]"),
-    exportButton = dialog.querySelector("[data-save-export]");
+    exportButton = dialog.querySelector("[data-save-export]"),
+    downloads = dialog.querySelector("[data-save-downloads]");
   const applyButton = dialog.querySelector("[data-save-apply]"),
     cancelButton = dialog.querySelector("[data-save-cancel-import]");
   const swf = new URL(shell.dataset.swf, document.baseURI);
+  const gameId = shell.dataset.gameId;
+  const maxEncodedSize = 6 * 1024 * 1024;
+  const maxBackupSize = 8 * 1024 * 1024;
+  const maxEntries = 256;
   const moviePath = swf.pathname.replace(/^\/|\/$/g, "");
   // Ruffle 0.6.0 uses host/localPath/name (root scope has two slashes).
   // Only accept this SWF's exact scope or an ancestor scope with a single name
@@ -39,61 +44,203 @@
       return name && (!name.includes("/") || name.startsWith("#"));
     });
   };
-  const validSOL = (value) => {
-    if (typeof value !== "string" || value.length > 6 * 1024 * 1024)
-      return false;
+  function solHeader(bytes) {
+    if (bytes.length < 22 || bytes.length > maxEncodedSize * 3 / 4) return null;
+    const signature = [84, 67, 83, 79, 0, 4, 0, 0, 0, 0];
+    if (
+      bytes[0] !== 0 ||
+      bytes[1] !== 191 ||
+      !signature.every((value, i) => bytes[6 + i] === value)
+    ) return null;
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const nameEnd = 18 + view.getUint16(16);
+    if (nameEnd + 4 > bytes.length || ![0, 3].includes(view.getUint32(nameEnd))) return null;
     try {
-      const bytes = atob(value);
-      return (
-        bytes.length >= 16 &&
-        bytes.charCodeAt(0) === 0 &&
-        bytes.charCodeAt(1) === 191 &&
-        bytes.slice(6, 10) === "TCSO" &&
-        [0, 4, 0, 0, 0, 0].every((n, i) => bytes.charCodeAt(10 + i) === n)
+      return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+        bytes.subarray(18, nameEnd),
       );
     } catch {
-      return false;
+      return null;
     }
-  };
+  }
+  function decodeSOL(value) {
+    if (typeof value !== "string" || value.length > maxEncodedSize) return null;
+    try {
+      const binary = atob(value);
+      if (!binary.startsWith("\x00\xbf") || binary.slice(6, 16) !== "TCSO\x00\x04\x00\x00\x00\x00") return null;
+      return binary;
+    } catch {
+      return null;
+    }
+  }
+  const byteArray = (binary) => Uint8Array.from(binary, (char) => char.charCodeAt(0));
+  function encodeSOL(bytes) {
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(binary);
+  }
+  function saveFilename(key, nameInFile) {
+    const scope = scopeOf(key);
+    const slot = key.slice(scope.prefix.length);
+    const portable = encodeURIComponent(slot).replace(
+      /[~!'()*]/g,
+      (char) => "%" + char.charCodeAt(0).toString(16),
+    );
+    // A SOL header holds only the final name segment. The filename preserves
+    // the archive and storage location for restoration on another device.
+    const name = `wc-sol~${gameId}~${scopes.indexOf(scope)}~${portable}.sol`;
+    return slot.split("/").at(-1) === nameInFile && name.length <= 230
+      ? name
+      : `${gameId}-save.sol`;
+  }
+  function downloadSOL(entry) {
+    const binary = decodeSOL(entry.data);
+    if (!binary) return;
+    const bytes = byteArray(binary);
+    const url = URL.createObjectURL(
+      new Blob([bytes], { type: "application/octet-stream" }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = saveFilename(entry.key, solHeader(bytes));
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+  function importSOL(filename, bytes, name) {
+    const tagged = filename.match(
+      /^wc-sol~([^~]+)~(\d+)~([^~]+?)(?: \(\d+\))?\.sol$/i,
+    );
+    const data = encodeSOL(bytes);
+    if (tagged) {
+      if (tagged[1] !== gameId) throw new Error("这份 .sol 是从其他游戏页面导出的。");
+      let slot;
+      try {
+        slot = decodeURIComponent(tagged[3]);
+      } catch {
+        throw new Error("存档文件名中的位置信息无效。");
+      }
+      const scope = scopes[Number(tagged[2])];
+      const key = scope ? scope.prefix + slot : null;
+      if (!scope || scopeOf(key) !== scope || slot.split("/").at(-1) !== name) {
+        throw new Error("文件名与内置存档名称或当前游戏位置不匹配。");
+      }
+      return { key, data };
+    }
+    if (!name || name.includes("/") || !scopeOf(scopes[0].prefix + name)) {
+      throw new Error("此 .sol 的内置存档名称无法映射到当前游戏。");
+    }
+    const existing = Object.keys(localStorage).filter(
+      (key) => scopeOf(key) && key.split("/").at(-1) === name && decodeSOL(localStorage.getItem(key)),
+    );
+    const choices = [...new Set([...existing, ...scopes.map(({ prefix }) => prefix + name)])];
+    return {
+      key: existing.length > 1 ? null : existing[0] || choices[0],
+      data,
+      choices,
+      name,
+    };
+  }
+  function legacyEntries(value) {
+    if (value?.format !== "westcreeper-flash-save" || value.version !== 1 || value.game !== gameId) {
+      throw new Error("请选择本站为当前游戏导出的 JSON 备份。");
+    }
+    if (!Array.isArray(value.entries) || !value.entries.length || value.entries.length > maxEntries) {
+      throw new Error("备份中的存档列表无效。");
+    }
+    const keys = new Set();
+    for (const entry of value.entries) {
+      if (!entry || !scopeOf(entry.key) || !decodeSOL(entry.data) || keys.has(entry.key)) {
+        throw new Error("备份包含无效、重复或不属于当前游戏位置的条目，未修改任何存档。");
+      }
+      keys.add(entry.key);
+    }
+    return value.entries;
+  }
   let rows = [],
     importing = false,
+    reading = false,
     pausedPlayer = null,
     resumeOnClose = false,
     readVersion = 0;
   const selected = () =>
     rows.filter(
-      (_, i) => list.querySelector(`[data-save-index="${i}"]`)?.checked,
+      (entry, i) => entry.key && list.querySelector(`[data-save-index="${i}"]`)?.checked,
     );
+  const clearDownloads = () => {
+    downloads.replaceChildren();
+    downloads.hidden = true;
+  };
   const updateButtons = () => {
-    exportButton.disabled = importing || !selected().length;
-    applyButton.disabled = !selected().length;
+    const empty = reading || !selected().length;
+    exportButton.disabled = importing || empty;
+    applyButton.disabled = empty;
   };
   const render = (entries, isImport) => {
     rows = entries;
     importing = isImport;
     list.replaceChildren();
+    clearDownloads();
     entries.forEach((entry, index) => {
-      const scope = scopeOf(entry.key);
+      const item = document.createElement("div");
       const label = document.createElement("label");
       label.className = "save-row";
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
       checkbox.dataset.saveIndex = index;
-      checkbox.checked = !scope.shared;
       const text = document.createElement("span"),
         title = document.createElement("strong"),
         detail = document.createElement("small");
-      title.textContent = entry.key.slice(scope.prefix.length);
-      detail.textContent = `${scope.shared ? "共享位置 · 请核对归属" : "当前游戏专属位置"} · ${Math.ceil((entry.data.length * 3) / 4 / 1024)} KB · ${entry.key}`;
+      function showDestination() {
+        const scope = scopeOf(entry.key);
+        checkbox.disabled = !scope;
+        checkbox.checked = Boolean(scope && !scope.shared);
+        title.textContent = scope ? entry.key.slice(scope.prefix.length) : entry.name;
+        const place = !scope
+          ? "请选择恢复位置"
+          : scope.shared ? "共享位置 · 请核对归属" : "当前游戏专属位置";
+        detail.textContent = `${place} · ${Math.ceil((entry.data.length * 3) / 4 / 1024)} KB${entry.key ? ` · ${entry.key}` : ""}`;
+      }
+      showDestination();
       text.append(title, detail);
       label.append(checkbox, text);
-      list.append(label);
+      item.append(label);
+      if (entry.choices?.length > 1) {
+        const destination = document.createElement("label");
+        destination.className = "save-destination";
+        destination.textContent = "恢复位置";
+        const picker = document.createElement("select");
+        if (!entry.key) {
+          const empty = document.createElement("option");
+          empty.value = "";
+          empty.textContent = "请选择";
+          picker.append(empty);
+        }
+        for (const key of entry.choices) {
+          const option = document.createElement("option");
+          option.value = key;
+          option.textContent = `${scopeOf(key).shared ? "共享" : "游戏专属"} · ${key}`;
+          picker.append(option);
+        }
+        picker.value = entry.key ?? "";
+        picker.addEventListener("change", () => {
+          entry.key = picker.value || null;
+          showDestination();
+          updateButtons();
+        });
+        destination.append(picker);
+        item.append(destination);
+      }
+      list.append(item);
     });
     applyButton.hidden = cancelButton.hidden = !isImport;
     status.textContent = entries.length
       ? isImport
         ? "已读取备份，请核对并选择需要恢复的条目。"
-        : "选择要带走的存档，然后导出备份。"
+        : "选择要备份的存档，然后导出 .sol。"
       : "未发现当前游戏专属或共享位置的存档。请先在游戏内保存，再打开这里。";
     updateButtons();
   };
@@ -102,14 +249,17 @@
       const entries = Object.keys(localStorage)
         .filter((key) => scopeOf(key))
         .map((key) => ({ key, data: localStorage.getItem(key) }))
-        .filter((entry) => validSOL(entry.data));
+        .filter((entry) => decodeSOL(entry.data));
       render(entries, false);
     } catch {
       render([], false);
       status.textContent = "浏览器阻止了存储访问，无法读取或恢复游戏存档。";
     }
   };
-  list.addEventListener("change", updateButtons);
+  list.addEventListener("change", () => {
+    clearDownloads();
+    updateButtons();
+  });
   shell.querySelector("[data-player-saves]").addEventListener("click", () => {
     pausedPlayer = shell.querySelector("ruffle-player");
     resumeOnClose = false;
@@ -128,6 +278,7 @@
     .addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
     readVersion++;
+    reading = false;
     if (resumeOnClose && pausedPlayer?.isConnected) {
       try {
         pausedPlayer.ruffle().resume();
@@ -138,76 +289,67 @@
     pausedPlayer = null;
     resumeOnClose = false;
     fileInput.value = "";
+    clearDownloads();
   });
   cancelButton.addEventListener("click", () => {
     readVersion++;
+    reading = false;
     fileInput.value = "";
     refresh();
   });
   exportButton.addEventListener("click", () => {
     const entries = selected();
-    if (!entries.length) return;
-    const payload = {
-      format: "westcreeper-flash-save",
-      version: 1,
-      game: shell.dataset.gameId,
-      swf: swf.href,
-      exportedAt: new Date().toISOString(),
-      entries,
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: "application/json",
-    });
-    if (blob.size > 8 * 1024 * 1024 || entries.length > 256) {
-      status.textContent =
-        "选中的存档过多，请分批导出（每份最多 8 MB、256 条）。";
+    if (reading || importing || !entries.length) return;
+    clearDownloads();
+    if (entries.length === 1) {
+      downloadSOL(entries[0]);
+      status.textContent = "已生成原始 .sol 存档。";
       return;
     }
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${shell.dataset.gameId}-save-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-    status.textContent = `已生成 ${entries.length} 条存档的备份，请保管好下载文件。`;
+    for (const entry of entries) {
+      const scope = scopeOf(entry.key);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = `${entry.key.slice(scope.prefix.length)}.sol${scope.shared ? "（共享）" : ""}`;
+      button.title = entry.key;
+      button.addEventListener("click", () => downloadSOL(entry));
+      downloads.append(button);
+    }
+    downloads.hidden = false;
+    status.textContent = `选中了 ${entries.length} 条存档，点击对应文件逐个下载。`;
   });
   fileInput.addEventListener("change", async () => {
-    const file = fileInput.files[0],
-      version = ++readVersion;
-    if (!file) return;
+    const files = Array.from(fileInput.files);
+    if (!files.length) return;
+    const version = ++readVersion;
+    reading = true;
+    clearDownloads();
+    status.textContent = "正在读取存档…";
+    updateButtons();
     try {
-      if (file.size > 8 * 1024 * 1024)
-        throw new Error("备份超过 8 MB，无法导入。");
-      const data = JSON.parse(await file.text());
-      if (version !== readVersion || !dialog.open) return;
       if (
-        data?.format !== "westcreeper-flash-save" ||
-        data.version !== 1 ||
-        data.game !== shell.dataset.gameId
-      )
-        throw new Error("请选择本站为当前游戏导出的存档备份。");
-      if (
-        !Array.isArray(data.entries) ||
-        !data.entries.length ||
-        data.entries.length > 256
-      )
-        throw new Error("备份中的存档列表无效。");
-      const keys = new Set();
-      for (const entry of data.entries) {
-        if (
-          !entry ||
-          !scopeOf(entry.key) ||
-          !validSOL(entry.data) ||
-          keys.has(entry.key)
-        )
-          throw new Error(
-            "备份包含无效、重复或不属于当前游戏位置的条目，未修改任何存档。",
-          );
-        keys.add(entry.key);
+        files.length > maxEntries ||
+        files.reduce((total, file) => total + file.size, 0) > maxBackupSize
+      ) {
+        throw new Error("每批最多导入 256 个文件、合计 8 MB。");
       }
-      render(data.entries, true);
+      const entries = [];
+      for (const file of files) {
+        const buffer = new Uint8Array(await file.arrayBuffer());
+        if (version !== readVersion || !dialog.open) return;
+        const name = solHeader(buffer);
+        if (name !== null) entries.push(importSOL(file.name, buffer, name));
+        else {
+          if ((buffer[0] === 0 && buffer[1] === 191) || /\.sol$/i.test(file.name)) {
+            throw new Error("无法读取这份 .sol，或该文件超过浏览器存档大小限制。");
+          }
+          if (files.length !== 1) {
+            throw new Error("请单独导入旧版 JSON 备份，或一次选择多个 .sol。");
+          }
+          entries.push(...legacyEntries(JSON.parse(new TextDecoder().decode(buffer))));
+        }
+      }
+      render(entries, true);
     } catch (error) {
       if (version !== readVersion) return;
       refresh();
@@ -216,12 +358,20 @@
           ? "文件不是有效的 JSON 备份，未修改任何存档。"
           : error.message;
     } finally {
-      fileInput.value = "";
+      if (version === readVersion) {
+        reading = false;
+        fileInput.value = "";
+        updateButtons();
+      }
     }
   });
   applyButton.addEventListener("click", () => {
     const entries = selected();
-    if (!importing || !entries.length) return;
+    if (reading || !importing || !entries.length) return;
+    if (new Set(entries.map((entry) => entry.key)).size !== entries.length) {
+      status.textContent = "多份存档选中了同一恢复位置，请只选一份或调整恢复位置。";
+      return;
+    }
     const shared = entries.some((entry) => scopeOf(entry.key).shared);
     if (
       !confirm(

@@ -4,7 +4,8 @@
   <p class="save-warning">共享位置中的存档可能属于同域名下其他游戏，默认不选中。请核对名称再选择；导入会覆盖选中条目。操作前请关闭其他正在运行本站游戏的标签页。</p>
   <div class="save-list" data-save-list></div>
   <p data-save-status role="status" aria-live="polite"></p>
-  <footer><button type="button" data-save-export>{% include studio/icon.html name='download' %}导出选中存档</button><label class="save-file-label">{% include studio/icon.html name='upload' %}选择本站存档备份<input type="file" accept=".json,application/json" data-save-file></label><button type="button" data-save-apply hidden>确认导入选中存档</button><button type="button" data-save-cancel-import hidden>取消导入</button></footer>
-  <p>备份文件仅在本机处理，不会上传服务器。支持本站同一游戏、相同资源地址的 JSON 备份，可在其他设备导入。收藏、浏览记录和网站设置不包含在游戏存档中。导入后点击「开始游戏」重新读取进度；不同游戏版本可能不兼容。</p>
+  <footer><button type="button" data-save-export>{% include studio/icon.html name='download' %}导出选中的 .sol</button><label class="save-file-label">{% include studio/icon.html name='upload' %}导入 .sol 或旧版 JSON<input type="file" accept=".sol,.json,application/json" multiple data-save-file></label><button type="button" data-save-apply hidden>确认导入选中存档</button><button type="button" data-save-cancel-import hidden>取消导入</button></footer>
+  <div class="save-downloads" data-save-downloads hidden></div>
+  <p>每条存档导出为一个原始 <code>.sol</code> 文件，可用本站<a href="{{ '/resources/sol-editor/' | relative_url }}">存档编辑器</a>打开。保留下载时的文件名，可在其他设备上恢复到对应位置。存档在浏览器本地处理。导入后点击「开始游戏」读取进度；不同游戏版本可能不兼容。</p>
 </dialog>
-<script src="{{ '/assets/js/game-saves.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/game-saves.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

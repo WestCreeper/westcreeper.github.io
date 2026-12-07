@@ -31,7 +31,7 @@ class Element {
   querySelector(selector) {
     const index = selector.match(/data-save-index="(\d+)"/);
     return index
-      ? this.children[Number(index[1])]?.children[0]
+      ? this.children[Number(index[1])]?.children[0]?.children[0]
       : this.nodes?.[selector] || null;
   }
   showModal() {
@@ -75,6 +75,8 @@ const base = {
   Event,
   structuredClone,
   atob,
+  btoa,
+  TextDecoder,
   setTimeout: () => 0,
 };
 function library(localStorage = storage()) {
@@ -112,6 +114,7 @@ function saves(initial = {}) {
     "apply",
     "cancel-import",
     "close",
+    "downloads",
   ];
   dialog.nodes = Object.fromEntries(
     selectors.map((s) => [`[data-save-${s}]`, new Element()]),
@@ -151,7 +154,13 @@ function saves(initial = {}) {
   });
   const load = async (data) => {
     const text = typeof data === "string" ? data : JSON.stringify(data);
-    nodes.file.files = [{ size: text.length, text: async () => text }];
+    await loadFiles([{ name: "backup.json", bytes: Buffer.from(text) }]);
+  };
+  const loadFiles = async (files) => {
+    nodes.file.files = files.map(({ name, bytes }) => ({
+      name, size: bytes.length,
+      arrayBuffer: async () => Uint8Array.from(bytes).buffer,
+    }));
     await nodes.file.emit("change");
   };
   return {
@@ -162,18 +171,27 @@ function saves(initial = {}) {
     localStorage,
     payload,
     load,
-    download: () => blob,
+    loadFiles,
+    checkbox: (i) => nodes.list.children[i].children[0].children[0],
+    download: () => ({ blob, filename: document.body.children.at(-1).download }),
     confirm: (value) => {
       accepted = value;
     },
   };
 }
-// Header-compatible SOL fixtures. Runtime decoding is verified separately in a real game.
-const sol = (suffix) =>
-  Buffer.concat([
+function sol(value, name = "progress", version = 0) {
+  const utfName = Buffer.from(name);
+  const utfValue = Buffer.from(value);
+  const payload = version === 3
+    ? Buffer.concat([Buffer.from([3, 118, 6, utfValue.length * 2 + 1]), utfValue, Buffer.of(0)])
+    : Buffer.concat([Buffer.from([0, 1, 118, 2, 0, utfValue.length]), utfValue, Buffer.of(0)]);
+  const bytes = Buffer.concat([
     Buffer.from([0, 191, 0, 0, 0, 0, 84, 67, 83, 79, 0, 4, 0, 0, 0, 0]),
-    Buffer.from(suffix),
-  ]).toString("base64");
+    Buffer.from([0, utfName.length]), utfName, Buffer.from([0, 0, 0, version]), payload,
+  ]);
+  bytes.writeUInt32BE(bytes.length - 6, 2);
+  return bytes.toString("base64");
+}
 (async () => {
   const l = library();
   const button = { dataset: { favorite: "dadnme" } };
@@ -216,21 +234,32 @@ const sol = (suffix) =>
   const own = "games.example/games/test.swf/progress";
   const second = "games.example/games/test.swf/achievements";
   const shared = "games.example//common";
+  const nested = "games.example//" + "#folder/存档";
   const sibling = "games.example/games/other.swf/progress";
   const s = saves({
     [own]: sol("old"),
-    [shared]: sol("shared"),
+    [shared]: sol("shared", "common"),
     [sibling]: sol("other"),
     "wc-theme": "dark",
   });
   await s.open.emit("click");
   assert.equal(s.nodes.list.children.length, 2);
-  assert.equal(s.nodes.list.children[0].children[0].checked, true);
-  assert.equal(s.nodes.list.children[1].children[0].checked, false);
+  assert.equal(s.checkbox(0).checked, true);
+  assert.equal(s.checkbox(1).checked, false);
   await s.nodes.export.emit("click");
-  const exported = JSON.parse(await s.download().text());
-  assert.equal(exported.entries.length, 1);
-  assert.equal(exported.entries[0].key, own);
+  const { blob, filename } = s.download();
+  const exported = await blob.arrayBuffer();
+  assert.equal(blob.type, "application/octet-stream");
+  assert.equal(filename, "wc-sol~test-game~0~progress.sol");
+  assert.deepEqual(Buffer.from(exported), Buffer.from(sol("old"), "base64"));
+  const { parseSol } = await import("../assets/js/sol-format.mjs");
+  assert.equal(parseSol(new Uint8Array(exported)).roots[0].value, "old");
+  s.checkbox(1).checked = true;
+  await s.nodes.export.emit("click");
+  assert.equal(s.nodes.downloads.children.length, 2);
+  await s.nodes.downloads.children[1].emit("click");
+  assert.equal(s.download().filename, "wc-sol~test-game~2~common.sol");
+  assert.deepEqual(Buffer.from(await s.download().blob.arrayBuffer()), Buffer.from(sol("shared", "common"), "base64"));
   const before = JSON.stringify(s.localStorage);
   for (const entries of [
     [{ key: sibling, data: sol("bad") }],
@@ -283,9 +312,41 @@ const sol = (suffix) =>
   assert.match(s.nodes.status.textContent, /撤回/);
   const fresh = saves();
   await fresh.open.emit("click");
-  await fresh.load(exported);
+  await fresh.loadFiles([{ name: filename, bytes: Buffer.from(exported) }]);
   await fresh.nodes.apply.emit("click");
   assert.equal(fresh.localStorage[own], sol("old"));
+  const amf3 = sol("进度", "存档", 3);
+  const complex = saves({ [nested]: amf3 });
+  await complex.open.emit("click");
+  complex.checkbox(0).checked = true;
+  await complex.nodes.export.emit("click");
+  const nestedExport = complex.download();
+  const nestedBytes = Buffer.from(await nestedExport.blob.arrayBuffer());
+  assert.deepEqual(nestedBytes, Buffer.from(amf3, "base64"));
+  assert.equal(parseSol(nestedBytes).roots[0].value, "进度");
+  await fresh.loadFiles([{ name: nestedExport.filename.replace(".sol", " (1).sol"), bytes: nestedBytes }]);
+  assert.equal(fresh.checkbox(0).checked, false);
+  fresh.checkbox(0).checked = true;
+  await fresh.nodes.apply.emit("click");
+  assert.equal(fresh.localStorage[nested], amf3);
+  await fresh.loadFiles([{ name: filename.replace("test-game", "another-game"), bytes: Buffer.from(exported) }]);
+  assert.match(fresh.nodes.status.textContent, /其他游戏/);
+  await fresh.loadFiles([{ name: "broken.sol", bytes: Buffer.from(exported).subarray(0, 20) }]);
+  assert.match(fresh.nodes.status.textContent, /无法读取/);
+  await fresh.loadFiles([
+    { name: "desktop.sol", bytes: Buffer.from(sol("desktop"), "base64") },
+    { name: "achievements.sol", bytes: Buffer.from(sol("second", "achievements"), "base64") },
+  ]);
+  await fresh.nodes.apply.emit("click");
+  assert.equal(fresh.localStorage[own], sol("desktop"));
+  assert.equal(fresh.localStorage[second], sol("second", "achievements"));
+  await fresh.loadFiles([
+    { name: "desktop.sol", bytes: Buffer.from(sol("desktop"), "base64") },
+    { name: filename, bytes: Buffer.from(exported) },
+  ]);
+  await fresh.nodes.apply.emit("click");
+  assert.match(fresh.nodes.status.textContent, /同一恢复位置/);
+  assert.equal(fresh.localStorage[own], sol("desktop"));
   console.log(
     "PASS: favorites persistence, recent deduplication/limit, cross-tab sync, corrupted/blocked storage, SOL scope isolation, shared opt-in, export/import round-trip, new-browser restore, invalid payload rejection, cancellation, destroy-before-write and quota rollback.",
   );
