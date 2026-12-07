@@ -1,5 +1,28 @@
 {% assign post = include.post %}
-<article class="post-row" {% if include.filterable %}data-filter-item data-category="{{ post.tags | join: '|' | escape }}" data-search="{{ post.title | escape }} {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 300 | escape }}"{% endif %}>
-  <a class="post-art post-art--{{ forloop.index | modulo: 4 }}" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><span>{{ post.tags | first | default: '随笔' }}</span>{% include studio/icon.html name='book' %}<b>{{ post.date | date: '%Y' }}</b></a>
-  <div class="post-row-content"><div class="post-meta"><span>{{ post.tags | first | default: '随笔' }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time></div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 105 }}</p><a class="read-link" href="{{ post.url | relative_url }}" aria-label="阅读：{{ post.title | escape }}">继续阅读 <span aria-hidden="true">{% include studio/icon.html name='external' %}</span></a></div>
+{% capture post_intro %}{% include studio/post-excerpt.html body=post.content fallback=post.excerpt length=105 %}{% endcapture %}
+{% if include.filterable %}{% capture post_search_intro %}{% include studio/post-excerpt.html body=post.content fallback=post.excerpt length=300 %}{% endcapture %}{% endif %}
+{%- assign post_cover = '' -%}
+{%- assign images = post.content | split: '<img ' -%}
+{%- for image in images offset: 1 -%}
+  {%- assign attributes = image | split: '>' | first | prepend: ' ' -%}
+  {%- if attributes contains ' src="' -%}
+    {%- assign post_cover = attributes | split: ' src="' | last | split: '"' | first -%}
+  {%- elsif attributes contains " src='" -%}
+    {%- assign post_cover = attributes | split: " src='" | last | split: "'" | first -%}
+  {%- endif -%}
+  {%- if post_cover != '' -%}{%- break -%}{%- endif -%}
+{%- endfor %}
+{% assign cover_prefix = post_cover | slice: 0, 2 %}
+{% assign cover_start = post_cover | slice: 0 %}
+{% if post_cover != '' and cover_prefix != '//' and cover_start != '/' and post_cover contains ':' %}
+  {% assign cover_url = post_cover %}
+{% elsif cover_prefix == '//' or cover_start == '/' %}
+  {% assign cover_url = post_cover %}
+{% elsif post_cover != '' %}
+  {% assign post_directory = post.url | split: '/' | last %}
+  {% assign cover_url = post.url | remove: post_directory | append: post_cover | relative_url %}
+{% endif %}
+<article class="post-row" {% if include.filterable %}data-filter-item data-category="{{ post.tags | join: '|' | escape }}" data-search="{{ post.title | escape }} {{ post_search_intro | escape_once }}"{% endif %}>
+  <a class="post-art post-art--{{ forloop.index | modulo: 4 }}" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><span>{{ post.tags | first | default: '随笔' }}</span>{% include studio/icon.html name='book' %}<b>{{ post.date | date: '%Y' }}</b>{% if post_cover != '' %}<img src="{{ cover_url | escape_once }}" class="post-art-image" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">{% endif %}</a>
+  <div class="post-row-content"><div class="post-meta"><span>{{ post.tags | first | default: '随笔' }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time></div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>{% if post_intro != '' %}<p>{{ post_intro | escape_once }}</p>{% endif %}<a class="read-link" href="{{ post.url | relative_url }}" aria-label="阅读：{{ post.title | escape }}">继续阅读 <span aria-hidden="true">{% include studio/icon.html name='external' %}</span></a></div>
 </article>

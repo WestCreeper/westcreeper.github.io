@@ -2,7 +2,7 @@
 layout: article
 title: Steam 上有哪些 Flash 游戏？
 tags: [漫谈Flash]
-description: 按类型整理 Steam 上的 Flash 游戏、经典合集和续作，附中文译名、发售状态与商店链接。
+steam_store_dialog: true
 ---
 
 《森林冰火人》《黄金矿工》《战火英雄》这些当年在浏览器里玩的游戏，现在也能在 Steam 找到。想找回某一部旧作，可以用页面查找搜中文名或英文名。像《亨利火柴人》这样收在一张商店页面里的系列，也可以从合集找回当年的某一关。
@@ -13,341 +13,343 @@ description: 按类型整理 Steam 上的 Flash 游戏、经典合集和续作�
 
 中文栏优先采用商店名称，也保留常用的网页名或民间译名。译名只用于查找，游戏内支持哪些语言以商店页面为准。「待发售」按 2026 年 12 月 7 日的商店状态标注。
 
+每款游戏旁边的「信息盒」按钮可打开 Steam 商店信息。清单有 **208 个条目**附了 Flash 原作或系列早期作品的发布页。合集按作品列链接，后来的续作会标明前作。链接通向网页，部分原站现在通过 Ruffle 播放，能否直接运行以发布页为准。
+
 {% include studio/steam-widget.html app_id="1981820" title="战火英雄" %}
 
 {% include studio/steam-widget.html app_id="1089980" title="亨利火柴人重制合集" %}
 
 ## 经典合集与原作重制
 
-| Steam 商店 | 中文名 / 常用译名 |
-| --- | --- |
-| [The Henry Stickmin Collection](https://store.steampowered.com/app/1089980/?l=schinese) | 亨利火柴人重制合集 |
-| [The Fancy Pants Adventures: Classic Pack](https://store.steampowered.com/app/1668460/?l=schinese) | 花裤小子历险记（经典合集） |
-| [Commando Collection](https://store.steampowered.com/app/3059010/?l=schinese) | 二战前线合集 |
-| [Crazy Flasher Series 2021](https://store.steampowered.com/app/1540150/?l=schinese) | 闪客快打单机版合集2021 |
-| [Chaos Faction Legacy Collection](https://store.steampowered.com/app/3038340/?l=schinese) | 混乱大格斗传承合集（混沌格斗） |
-| [Crush the Castle Legacy Collection](https://store.steampowered.com/app/1838970/?l=schinese) | 摧毁城堡传承合集（粉碎城堡） |
-| [Decision Legacy Collection](https://store.steampowered.com/app/3015510/?l=schinese) | 死亡之城（Decision 系列合集） |
-| [The Last Stand Legacy Collection](https://store.steampowered.com/app/1615100/?l=schinese) | 最后的战役传承合集 |
-| [The Elephant Collection](https://store.steampowered.com/app/2274110/?l=schinese) | 蓝象合集（踩背象合集） |
-| [The Bart Bonte collection](https://store.steampowered.com/app/1574910/?l=schinese) | — |
-| [Berzerk Flashback](https://store.steampowered.com/app/1505700/?l=schinese) | — |
-| [Ninja Kiwi Archive](https://store.steampowered.com/app/1275350/?l=schinese) | — |
-| [Sushi Cat Legacy Collection](https://store.steampowered.com/app/3620940/?l=schinese) | 寿司猫传承合集 |
-| [Warfare Legacy Collection](https://store.steampowered.com/app/2745870/?l=schinese) | — |
-| [Warfare 1776](https://store.steampowered.com/app/4746630/?l=schinese)（待发售） | — |
-| [Shift Legacy Collection](https://store.steampowered.com/app/2764830/?l=schinese) | — |
-| [Epic War Collection](https://store.steampowered.com/app/1860580/?l=schinese)（待发售） | 史诗战争（合集） |
-| [Castaway Collection](https://store.steampowered.com/app/5171490/?l=schinese)（待发售） | — |
-| [William and Sly: Classic Collection](https://store.steampowered.com/app/2684790/?l=schinese) | 威廉与斯莱（经典合集） |
-| [The SeethingSwarm Collection](https://store.steampowered.com/app/4105670/?l=schinese) | — |
-| [Terry's Other Games](https://store.steampowered.com/app/2824580/?l=schinese) | 特里的其他游戏合集 |
-| [Eggys Games Flash Collection](https://store.steampowered.com/app/1002520/?l=schinese) | — |
-| [Sonny Legacy Collection](https://store.steampowered.com/app/2757720/?l=schinese) | — |
-| [Storm The House Collection](https://store.steampowered.com/app/4037530/?l=schinese)（待发售） | — |
-| [Perfect Balance Collection](https://store.steampowered.com/app/1878850/?l=schinese) | — |
-| [Imperfect Balance Collection](https://store.steampowered.com/app/5305250/?l=schinese) | — |
-| [Sift Heads Legendary Pack](https://store.steampowered.com/app/2962620/?l=schinese) | 火柴人杀手（合集） |
-| [The Basement Collection](https://store.steampowered.com/app/214790/?l=schinese) | 地下室合集 |
-| [Douchebag: Ultimate Bro Pack](https://store.steampowered.com/app/3701300/?l=schinese) | — |
-| [Johnny Rocketfingers Complete Game Collection!](https://store.steampowered.com/app/2429760/?l=schinese) | — |
-| [Undefined Game Pack](https://store.steampowered.com/app/2957890/?l=schinese) | — |
-| [Fantastic Contraption Classic 1 & 2](https://store.steampowered.com/app/1363690/?l=schinese) | — |
-| [Four Second Forever](https://store.steampowered.com/app/2828930/?l=schinese) | — |
-| [Elephant Rave 2](https://store.steampowered.com/app/950230/?l=schinese) | — |
-| [Captain Forever Trilogy](https://store.steampowered.com/app/758930/?l=schinese) | — |
+| Steam 商店 | 中文名 / 常用译名 | Flash 原作 |
+| --- | --- | --- |
+| [The Henry Stickmin Collection](https://store.steampowered.com/app/1089980/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1089980" aria-label="查看 The Henry Stickmin Collection 的 Steam 信息盒" hidden>信息盒</button> | 亨利火柴人重制合集 | [Breaking the Bank · Newgrounds](https://www.newgrounds.com/portal/view/457209)、[Escaping the Prison · Newgrounds](https://www.newgrounds.com/portal/view/533001)、[Stealing the Diamond · Newgrounds](https://www.newgrounds.com/portal/view/574241)、[Infiltrating the Airship · Newgrounds](https://www.newgrounds.com/portal/view/618518)、[Fleeing the Complex · Newgrounds](https://www.newgrounds.com/portal/view/665992) |
+| [The Fancy Pants Adventures: Classic Pack](https://store.steampowered.com/app/1668460/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1668460" aria-label="查看 The Fancy Pants Adventures: Classic Pack 的 Steam 信息盒" hidden>信息盒</button> | 花裤小子历险记（经典合集） | [World 1 · Armor Games](https://armorgames.com/play/301/fancy-pants-adventures)、[World 2 · Armor Games](https://armorgames.com/play/553/the-fancy-pants-adventure-world-2)、[World 3 · Newgrounds](https://www.newgrounds.com/portal/view/593275)、[Fancy Snowboarding · Newgrounds](https://www.newgrounds.com/portal/view/651931) |
+| [Commando Collection](https://store.steampowered.com/app/3059010/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3059010" aria-label="查看 Commando Collection 的 Steam 信息盒" hidden>信息盒</button> | 二战前线合集 | [初代 · Armor Games](https://armorgames.com/play/141/commando)、[2代 · Armor Games](https://armorgames.com/play/1238/commando-2)、[3代 · Armor Games](https://armorgames.com/play/1239/commando-3) |
+| [Crazy Flasher Series 2021](https://store.steampowered.com/app/1540150/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1540150" aria-label="查看 Crazy Flasher Series 2021 的 Steam 信息盒" hidden>信息盒</button> | 闪客快打单机版合集2021 | [3代 · Armor Games](https://armorgames.com/play/163/crazy-flasher-3)、[4代 · Armor Games](https://armorgames.com/play/13/crazy-flasher-4) |
+| [Chaos Faction Legacy Collection](https://store.steampowered.com/app/3038340/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3038340" aria-label="查看 Chaos Faction Legacy Collection 的 Steam 信息盒" hidden>信息盒</button> | 混乱大格斗传承合集（混沌格斗） | [初代 · Armor Games](https://armorgames.com/play/219/chaos-faction)、[2代 · Armor Games](https://armorgames.com/play/5645/chaos-faction-2) |
+| [Crush the Castle Legacy Collection](https://store.steampowered.com/app/1838970/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1838970" aria-label="查看 Crush the Castle Legacy Collection 的 Steam 信息盒" hidden>信息盒</button> | 摧毁城堡传承合集（粉碎城堡） | [初代 · Armor Games](https://armorgames.com/play/3614/crush-the-castle)、[2代 · Armor Games](https://armorgames.com/play/6137/crush-the-castle-2)、[Players Pack · Armor Games](https://armorgames.com/play/4552/crush-the-castle-players-pack) |
+| [Decision Legacy Collection](https://store.steampowered.com/app/3015510/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3015510" aria-label="查看 Decision Legacy Collection 的 Steam 信息盒" hidden>信息盒</button> | 死亡之城（Decision 系列合集） | [初代 · Armor Games](https://armorgames.com/play/12983/decision)、[2代 · Armor Games](https://armorgames.com/play/13701/decision-2)、[3代 · Armor Games](https://armorgames.com/play/16123/decision-3) |
+| [The Last Stand Legacy Collection](https://store.steampowered.com/app/1615100/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1615100" aria-label="查看 The Last Stand Legacy Collection 的 Steam 信息盒" hidden>信息盒</button> | 最后的战役传承合集 | [初代 · Armor Games](https://armorgames.com/play/269/the-last-stand)、[2代 · Armor Games](https://armorgames.com/play/1443/the-last-stand-2)、[Union City · Armor Games](https://armorgames.com/play/12009/the-last-stand-union-city) |
+| [The Elephant Collection](https://store.steampowered.com/app/2274110/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2274110" aria-label="查看 The Elephant Collection 的 Steam 信息盒" hidden>信息盒</button> | 蓝象合集（踩背象合集） | [Achievement Unlocked · Armor Games](https://armorgames.com/play/2893/achievement-unlocked)、[This Is the Only Level · Armor Games](https://armorgames.com/play/4309/this-is-the-only-level)、[Run Elephant Run · Armor Games](https://armorgames.com/play/3102/run-elephant-run)、[Obey the Game · Armor Games](https://armorgames.com/play/4987/obey-the-game)、[Elephant Rave · Armor Games](https://armorgames.com/play/1719/elephant-rave)、[Elephant Quest · Armor Games](https://armorgames.com/play/10606/elephant-quest) |
+| [The Bart Bonte collection](https://store.steampowered.com/app/1574910/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1574910" aria-label="查看 The Bart Bonte collection 的 Steam 信息盒" hidden>信息盒</button> | — | [Factory Balls 2 · Armor Games](https://armorgames.com/play/2632/factory-balls-2)、[Factory Balls 3 · Armor Games](https://armorgames.com/play/5325/factory-balls-3)、[Factory Balls 4 · Armor Games](https://armorgames.com/play/12361/factory-balls-4) |
+| [Berzerk Flashback](https://store.steampowered.com/app/1505700/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1505700" aria-label="查看 Berzerk Flashback 的 Steam 信息盒" hidden>信息盒</button> | — | [Homerun in Berzerk Land · Newgrounds](https://www.newgrounds.com/portal/view/533358)、[Berzerk Ball · Newgrounds](https://www.newgrounds.com/portal/view/556904) |
+| [Ninja Kiwi Archive](https://store.steampowered.com/app/1275350/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1275350" aria-label="查看 Ninja Kiwi Archive 的 Steam 信息盒" hidden>信息盒</button> | — | [Bloons · Armor Games](https://armorgames.com/play/793/bloons)、[Bloons TD 5 · Armor Games](https://armorgames.com/play/17839/bloons-td-5) |
+| [Sushi Cat Legacy Collection](https://store.steampowered.com/app/3620940/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3620940" aria-label="查看 Sushi Cat Legacy Collection 的 Steam 信息盒" hidden>信息盒</button> | 寿司猫传承合集 | [初代 · Armor Games](https://armorgames.com/play/5379/sushi-cat)、[The Honeymoon · Armor Games](https://armorgames.com/play/6301/sushi-cat-the-honeymoon)、[2代 · Armor Games](https://armorgames.com/play/13815/sushi-cat-2-the-great-purrade) |
+| [Warfare Legacy Collection](https://store.steampowered.com/app/2745870/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2745870" aria-label="查看 Warfare Legacy Collection 的 Steam 信息盒" hidden>信息盒</button> | — | [1917 · Armor Games](https://armorgames.com/play/2267/warfare-1917)、[1944 · Armor Games](https://armorgames.com/play/4071/warfare-1944) |
+| [Warfare 1776](https://store.steampowered.com/app/4746630/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="4746630" aria-label="查看 Warfare 1776 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Shift Legacy Collection](https://store.steampowered.com/app/2764830/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2764830" aria-label="查看 Shift Legacy Collection 的 Steam 信息盒" hidden>信息盒</button> | — | [初代 · Armor Games](https://armorgames.com/play/751/shift)、[2代 · Armor Games](https://armorgames.com/play/964/shift-2)、[3代 · Armor Games](https://armorgames.com/play/1846/shift-3)、[4代 · Armor Games](https://armorgames.com/play/3810/shift-4) |
+| [Epic War Collection](https://store.steampowered.com/app/1860580/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="1860580" aria-label="查看 Epic War Collection 的 Steam 信息盒" hidden>信息盒</button> | 史诗战争（合集） | [初代 · Armor Games](https://armorgames.com/play/2084/epic-war)、[2代 · Armor Games](https://armorgames.com/play/2988/epic-war-2)、[3代 · Armor Games](https://armorgames.com/play/4409/epic-war-3)、[4代 · Armor Games](https://armorgames.com/play/6432/epic-war-4)、[5代 · Armor Games](https://armorgames.com/play/12518/epic-war-5) |
+| [Castaway Collection](https://store.steampowered.com/app/5171490/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="5171490" aria-label="查看 Castaway Collection 的 Steam 信息盒" hidden>信息盒</button> | — | [初代 · Armor Games](https://armorgames.com/play/5885/castaway)、[2代 · Armor Games](https://armorgames.com/play/11261/castaway-2) |
+| [William and Sly: Classic Collection](https://store.steampowered.com/app/2684790/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2684790" aria-label="查看 William and Sly: Classic Collection 的 Steam 信息盒" hidden>信息盒</button> | 威廉与斯莱（经典合集） | [2代 · Armor Games](https://armorgames.com/play/12754/william-and-sly-2)、[初代 · Newgrounds](https://www.newgrounds.com/portal/view/503833) |
+| [The SeethingSwarm Collection](https://store.steampowered.com/app/4105670/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="4105670" aria-label="查看 The SeethingSwarm Collection 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Terry's Other Games](https://store.steampowered.com/app/2824580/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2824580" aria-label="查看 Terry&#x27;s Other Games 的 Steam 信息盒" hidden>信息盒</button> | 特里的其他游戏合集 | [Don’t Look Back 原作发布页 · 官网](https://distractionware.com/blog/2009/03/dont-look-back/) |
+| [Eggys Games Flash Collection](https://store.steampowered.com/app/1002520/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1002520" aria-label="查看 Eggys Games Flash Collection 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Sonny Legacy Collection](https://store.steampowered.com/app/2757720/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2757720" aria-label="查看 Sonny Legacy Collection 的 Steam 信息盒" hidden>信息盒</button> | — | [初代 · Armor Games](https://armorgames.com/play/505/sonny)、[2代 · Armor Games](https://armorgames.com/play/2900/sonny-2) |
+| [Storm The House Collection](https://store.steampowered.com/app/4037530/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="4037530" aria-label="查看 Storm The House Collection 的 Steam 信息盒" hidden>信息盒</button> | — | [初代 · Armor Games](https://armorgames.com/play/347/storm-the-house)、[2代 · Armor Games](https://armorgames.com/play/348/storm-the-house-2) |
+| [Perfect Balance Collection](https://store.steampowered.com/app/1878850/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1878850" aria-label="查看 Perfect Balance Collection 的 Steam 信息盒" hidden>信息盒</button> | — | [初代 · Armor Games](https://armorgames.com/play/3082/perfect-balance)、[2代 · Armor Games](https://armorgames.com/play/5029/perfect-balance-2)、[3代 · Armor Games](https://armorgames.com/play/6346/perfect-balance-3)、[Playground · Armor Games](https://armorgames.com/play/3389/perfect-balance-playground) |
+| [Imperfect Balance Collection](https://store.steampowered.com/app/5305250/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="5305250" aria-label="查看 Imperfect Balance Collection 的 Steam 信息盒" hidden>信息盒</button> | — | [初代 · Armor Games](https://armorgames.com/play/5646/imperfect-balance)、[2代 · Armor Games](https://armorgames.com/play/10324/imperfect-balance-2)、[3代 · Newgrounds](https://www.newgrounds.com/portal/view/585520) |
+| [Sift Heads Legendary Pack](https://store.steampowered.com/app/2962620/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2962620" aria-label="查看 Sift Heads Legendary Pack 的 Steam 信息盒" hidden>信息盒</button> | 火柴人杀手（合集） | [初代 · Armor Games](https://armorgames.com/play/1410/sift-heads)、[4代 · Armor Games](https://armorgames.com/play/2406/sift-heads-4) |
+| [The Basement Collection](https://store.steampowered.com/app/214790/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="214790" aria-label="查看 The Basement Collection 的 Steam 信息盒" hidden>信息盒</button> | 地下室合集 | [Achievement Unlocked · Armor Games](https://armorgames.com/play/2893/achievement-unlocked)、[Aether · Newgrounds](https://www.newgrounds.com/portal/view/459147) |
+| [Douchebag: Ultimate Bro Pack](https://store.steampowered.com/app/3701300/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3701300" aria-label="查看 Douchebag: Ultimate Bro Pack 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Johnny Rocketfingers Complete Game Collection!](https://store.steampowered.com/app/2429760/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2429760" aria-label="查看 Johnny Rocketfingers Complete Game Collection! 的 Steam 信息盒" hidden>信息盒</button> | — | [初代 · Newgrounds](https://www.newgrounds.com/portal/view/78995)、[2代 · Newgrounds](https://www.newgrounds.com/portal/view/310635) |
+| [Undefined Game Pack](https://store.steampowered.com/app/2957890/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2957890" aria-label="查看 Undefined Game Pack 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Fantastic Contraption Classic 1 & 2](https://store.steampowered.com/app/1363690/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1363690" aria-label="查看 Fantastic Contraption Classic 1 &amp; 2 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Four Second Forever](https://store.steampowered.com/app/2828930/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2828930" aria-label="查看 Four Second Forever 的 Steam 信息盒" hidden>信息盒</button> | — | [Fury · Armor Games](https://armorgames.com/play/44/four-second-fury)、[Frenzy · Armor Games](https://armorgames.com/play/14/four-second-frenzy)、[Firestorm · Armor Games](https://armorgames.com/play/777/four-second-firestorm) |
+| [Elephant Rave 2](https://store.steampowered.com/app/950230/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="950230" aria-label="查看 Elephant Rave 2 的 Steam 信息盒" hidden>信息盒</button> | — | [前作 Elephant Rave · Armor Games](https://armorgames.com/play/1719/elephant-rave) |
+| [Captain Forever Trilogy](https://store.steampowered.com/app/758930/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="758930" aria-label="查看 Captain Forever Trilogy 的 Steam 信息盒" hidden>信息盒</button> | — | — |
 
 ## 动作、射击与平台跳跃
 
-| Steam 商店 | 中文名 / 常用译名 |
-| --- | --- |
-| [Alien Hominid HD](https://store.steampowered.com/app/1285360/?l=schinese) | 外星原人 HD |
-| [Alien Hominid Invasion](https://store.steampowered.com/app/843200/?l=schinese) | 外星原人：入侵 |
-| [Arm of Revenge Re-Edition](https://store.steampowered.com/app/1503630/?l=schinese) | 复仇之臂复刻版 |
-| [Armed with Wings: Rearmed](https://store.steampowered.com/app/340580/?l=schinese) | 武装之翼：重装 |
-| [Canabalt](https://store.steampowered.com/app/358960/?l=schinese) | 屋顶狂奔 |
-| [City Siege: Faction Island](https://store.steampowered.com/app/578590/?l=schinese) | 城市攻防战：派系岛 |
-| [Closure](https://store.steampowered.com/app/72000/?l=schinese) | — |
-| [Crazy Flasher 7 Mercenary Empire(stand-alone Version)](https://store.steampowered.com/app/2402310/?l=schinese) | 闪客快打7佣兵帝国（单机版） |
-| [X Run 3](https://store.steampowered.com/app/2996320/?l=schinese) | 闪客快跑3 |
-| [Dino Run DX](https://store.steampowered.com/app/248330/?l=schinese) | — |
-| [Dino Run 2](https://store.steampowered.com/app/2590330/?l=schinese)（待发售） | — |
-| [Happy Wheels](https://store.steampowered.com/app/4705510/?l=schinese) | 死亡独轮车 |
-| [Hanger World](https://store.steampowered.com/app/484390/?l=schinese) | — |
-| [StrikeForce Kitty](https://store.steampowered.com/app/745330/?l=schinese) | 猫猫突击队 |
-| [Super Fancy Pants Adventure](https://store.steampowered.com/app/668210/?l=schinese) | 超级花裤小子历险记 |
-| [The Fancy Pants Adventures Online](https://store.steampowered.com/app/4503040/?l=schinese)（待发售） | 花裤小子历险记（联机版） |
-| [The Legend of Yan Loong 1+2](https://store.steampowered.com/app/2615380/?l=schinese) | 炎龙传说1+2 |
-| [Strike Force Heroes](https://store.steampowered.com/app/1981820/?l=schinese) | 战火英雄 |
-| [The Legend of Tianding](https://store.steampowered.com/app/1406850/?l=schinese) | 廖添丁：绝代凶贼之末日 |
-| [Superfighters Deluxe](https://store.steampowered.com/app/855860/?l=schinese) | 超级格斗士豪华版 |
-| [Zombotron](https://store.steampowered.com/app/664830/?l=schinese) | 僵尸洞穴 |
-| [Zombotron Re-Boot](https://store.steampowered.com/app/1892580/?l=schinese)（待发售） | 僵尸洞穴（重制版） |
-| [My Friend Pedro](https://store.steampowered.com/app/557340/?l=schinese) | 我的朋友佩德罗 |
-| [MADNESS: Project Nexus](https://store.steampowered.com/app/488860/?l=schinese) | 暴力迪吧：联合计划 |
-| [Intrusion 2](https://store.steampowered.com/app/214970/?l=schinese) | 入侵者2 |
-| [Ricochet Kills: Noir](https://store.steampowered.com/app/596630/?l=schinese) | — |
-| [Sift Heads - Cartels 4](https://store.steampowered.com/app/1931380/?l=schinese) | 火柴人杀手：卡特尔4 |
-| [Sift Heads Cartels](https://store.steampowered.com/app/2910320/?l=schinese) | 火柴人杀手：卡特尔 |
-| [Super House of Dead Ninjas](https://store.steampowered.com/app/224820/?l=schinese) | 超级亡灵忍者之屋 |
-| [Potatoman Seeks the Troof](https://store.steampowered.com/app/328500/?l=schinese) | — |
-| [Super Puzzle Platformer Deluxe](https://store.steampowered.com/app/238530/?l=schinese) | — |
-| [Never Give Up](https://store.steampowered.com/app/609420/?l=schinese) | 永不放弃（绝不放弃） |
-| [Super Chibi Knight](https://store.steampowered.com/app/283080/?l=schinese) | 超级小小骑士 |
-| [Chibi Knight Classic](https://store.steampowered.com/app/4299210/?l=schinese)（待发售） | 小小骑士（经典版） |
-| [Enough Plumbers](https://store.steampowered.com/app/2764160/?l=schinese) | — |
-| [Super Meat Boy](https://store.steampowered.com/app/40800/?l=schinese) | 超级肉食男孩 |
-| [Super Meat Boy Forever](https://store.steampowered.com/app/581660/?l=schinese) | 永远的超级肉食男孩 |
-| [Super Meat Boy 3D](https://store.steampowered.com/app/3288210/?l=schinese) | 超级肉肉男孩 3D |
-| [Thomas Was Alone](https://store.steampowered.com/app/220780/?l=schinese) | 托马斯的孤独 |
-| [VVVVVV](https://store.steampowered.com/app/70300/?l=schinese) | — |
-| [Gunbrick: Reloaded](https://store.steampowered.com/app/1222270/?l=schinese) | 枪砖：重装上阵 |
-| [Twin Shot Deluxe](https://store.steampowered.com/app/3618520/?l=schinese) | 双箭头（又名肥猫天使） |
-| [Super Ninja Miner](https://store.steampowered.com/app/1872110/?l=schinese) | 超级忍者矿工 |
-| [ShellShock Live](https://store.steampowered.com/app/326460/?l=schinese) | 弹壳之地 |
-| [Deadswitch 3](https://store.steampowered.com/app/1131080/?l=schinese) | — |
-| [Deadswitch Combat](https://store.steampowered.com/app/3408170/?l=schinese) | — |
-| [SAS: Zombie Assault 4](https://store.steampowered.com/app/678800/?l=schinese) | SAS：僵尸突击4 |
-| [Arsenal Online](https://store.steampowered.com/app/2641740/?l=schinese) | — |
-| [Tequila Zombies 3](https://store.steampowered.com/app/599880/?l=schinese) | — |
-| [Mutant Fighting Cup 2](https://store.steampowered.com/app/561450/?l=schinese) | 变异汪星人2 |
-| [Mighty Knight Legacy](https://store.steampowered.com/app/2676990/?l=schinese)（待发售） | — |
-| [Avalanche 2: Super Avalanche](https://store.steampowered.com/app/351250/?l=schinese) | — |
-| [Earn to Die 2](https://store.steampowered.com/app/431590/?l=schinese) | 战车撞僵尸2（死亡战车2） |
-| [Neon Rider Classic](https://store.steampowered.com/app/2757770/?l=schinese) | 霓虹骑士 |
-| [Dungeon Rampage Remastered](https://store.steampowered.com/app/3053950/?l=schinese) | — |
-| [Alien Splatter Redux](https://store.steampowered.com/app/673300/?l=schinese) | — |
-| [Gamma Bros](https://store.steampowered.com/app/436470/?l=schinese) | — |
-| [LUFTRAUSERS](https://store.steampowered.com/app/233150/?l=schinese) | — |
-| [No Time To Explain Remastered](https://store.steampowered.com/app/368730/?l=schinese) | — |
-| [Vertical Drop Heroes HD](https://store.steampowered.com/app/311480/?l=schinese) | — |
-| [Vox Populi Vox Dei 2](https://store.steampowered.com/app/345120/?l=schinese) | — |
-| [BOXHEAD:Immortal](https://store.steampowered.com/app/2795640/?l=schinese) | 僵尸危机：不朽 |
-| [Endless War: Defense](https://store.steampowered.com/app/4559160/?l=schinese) | — |
-| [Endless War](https://store.steampowered.com/app/3648480/?l=schinese)（待发售） | — |
-| [The Binding of Isaac](https://store.steampowered.com/app/113200/?l=schinese) | 以撒的结合 |
-| [The Binding of Isaac: Rebirth](https://store.steampowered.com/app/250900/?l=schinese) | 以撒的结合：重生 |
-| [The Last Stand: Aftermath](https://store.steampowered.com/app/1266840/?l=schinese) | 最后的战役：劫后余生 |
-| [Decision: Red Daze](https://store.steampowered.com/app/1621760/?l=schinese) | 生死抉择：血霾 |
-| [Whack the Serial Killer 20 Ways plus Neighbour, Burglars...](https://store.steampowered.com/app/764990/?l=schinese) | — |
-| [Deadly 30](https://store.steampowered.com/app/264730/?l=schinese) | 死亡30 |
-| [Westerado: Double Barreled](https://store.steampowered.com/app/275200/?l=schinese) | — |
+| Steam 商店 | 中文名 / 常用译名 | Flash 原作 |
+| --- | --- | --- |
+| [Alien Hominid HD](https://store.steampowered.com/app/1285360/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1285360" aria-label="查看 Alien Hominid HD 的 Steam 信息盒" hidden>信息盒</button> | 外星原人 HD | [原作 · Newgrounds](https://www.newgrounds.com/portal/view/59593) |
+| [Alien Hominid Invasion](https://store.steampowered.com/app/843200/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="843200" aria-label="查看 Alien Hominid Invasion 的 Steam 信息盒" hidden>信息盒</button> | 外星原人：入侵 | [系列初代 · Newgrounds](https://www.newgrounds.com/portal/view/59593) |
+| [Arm of Revenge Re-Edition](https://store.steampowered.com/app/1503630/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1503630" aria-label="查看 Arm of Revenge Re-Edition 的 Steam 信息盒" hidden>信息盒</button> | 复仇之臂复刻版 | [Armor Games](https://armorgames.com/play/10871/arm-of-revenge) |
+| [Armed with Wings: Rearmed](https://store.steampowered.com/app/340580/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="340580" aria-label="查看 Armed with Wings: Rearmed 的 Steam 信息盒" hidden>信息盒</button> | 武装之翼：重装 | [Armor Games](https://armorgames.com/play/1408/armed-with-wings) |
+| [Canabalt](https://store.steampowered.com/app/358960/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="358960" aria-label="查看 Canabalt 的 Steam 信息盒" hidden>信息盒</button> | 屋顶狂奔 | [Armor Games](https://armorgames.com/play/4457/canabalt) |
+| [City Siege: Faction Island](https://store.steampowered.com/app/578590/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="578590" aria-label="查看 City Siege: Faction Island 的 Steam 信息盒" hidden>信息盒</button> | 城市攻防战：派系岛 | [系列初代 · Armor Games](https://armorgames.com/play/7574/city-siege) |
+| [Closure](https://store.steampowered.com/app/72000/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="72000" aria-label="查看 Closure 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/3101/closure) |
+| [Crazy Flasher 7 Mercenary Empire(stand-alone Version)](https://store.steampowered.com/app/2402310/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2402310" aria-label="查看 Crazy Flasher 7 Mercenary Empire(stand-alone Version) 的 Steam 信息盒" hidden>信息盒</button> | 闪客快打7佣兵帝国（单机版） | — |
+| [X Run 3](https://store.steampowered.com/app/2996320/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2996320" aria-label="查看 X Run 3 的 Steam 信息盒" hidden>信息盒</button> | 闪客快跑3 | — |
+| [Dino Run DX](https://store.steampowered.com/app/248330/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="248330" aria-label="查看 Dino Run DX 的 Steam 信息盒" hidden>信息盒</button> | — | [原作 · Newgrounds](https://www.newgrounds.com/portal/view/443828) |
+| [Dino Run 2](https://store.steampowered.com/app/2590330/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="2590330" aria-label="查看 Dino Run 2 的 Steam 信息盒" hidden>信息盒</button> | — | [系列初代 · Newgrounds](https://www.newgrounds.com/portal/view/443828) |
+| [Happy Wheels](https://store.steampowered.com/app/4705510/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="4705510" aria-label="查看 Happy Wheels 的 Steam 信息盒" hidden>信息盒</button> | 死亡独轮车 | — |
+| [Hanger World](https://store.steampowered.com/app/484390/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="484390" aria-label="查看 Hanger World 的 Steam 信息盒" hidden>信息盒</button> | — | [前作 Hanger 2 · Armor Games](https://armorgames.com/play/12505/hanger-2) |
+| [StrikeForce Kitty](https://store.steampowered.com/app/745330/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="745330" aria-label="查看 StrikeForce Kitty 的 Steam 信息盒" hidden>信息盒</button> | 猫猫突击队 | [Armor Games](https://armorgames.com/play/16008/strikeforce-kitty) |
+| [Super Fancy Pants Adventure](https://store.steampowered.com/app/668210/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="668210" aria-label="查看 Super Fancy Pants Adventure 的 Steam 信息盒" hidden>信息盒</button> | 超级花裤小子历险记 | [系列初代 · Armor Games](https://armorgames.com/play/301/fancy-pants-adventures) |
+| [The Fancy Pants Adventures Online](https://store.steampowered.com/app/4503040/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="4503040" aria-label="查看 The Fancy Pants Adventures Online 的 Steam 信息盒" hidden>信息盒</button> | 花裤小子历险记（联机版） | [World 1 · Armor Games](https://armorgames.com/play/301/fancy-pants-adventures)、[World 2 · Armor Games](https://armorgames.com/play/553/the-fancy-pants-adventure-world-2) |
+| [The Legend of Yan Loong 1+2](https://store.steampowered.com/app/2615380/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2615380" aria-label="查看 The Legend of Yan Loong 1+2 的 Steam 信息盒" hidden>信息盒</button> | 炎龙传说1+2 | — |
+| [Strike Force Heroes](https://store.steampowered.com/app/1981820/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1981820" aria-label="查看 Strike Force Heroes 的 Steam 信息盒" hidden>信息盒</button> | 战火英雄 | [Armor Games](https://armorgames.com/play/13367/strike-force-heroes) |
+| [The Legend of Tianding](https://store.steampowered.com/app/1406850/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1406850" aria-label="查看 The Legend of Tianding 的 Steam 信息盒" hidden>信息盒</button> | 廖添丁：绝代凶贼之末日 | — |
+| [Superfighters Deluxe](https://store.steampowered.com/app/855860/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="855860" aria-label="查看 Superfighters Deluxe 的 Steam 信息盒" hidden>信息盒</button> | 超级格斗士豪华版 | [系列初代 · Newgrounds](https://www.newgrounds.com/portal/view/575163) |
+| [Zombotron](https://store.steampowered.com/app/664830/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="664830" aria-label="查看 Zombotron 的 Steam 信息盒" hidden>信息盒</button> | 僵尸洞穴 | [Armor Games](https://armorgames.com/play/12000/zombotron) |
+| [Zombotron Re-Boot](https://store.steampowered.com/app/1892580/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="1892580" aria-label="查看 Zombotron Re-Boot 的 Steam 信息盒" hidden>信息盒</button> | 僵尸洞穴（重制版） | [Armor Games](https://armorgames.com/play/12000/zombotron) |
+| [My Friend Pedro](https://store.steampowered.com/app/557340/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="557340" aria-label="查看 My Friend Pedro 的 Steam 信息盒" hidden>信息盒</button> | 我的朋友佩德罗 | [Armor Games](https://armorgames.com/play/15980/my-friend-pedro) |
+| [MADNESS: Project Nexus](https://store.steampowered.com/app/488860/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="488860" aria-label="查看 MADNESS: Project Nexus 的 Steam 信息盒" hidden>信息盒</button> | 暴力迪吧：联合计划 | [前作 Project Nexus Classic · Newgrounds](https://www.newgrounds.com/portal/view/592473) |
+| [Intrusion 2](https://store.steampowered.com/app/214970/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="214970" aria-label="查看 Intrusion 2 的 Steam 信息盒" hidden>信息盒</button> | 入侵者2 | [系列初代 · Newgrounds](https://www.newgrounds.com/portal/view/451373) |
+| [Ricochet Kills: Noir](https://store.steampowered.com/app/596630/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="596630" aria-label="查看 Ricochet Kills: Noir 的 Steam 信息盒" hidden>信息盒</button> | — | [前作 Ricochet Kills 2 · Armor Games](https://armorgames.com/play/6373/ricochet-kills-2) |
+| [Sift Heads - Cartels 4](https://store.steampowered.com/app/1931380/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1931380" aria-label="查看 Sift Heads - Cartels 4 的 Steam 信息盒" hidden>信息盒</button> | 火柴人杀手：卡特尔4 | [早期章节 Act 1 · Newgrounds](https://www.newgrounds.com/portal/view/621873) |
+| [Sift Heads Cartels](https://store.steampowered.com/app/2910320/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2910320" aria-label="查看 Sift Heads Cartels 的 Steam 信息盒" hidden>信息盒</button> | 火柴人杀手：卡特尔 | [Act 1 · Newgrounds](https://www.newgrounds.com/portal/view/621873)、[Act 2 · Newgrounds](https://www.newgrounds.com/portal/view/625728) |
+| [Super House of Dead Ninjas](https://store.steampowered.com/app/224820/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="224820" aria-label="查看 Super House of Dead Ninjas 的 Steam 信息盒" hidden>信息盒</button> | 超级亡灵忍者之屋 | — |
+| [Potatoman Seeks the Troof](https://store.steampowered.com/app/328500/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="328500" aria-label="查看 Potatoman Seeks the Troof 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Super Puzzle Platformer Deluxe](https://store.steampowered.com/app/238530/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="238530" aria-label="查看 Super Puzzle Platformer Deluxe 的 Steam 信息盒" hidden>信息盒</button> | — | [原作 · Newgrounds](https://www.newgrounds.com/portal/view/572770) |
+| [Never Give Up](https://store.steampowered.com/app/609420/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="609420" aria-label="查看 Never Give Up 的 Steam 信息盒" hidden>信息盒</button> | 永不放弃（绝不放弃） | [Give Up · Armor Games](https://armorgames.com/play/13662/give-up)、[Give Up 2 · Armor Games](https://armorgames.com/play/17649/give-up-2) |
+| [Super Chibi Knight](https://store.steampowered.com/app/283080/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="283080" aria-label="查看 Super Chibi Knight 的 Steam 信息盒" hidden>信息盒</button> | 超级小小骑士 | [前作 Chibi Knight · Armor Games](https://armorgames.com/play/5249/chibi-knight) |
+| [Chibi Knight Classic](https://store.steampowered.com/app/4299210/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="4299210" aria-label="查看 Chibi Knight Classic 的 Steam 信息盒" hidden>信息盒</button> | 小小骑士（经典版） | [Armor Games](https://armorgames.com/play/5249/chibi-knight) |
+| [Enough Plumbers](https://store.steampowered.com/app/2764160/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2764160" aria-label="查看 Enough Plumbers 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/5788/enough-plumbers) |
+| [Super Meat Boy](https://store.steampowered.com/app/40800/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="40800" aria-label="查看 Super Meat Boy 的 Steam 信息盒" hidden>信息盒</button> | 超级肉食男孩 | [Armor Games](https://armorgames.com/play/2388/meat-boy) |
+| [Super Meat Boy Forever](https://store.steampowered.com/app/581660/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="581660" aria-label="查看 Super Meat Boy Forever 的 Steam 信息盒" hidden>信息盒</button> | 永远的超级肉食男孩 | [系列初代 Meat Boy · Armor Games](https://armorgames.com/play/2388/meat-boy) |
+| [Super Meat Boy 3D](https://store.steampowered.com/app/3288210/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3288210" aria-label="查看 Super Meat Boy 3D 的 Steam 信息盒" hidden>信息盒</button> | 超级肉肉男孩 3D | [系列初代 Meat Boy · Armor Games](https://armorgames.com/play/2388/meat-boy) |
+| [Thomas Was Alone](https://store.steampowered.com/app/220780/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="220780" aria-label="查看 Thomas Was Alone 的 Steam 信息盒" hidden>信息盒</button> | 托马斯的孤独 | — |
+| [VVVVVV](https://store.steampowered.com/app/70300/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="70300" aria-label="查看 VVVVVV 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Gunbrick: Reloaded](https://store.steampowered.com/app/1222270/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1222270" aria-label="查看 Gunbrick: Reloaded 的 Steam 信息盒" hidden>信息盒</button> | 枪砖：重装上阵 | [原作 · 官网](https://www.nitrome.com/games/gunbrick/) |
+| [Twin Shot Deluxe](https://store.steampowered.com/app/3618520/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3618520" aria-label="查看 Twin Shot Deluxe 的 Steam 信息盒" hidden>信息盒</button> | 双箭头（又名肥猫天使） | [初代 · 官网](https://www.nitrome.com/games/twinshot/)、[2代 · 官网](https://www.nitrome.com/games/twinshot2/) |
+| [Super Ninja Miner](https://store.steampowered.com/app/1872110/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1872110" aria-label="查看 Super Ninja Miner 的 Steam 信息盒" hidden>信息盒</button> | 超级忍者矿工 | [Armor Games](https://armorgames.com/play/15529/ninja-miner) |
+| [ShellShock Live](https://store.steampowered.com/app/326460/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="326460" aria-label="查看 ShellShock Live 的 Steam 信息盒" hidden>信息盒</button> | 弹壳之地 | — |
+| [Deadswitch 3](https://store.steampowered.com/app/1131080/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1131080" aria-label="查看 Deadswitch 3 的 Steam 信息盒" hidden>信息盒</button> | — | [前作 Deadswitch 2 · Armor Games](https://armorgames.com/play/14803/deadswitch-2) |
+| [Deadswitch Combat](https://store.steampowered.com/app/3408170/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3408170" aria-label="查看 Deadswitch Combat 的 Steam 信息盒" hidden>信息盒</button> | — | [前作 Deadswitch 2 · Armor Games](https://armorgames.com/play/14803/deadswitch-2) |
+| [SAS: Zombie Assault 4](https://store.steampowered.com/app/678800/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="678800" aria-label="查看 SAS: Zombie Assault 4 的 Steam 信息盒" hidden>信息盒</button> | SAS：僵尸突击4 | [系列初代 · Newgrounds](https://www.newgrounds.com/portal/view/479679)、[3代 · Newgrounds](https://www.newgrounds.com/portal/view/582433) |
+| [Arsenal Online](https://store.steampowered.com/app/2641740/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2641740" aria-label="查看 Arsenal Online 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Tequila Zombies 3](https://store.steampowered.com/app/599880/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="599880" aria-label="查看 Tequila Zombies 3 的 Steam 信息盒" hidden>信息盒</button> | — | [初代 · Armor Games](https://armorgames.com/play/13820/tequila-zombies)、[2代 · Armor Games](https://armorgames.com/play/13821/tequila-zombies-2) |
+| [Mutant Fighting Cup 2](https://store.steampowered.com/app/561450/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="561450" aria-label="查看 Mutant Fighting Cup 2 的 Steam 信息盒" hidden>信息盒</button> | 变异汪星人2 | [系列初代 · Armor Games](https://armorgames.com/play/14425/mutant-fighting-cup) |
+| [Mighty Knight Legacy](https://store.steampowered.com/app/2676990/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="2676990" aria-label="查看 Mighty Knight Legacy 的 Steam 信息盒" hidden>信息盒</button> | — | [初代 · Armor Games](https://armorgames.com/play/15904/mighty-knight) |
+| [Avalanche 2: Super Avalanche](https://store.steampowered.com/app/351250/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="351250" aria-label="查看 Avalanche 2: Super Avalanche 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Earn to Die 2](https://store.steampowered.com/app/431590/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="431590" aria-label="查看 Earn to Die 2 的 Steam 信息盒" hidden>信息盒</button> | 战车撞僵尸2（死亡战车2） | [系列初代 · Armor Games](https://armorgames.com/play/12635/earn-to-die) |
+| [Neon Rider Classic](https://store.steampowered.com/app/2757770/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2757770" aria-label="查看 Neon Rider Classic 的 Steam 信息盒" hidden>信息盒</button> | 霓虹骑士 | [Armor Games](https://armorgames.com/play/5346/neon-rider) |
+| [Dungeon Rampage Remastered](https://store.steampowered.com/app/3053950/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3053950" aria-label="查看 Dungeon Rampage Remastered 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Alien Splatter Redux](https://store.steampowered.com/app/673300/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="673300" aria-label="查看 Alien Splatter Redux 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Gamma Bros](https://store.steampowered.com/app/436470/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="436470" aria-label="查看 Gamma Bros 的 Steam 信息盒" hidden>信息盒</button> | — | [原作 · Newgrounds](https://www.newgrounds.com/portal/view/321068) |
+| [LUFTRAUSERS](https://store.steampowered.com/app/233150/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="233150" aria-label="查看 LUFTRAUSERS 的 Steam 信息盒" hidden>信息盒</button> | — | [原作 Luftrauser · Newgrounds](https://www.newgrounds.com/portal/view/573422) |
+| [No Time To Explain Remastered](https://store.steampowered.com/app/368730/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="368730" aria-label="查看 No Time To Explain Remastered 的 Steam 信息盒" hidden>信息盒</button> | — | [原作 · Newgrounds](https://www.newgrounds.com/portal/view/558562) |
+| [Vertical Drop Heroes HD](https://store.steampowered.com/app/311480/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="311480" aria-label="查看 Vertical Drop Heroes HD 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/6872/vertical-drop-heroes) |
+| [Vox Populi Vox Dei 2](https://store.steampowered.com/app/345120/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="345120" aria-label="查看 Vox Populi Vox Dei 2 的 Steam 信息盒" hidden>信息盒</button> | — | [系列初代 · Armor Games](https://armorgames.com/play/4460/vox-populi-vox-dei-a-werewolf-thriller) |
+| [BOXHEAD:Immortal](https://store.steampowered.com/app/2795640/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2795640" aria-label="查看 BOXHEAD:Immortal 的 Steam 信息盒" hidden>信息盒</button> | 僵尸危机：不朽 | [系列旧作 More Rooms · Armor Games](https://armorgames.com/play/173/boxhead-more-rooms) |
+| [Endless War: Defense](https://store.steampowered.com/app/4559160/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="4559160" aria-label="查看 Endless War: Defense 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/6121/endless-war-defense) |
+| [Endless War](https://store.steampowered.com/app/3648480/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="3648480" aria-label="查看 Endless War 的 Steam 信息盒" hidden>信息盒</button> | — | [Endless War 3 · Armor Games](https://armorgames.com/play/456/endless-war-3) |
+| [The Binding of Isaac](https://store.steampowered.com/app/113200/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="113200" aria-label="查看 The Binding of Isaac 的 Steam 信息盒" hidden>信息盒</button> | 以撒的结合 | — |
+| [The Binding of Isaac: Rebirth](https://store.steampowered.com/app/250900/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="250900" aria-label="查看 The Binding of Isaac: Rebirth 的 Steam 信息盒" hidden>信息盒</button> | 以撒的结合：重生 | — |
+| [The Last Stand: Aftermath](https://store.steampowered.com/app/1266840/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1266840" aria-label="查看 The Last Stand: Aftermath 的 Steam 信息盒" hidden>信息盒</button> | 最后的战役：劫后余生 | [系列初代 · Armor Games](https://armorgames.com/play/269/the-last-stand)、[Union City · Armor Games](https://armorgames.com/play/12009/the-last-stand-union-city) |
+| [Decision: Red Daze](https://store.steampowered.com/app/1621760/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1621760" aria-label="查看 Decision: Red Daze 的 Steam 信息盒" hidden>信息盒</button> | 生死抉择：血霾 | [系列初代 · Armor Games](https://armorgames.com/play/12983/decision) |
+| [Whack the Serial Killer 20 Ways plus Neighbour, Burglars...](https://store.steampowered.com/app/764990/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="764990" aria-label="查看 Whack the Serial Killer 20 Ways plus Neighbour, Burglars... 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Deadly 30](https://store.steampowered.com/app/264730/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="264730" aria-label="查看 Deadly 30 的 Steam 信息盒" hidden>信息盒</button> | 死亡30 | — |
+| [Westerado: Double Barreled](https://store.steampowered.com/app/275200/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="275200" aria-label="查看 Westerado: Double Barreled 的 Steam 信息盒" hidden>信息盒</button> | — | — |
 
 ## 双人合作、益智与休闲
 
-| Steam 商店 | 中文名 / 常用译名 |
-| --- | --- |
-| [Home Sheep Home: Farmageddon Party Edition](https://store.steampowered.com/app/259810/?l=schinese) | 送小羊回家 |
-| [Fireboy & Watergirl 1: The Forest Temple](https://store.steampowered.com/app/5084260/?l=schinese) | 森林冰火人1：森林神庙 |
-| [Fireboy & Watergirl 2: The Light Temple](https://store.steampowered.com/app/5085370/?l=schinese) | 森林冰火人2：光明神殿 |
-| [Fireboy & Watergirl 3: The Ice Temple](https://store.steampowered.com/app/5085500/?l=schinese) | 森林冰火人3：冰雪神殿 |
-| [Fireboy & Watergirl 4: The Crystal Temple](https://store.steampowered.com/app/5085510/?l=schinese) | 森林冰火人4：水晶神庙 |
-| [Fireboy & Watergirl: Elements](https://store.steampowered.com/app/1003480/?l=schinese) | 森林冰火人：元素 |
-| [Fireboy & Watergirl: Fairy Tales](https://store.steampowered.com/app/1781350/?l=schinese) | 森林冰火人：童话 |
-| [Fireboy & Watergirl and Friends](https://store.steampowered.com/app/4401160/?l=schinese) | 冰火人与朋友们 |
-| [Bad Ice Cream Resort](https://store.steampowered.com/app/5346720/?l=schinese)（待发售） | 坏蛋冰淇淋 Resort |
-| [Bad Ice Cream Triple Scoop](https://store.steampowered.com/app/5346730/?l=schinese)（待发售） | 坏冰淇淋（坏蛋冰淇淋合集） |
-| [Snail Bob 2: Tiny Troubles](https://store.steampowered.com/app/349760/?l=schinese) | 蜗牛鲍勃2 |
-| [Wheely](https://store.steampowered.com/app/548330/?l=schinese) | 汽车小镇（小汽车威利） |
-| [Gold Miner:Classic Edition](https://store.steampowered.com/app/3777060/?l=schinese) | 黄金矿工 |
-| [Gold Miner: Party Rush](https://store.steampowered.com/app/4815320/?l=schinese) | 黄金矿工:派对狂欢 |
-| [Perfect Ninja Painter](https://store.steampowered.com/app/2424970/?l=schinese) | — |
-| [Perfect Ninja Painter 2](https://store.steampowered.com/app/5591090/?l=schinese) | — |
-| [Perfect Ninja Painter 3](https://store.steampowered.com/app/5591100/?l=schinese) | — |
-| [Perfect Ninja Painter 4](https://store.steampowered.com/app/5591120/?l=schinese) | — |
-| [Tasty Planet](https://store.steampowered.com/app/687540/?l=schinese) | 美味星球 |
-| [Tasty Planet: Back for Seconds](https://store.steampowered.com/app/445110/?l=schinese) | 美味星球2 |
-| [Tasty Blue](https://store.steampowered.com/app/345200/?l=schinese) | 美味的蓝色 |
-| [Tasty Planet Forever](https://store.steampowered.com/app/946010/?l=schinese) | 美味星球：永恒 |
-| [Tasty Planet: Final Bite](https://store.steampowered.com/app/4133830/?l=schinese) | — |
-| [Factory Balls](https://store.steampowered.com/app/1054660/?l=schinese) | 工厂球 |
-| [Factory Balls Go!](https://store.steampowered.com/app/4460470/?l=schinese) | 工厂球GO |
-| [Dynetzzle Extended](https://store.steampowered.com/app/438350/?l=schinese) | — |
-| [Auditorium](https://store.steampowered.com/app/205870/?l=schinese) | — |
-| [Prizma Puzzle Prime](https://store.steampowered.com/app/2226910/?l=schinese) | — |
-| [Yeah Jam Fury](https://store.steampowered.com/app/2013030/?l=schinese) | — |
-| [Yeah Jam Fury: U, Me, Everybody!](https://store.steampowered.com/app/633930/?l=schinese) | — |
-| [Pretentious Game](https://store.steampowered.com/app/279540/?l=schinese) | — |
-| [simian.interface++](https://store.steampowered.com/app/467780/?l=schinese) | — |
-| [Big Tower Tiny Square](https://store.steampowered.com/app/751250/?l=schinese) | — |
-| [Heart Star](https://store.steampowered.com/app/1243790/?l=schinese) | — |
-| [Fjong](https://store.steampowered.com/app/694980/?l=schinese) | — |
-| [Doodle God](https://store.steampowered.com/app/348360/?l=schinese) | 涂鸦上帝 |
-| [Soundodger+](https://store.steampowered.com/app/247140/?l=schinese) | — |
-| [Soundodger 2](https://store.steampowered.com/app/1400910/?l=schinese) | — |
-| [Dots: Revamped!](https://store.steampowered.com/app/1104930/?l=schinese) | — |
-| [Windosill](https://store.steampowered.com/app/37600/?l=schinese) | — |
-| [Super Pig X](https://store.steampowered.com/app/1050520/?l=schinese) | — |
-| [Incredibox](https://store.steampowered.com/app/1545450/?l=schinese) | — |
-| [Snowball!](https://store.steampowered.com/app/546550/?l=schinese) | — |
-| [Wonderputt Forever](https://store.steampowered.com/app/1766540/?l=schinese) | 奇妙高尔夫 |
-| [Icycle: On Thin Ice](https://store.steampowered.com/app/658990/?l=schinese) | — |
-| [Cube-Field+](https://store.steampowered.com/app/2734180/?l=schinese) | — |
-| [Sling](https://store.steampowered.com/app/2510740/?l=schinese)（待发售） | — |
+| Steam 商店 | 中文名 / 常用译名 | Flash 原作 |
+| --- | --- | --- |
+| [Home Sheep Home: Farmageddon Party Edition](https://store.steampowered.com/app/259810/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="259810" aria-label="查看 Home Sheep Home: Farmageddon Party Edition 的 Steam 信息盒" hidden>信息盒</button> | 送小羊回家 | — |
+| [Fireboy & Watergirl 1: The Forest Temple](https://store.steampowered.com/app/5084260/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="5084260" aria-label="查看 Fireboy &amp; Watergirl 1: The Forest Temple 的 Steam 信息盒" hidden>信息盒</button> | 森林冰火人1：森林神庙 | — |
+| [Fireboy & Watergirl 2: The Light Temple](https://store.steampowered.com/app/5085370/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="5085370" aria-label="查看 Fireboy &amp; Watergirl 2: The Light Temple 的 Steam 信息盒" hidden>信息盒</button> | 森林冰火人2：光明神殿 | — |
+| [Fireboy & Watergirl 3: The Ice Temple](https://store.steampowered.com/app/5085500/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="5085500" aria-label="查看 Fireboy &amp; Watergirl 3: The Ice Temple 的 Steam 信息盒" hidden>信息盒</button> | 森林冰火人3：冰雪神殿 | — |
+| [Fireboy & Watergirl 4: The Crystal Temple](https://store.steampowered.com/app/5085510/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="5085510" aria-label="查看 Fireboy &amp; Watergirl 4: The Crystal Temple 的 Steam 信息盒" hidden>信息盒</button> | 森林冰火人4：水晶神庙 | — |
+| [Fireboy & Watergirl: Elements](https://store.steampowered.com/app/1003480/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1003480" aria-label="查看 Fireboy &amp; Watergirl: Elements 的 Steam 信息盒" hidden>信息盒</button> | 森林冰火人：元素 | — |
+| [Fireboy & Watergirl: Fairy Tales](https://store.steampowered.com/app/1781350/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1781350" aria-label="查看 Fireboy &amp; Watergirl: Fairy Tales 的 Steam 信息盒" hidden>信息盒</button> | 森林冰火人：童话 | — |
+| [Fireboy & Watergirl and Friends](https://store.steampowered.com/app/4401160/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="4401160" aria-label="查看 Fireboy &amp; Watergirl and Friends 的 Steam 信息盒" hidden>信息盒</button> | 冰火人与朋友们 | — |
+| [Bad Ice Cream Resort](https://store.steampowered.com/app/5346720/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="5346720" aria-label="查看 Bad Ice Cream Resort 的 Steam 信息盒" hidden>信息盒</button> | 坏蛋冰淇淋 Resort | [系列初代 · 官网](https://www.nitrome.com/games/badicecream/)、[2代 · 官网](https://www.nitrome.com/games/badicecream2/)、[3代 · 官网](https://www.nitrome.com/games/badicecream3/) |
+| [Bad Ice Cream Triple Scoop](https://store.steampowered.com/app/5346730/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="5346730" aria-label="查看 Bad Ice Cream Triple Scoop 的 Steam 信息盒" hidden>信息盒</button> | 坏冰淇淋（坏蛋冰淇淋合集） | [初代 · 官网](https://www.nitrome.com/games/badicecream/)、[2代 · 官网](https://www.nitrome.com/games/badicecream2/)、[3代 · 官网](https://www.nitrome.com/games/badicecream3/) |
+| [Snail Bob 2: Tiny Troubles](https://store.steampowered.com/app/349760/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="349760" aria-label="查看 Snail Bob 2: Tiny Troubles 的 Steam 信息盒" hidden>信息盒</button> | 蜗牛鲍勃2 | [Armor Games](https://armorgames.com/play/11865/snail-bob-2) |
+| [Wheely](https://store.steampowered.com/app/548330/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="548330" aria-label="查看 Wheely 的 Steam 信息盒" hidden>信息盒</button> | 汽车小镇（小汽车威利） | [初代 · Armor Games](https://armorgames.com/play/14373/wheely)、[2代 · Armor Games](https://armorgames.com/play/15676/wheely-2)、[3代 · Armor Games](https://armorgames.com/play/15915/wheely-3) |
+| [Gold Miner:Classic Edition](https://store.steampowered.com/app/3777060/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3777060" aria-label="查看 Gold Miner:Classic Edition 的 Steam 信息盒" hidden>信息盒</button> | 黄金矿工 | — |
+| [Gold Miner: Party Rush](https://store.steampowered.com/app/4815320/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="4815320" aria-label="查看 Gold Miner: Party Rush 的 Steam 信息盒" hidden>信息盒</button> | 黄金矿工:派对狂欢 | — |
+| [Perfect Ninja Painter](https://store.steampowered.com/app/2424970/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2424970" aria-label="查看 Perfect Ninja Painter 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/11591/ninja-painter) |
+| [Perfect Ninja Painter 2](https://store.steampowered.com/app/5591090/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="5591090" aria-label="查看 Perfect Ninja Painter 2 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/13690/ninja-painter-2) |
+| [Perfect Ninja Painter 3](https://store.steampowered.com/app/5591100/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="5591100" aria-label="查看 Perfect Ninja Painter 3 的 Steam 信息盒" hidden>信息盒</button> | — | [系列初代 · Armor Games](https://armorgames.com/play/11591/ninja-painter)、[2代 · Armor Games](https://armorgames.com/play/13690/ninja-painter-2) |
+| [Perfect Ninja Painter 4](https://store.steampowered.com/app/5591120/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="5591120" aria-label="查看 Perfect Ninja Painter 4 的 Steam 信息盒" hidden>信息盒</button> | — | [系列初代 · Armor Games](https://armorgames.com/play/11591/ninja-painter)、[2代 · Armor Games](https://armorgames.com/play/13690/ninja-painter-2) |
+| [Tasty Planet](https://store.steampowered.com/app/687540/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="687540" aria-label="查看 Tasty Planet 的 Steam 信息盒" hidden>信息盒</button> | 美味星球 | [Armor Games](https://armorgames.com/play/10460/tasty-planet) |
+| [Tasty Planet: Back for Seconds](https://store.steampowered.com/app/445110/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="445110" aria-label="查看 Tasty Planet: Back for Seconds 的 Steam 信息盒" hidden>信息盒</button> | 美味星球2 | [Flash 版 DinoTime · Armor Games](https://armorgames.com/play/12636/tasty-planet-dinotime) |
+| [Tasty Blue](https://store.steampowered.com/app/345200/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="345200" aria-label="查看 Tasty Blue 的 Steam 信息盒" hidden>信息盒</button> | 美味的蓝色 | [系列早期作品 Tasty Planet · Armor Games](https://armorgames.com/play/10460/tasty-planet) |
+| [Tasty Planet Forever](https://store.steampowered.com/app/946010/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="946010" aria-label="查看 Tasty Planet Forever 的 Steam 信息盒" hidden>信息盒</button> | 美味星球：永恒 | [系列初代 · Armor Games](https://armorgames.com/play/10460/tasty-planet) |
+| [Tasty Planet: Final Bite](https://store.steampowered.com/app/4133830/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="4133830" aria-label="查看 Tasty Planet: Final Bite 的 Steam 信息盒" hidden>信息盒</button> | — | [系列初代 · Armor Games](https://armorgames.com/play/10460/tasty-planet) |
+| [Factory Balls](https://store.steampowered.com/app/1054660/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1054660" aria-label="查看 Factory Balls 的 Steam 信息盒" hidden>信息盒</button> | 工厂球 | [2代 · Armor Games](https://armorgames.com/play/2632/factory-balls-2)、[3代 · Armor Games](https://armorgames.com/play/5325/factory-balls-3)、[4代 · Armor Games](https://armorgames.com/play/12361/factory-balls-4) |
+| [Factory Balls Go!](https://store.steampowered.com/app/4460470/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="4460470" aria-label="查看 Factory Balls Go! 的 Steam 信息盒" hidden>信息盒</button> | 工厂球GO | [系列旧作 2代 · Armor Games](https://armorgames.com/play/2632/factory-balls-2)、[3代 · Armor Games](https://armorgames.com/play/5325/factory-balls-3)、[4代 · Armor Games](https://armorgames.com/play/12361/factory-balls-4) |
+| [Dynetzzle Extended](https://store.steampowered.com/app/438350/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="438350" aria-label="查看 Dynetzzle Extended 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Auditorium](https://store.steampowered.com/app/205870/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="205870" aria-label="查看 Auditorium 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Prizma Puzzle Prime](https://store.steampowered.com/app/2226910/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2226910" aria-label="查看 Prizma Puzzle Prime 的 Steam 信息盒" hidden>信息盒</button> | — | [初代 · Armor Games](https://armorgames.com/play/7502/prizma-puzzle)、[2代 · Armor Games](https://armorgames.com/play/7503/prizma-puzzle-2)、[Challenges · Armor Games](https://armorgames.com/play/12430/prizma-puzzle-challenges) |
+| [Yeah Jam Fury](https://store.steampowered.com/app/2013030/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2013030" aria-label="查看 Yeah Jam Fury 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Yeah Jam Fury: U, Me, Everybody!](https://store.steampowered.com/app/633930/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="633930" aria-label="查看 Yeah Jam Fury: U, Me, Everybody! 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Pretentious Game](https://store.steampowered.com/app/279540/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="279540" aria-label="查看 Pretentious Game 的 Steam 信息盒" hidden>信息盒</button> | — | [第1章 · Armor Games](https://armorgames.com/play/13225/pretentious-game)、[第2章 · Armor Games](https://armorgames.com/play/15057/pretentious-game-2)、[第3章 · Armor Games](https://armorgames.com/play/15443/pretentious-game-3) |
+| [simian.interface++](https://store.steampowered.com/app/467780/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="467780" aria-label="查看 simian.interface++ 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Big Tower Tiny Square](https://store.steampowered.com/app/751250/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="751250" aria-label="查看 Big Tower Tiny Square 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Heart Star](https://store.steampowered.com/app/1243790/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1243790" aria-label="查看 Heart Star 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Fjong](https://store.steampowered.com/app/694980/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="694980" aria-label="查看 Fjong 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Doodle God](https://store.steampowered.com/app/348360/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="348360" aria-label="查看 Doodle God 的 Steam 信息盒" hidden>信息盒</button> | 涂鸦上帝 | [Armor Games](https://armorgames.com/play/6313/doodle-god) |
+| [Soundodger+](https://store.steampowered.com/app/247140/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="247140" aria-label="查看 Soundodger+ 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Soundodger 2](https://store.steampowered.com/app/1400910/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1400910" aria-label="查看 Soundodger 2 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Dots: Revamped!](https://store.steampowered.com/app/1104930/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1104930" aria-label="查看 Dots: Revamped! 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/17877/dots-revamped) |
+| [Windosill](https://store.steampowered.com/app/37600/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="37600" aria-label="查看 Windosill 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Super Pig X](https://store.steampowered.com/app/1050520/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1050520" aria-label="查看 Super Pig X 的 Steam 信息盒" hidden>信息盒</button> | — | [系列初代 · Armor Games](https://armorgames.com/play/12959/super-pig) |
+| [Incredibox](https://store.steampowered.com/app/1545450/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1545450" aria-label="查看 Incredibox 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Snowball!](https://store.steampowered.com/app/546550/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="546550" aria-label="查看 Snowball! 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Wonderputt Forever](https://store.steampowered.com/app/1766540/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1766540" aria-label="查看 Wonderputt Forever 的 Steam 信息盒" hidden>信息盒</button> | 奇妙高尔夫 | [前作 Wonderputt · Armor Games](https://armorgames.com/play/12302/wonderputt) |
+| [Icycle: On Thin Ice](https://store.steampowered.com/app/658990/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="658990" aria-label="查看 Icycle: On Thin Ice 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Cube-Field+](https://store.steampowered.com/app/2734180/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2734180" aria-label="查看 Cube-Field+ 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Sling](https://store.steampowered.com/app/2510740/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="2510740" aria-label="查看 Sling 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/536/sling) |
 
 ## 点击冒险、密室与恐怖解谜
 
-| Steam 商店 | 中文名 / 常用译名 |
-| --- | --- |
-| [Monkey GO Happy](https://store.steampowered.com/app/1192940/?l=schinese) | 逗小猴开心 |
-| [Machinarium](https://store.steampowered.com/app/40700/?l=schinese) | 机械迷城 |
-| [Botanicula](https://store.steampowered.com/app/207690/?l=schinese) | 植物精灵 |
-| [Samorost 1](https://store.steampowered.com/app/1580970/?l=schinese) | 银河历险记 |
-| [Samorost 2](https://store.steampowered.com/app/40720/?l=schinese) | 银河历险记2 |
-| [Samorost 3](https://store.steampowered.com/app/421120/?l=schinese) | 银河历险记3 |
-| [Machinarium 2](https://store.steampowered.com/app/1619280/?l=schinese)（待发售） | 机械迷城2 |
-| [Cube Escape Collection](https://store.steampowered.com/app/1292940/?l=schinese) | 逃离方块合集 |
-| [Samsara Room](https://store.steampowered.com/app/1281800/?l=schinese) | 轮回的房间 |
-| [Rusty Lake Hotel](https://store.steampowered.com/app/435120/?l=schinese) | 锈湖：旅馆 |
-| [Rusty Lake: Roots](https://store.steampowered.com/app/532110/?l=schinese) | 锈湖：根源 |
-| [Rusty Lake Paradise](https://store.steampowered.com/app/744190/?l=schinese) | 锈湖：天堂岛 |
-| [Deep Sleep Trilogy](https://store.steampowered.com/app/1146510/?l=schinese) | 深度睡眠传承合集 |
-| [Deep Sleep: Labyrinth of the Forsaken](https://store.steampowered.com/app/1868360/?l=schinese) | — |
-| [Don't Escape Trilogy](https://store.steampowered.com/app/1070550/?l=schinese) | 不要逃脱传承合集 |
-| [Don't Escape: 4 Days to Survive](https://store.steampowered.com/app/611760/?l=schinese) | 不要逃脱：在荒原的4天 |
-| [Submachine: Legacy](https://store.steampowered.com/app/1564790/?l=schinese) | 深海遗迹（Submachine 系列合集） |
-| [Daymare Town](https://store.steampowered.com/app/2619240/?l=schinese) | — |
-| [Hapland Trilogy](https://store.steampowered.com/app/1458090/?l=schinese) | — |
-| [Mu Complex](https://store.steampowered.com/app/383690/?l=schinese) | — |
-| [Alice is Dead: Hearts and Diamonds](https://store.steampowered.com/app/1826770/?l=schinese)（待发售） | 爱丽丝已死：红心与方块 |
-| [Dead Detective: Zombie Conspiracy](https://store.steampowered.com/app/1700400/?l=schinese)（待发售） | — |
-| [Detective Grimoire](https://store.steampowered.com/app/272600/?l=schinese) | — |
-| [Tangle Tower](https://store.steampowered.com/app/359510/?l=schinese) | 缠结塔 |
-| [The Mermaid Mask](https://store.steampowered.com/app/1696770/?l=schinese) | — |
-| [The Last Door - Collector's Edition](https://store.steampowered.com/app/284390/?l=schinese) | 最后一扇门：典藏版 |
-| [The Last Door: Season 2 - Collector's Edition](https://store.steampowered.com/app/402530/?l=schinese) | 最后一扇门：第二季典藏版 |
-| [Through Abandoned: The Underground City](https://store.steampowered.com/app/389270/?l=schinese) | — |
-| [Through Abandoned: The Forest](https://store.steampowered.com/app/513340/?l=schinese) | — |
-| [Through Abandoned: The Refuge](https://store.steampowered.com/app/1012460/?l=schinese) | — |
-| [Morningstar: Descent to Deadrock](https://store.steampowered.com/app/339130/?l=schinese) | — |
-| [Shapik: The Moon Quest](https://store.steampowered.com/app/1073810/?l=schinese) | — |
-| [Gretel & Hansel](https://store.steampowered.com/app/3299820/?l=schinese)（待发售） | 格蕾特与汉塞尔 |
-| [Homestar Runner: Halloween Hide n' Seek](https://store.steampowered.com/app/2429100/?l=schinese) | — |
-| [Dangeresque: The Roomisode Triungulate](https://store.steampowered.com/app/2442020/?l=schinese) | — |
-| [Ballads of Reemus: When the Bed Bites](https://store.steampowered.com/app/327450/?l=schinese) | — |
-| [Bloody Horror Plant](https://store.steampowered.com/app/2304590/?l=schinese)（待发售） | — |
-| [Forgotten Hill Mementoes](https://store.steampowered.com/app/783940/?l=schinese) | — |
-| [Mitoza](https://store.steampowered.com/app/1516240/?l=schinese) | — |
-| [The Gateway Trilogy](https://store.steampowered.com/app/661470/?l=schinese) | 传送门三部曲（Gateway） |
-| [The Majesty of Colors Remastered](https://store.steampowered.com/app/632880/?l=schinese) | — |
-| [Sprout](https://store.steampowered.com/app/758530/?l=schinese) | — |
-| [Frog Fractions: Game of the Decade Edition](https://store.steampowered.com/app/1194840/?l=schinese) | 青蛙分数 |
-| [Repella Fella](https://store.steampowered.com/app/1008860/?l=schinese) | — |
-| [Socrates Jones: Pro Philosopher](https://store.steampowered.com/app/2120060/?l=schinese) | — |
-| [Pro Philosopher 2: Governments & Grievances](https://store.steampowered.com/app/2120070/?l=schinese) | — |
-| [Love is Dead](https://store.steampowered.com/app/453910/?l=schinese) | — |
-| [I Can't Escape: Darkness](https://store.steampowered.com/app/346090/?l=schinese) | — |
-| [CRIMSON ROOM® DECADE](https://store.steampowered.com/app/262510/?l=schinese) | 深红色房间 |
-| [Why Am I Dead At Sea](https://store.steampowered.com/app/359400/?l=schinese) | — |
-| [Neversong](https://store.steampowered.com/app/733210/?l=schinese) | — |
-| [Haunt the House: Terrortown](https://store.steampowered.com/app/270630/?l=schinese) | 鬼屋：恐怖小镇 |
-| [Storyteller](https://store.steampowered.com/app/1624540/?l=schinese) | 故事讲述者 |
-| [William and Sly](https://store.steampowered.com/app/2459620/?l=schinese) | — |
+| Steam 商店 | 中文名 / 常用译名 | Flash 原作 |
+| --- | --- | --- |
+| [Monkey GO Happy](https://store.steampowered.com/app/1192940/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1192940" aria-label="查看 Monkey GO Happy 的 Steam 信息盒" hidden>信息盒</button> | 逗小猴开心 | [Armor Games](https://armorgames.com/play/2936/monkey-go-happy) |
+| [Machinarium](https://store.steampowered.com/app/40700/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="40700" aria-label="查看 Machinarium 的 Steam 信息盒" hidden>信息盒</button> | 机械迷城 | [2009 年 Flash 试玩发布帖 · 官网](https://forum.amanita-design.net/index.php?topic=273.0) |
+| [Botanicula](https://store.steampowered.com/app/207690/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="207690" aria-label="查看 Botanicula 的 Steam 信息盒" hidden>信息盒</button> | 植物精灵 | — |
+| [Samorost 1](https://store.steampowered.com/app/1580970/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1580970" aria-label="查看 Samorost 1 的 Steam 信息盒" hidden>信息盒</button> | 银河历险记 | [2003 年原版作品页 · 官网](https://amanita-design.net/games/samorost-1.html) |
+| [Samorost 2](https://store.steampowered.com/app/40720/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="40720" aria-label="查看 Samorost 2 的 Steam 信息盒" hidden>信息盒</button> | 银河历险记2 | [原版作品页 · 官网](https://amanita-design.net/games/samorost-2.html) |
+| [Samorost 3](https://store.steampowered.com/app/421120/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="421120" aria-label="查看 Samorost 3 的 Steam 信息盒" hidden>信息盒</button> | 银河历险记3 | [系列初代作品页 · 官网](https://amanita-design.net/games/samorost-1.html) |
+| [Machinarium 2](https://store.steampowered.com/app/1619280/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="1619280" aria-label="查看 Machinarium 2 的 Steam 信息盒" hidden>信息盒</button> | 机械迷城2 | [前作 2009 年 Flash 试玩发布帖 · 官网](https://forum.amanita-design.net/index.php?topic=273.0) |
+| [Cube Escape Collection](https://store.steampowered.com/app/1292940/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1292940" aria-label="查看 Cube Escape Collection 的 Steam 信息盒" hidden>信息盒</button> | 逃离方块合集 | [Seasons · Armor Games](https://armorgames.com/play/17750/cube-escape-seasons)、[The Lake · Armor Games](https://armorgames.com/play/17743/cube-escape-the-lake)、[Arles · Armor Games](https://armorgames.com/play/17779/cube-escape-arles)、[Harvey’s Box · Armor Games](https://armorgames.com/play/17835/cube-escape-harveys-box)、[Case 23 · Armor Games](https://armorgames.com/play/17858/cube-escape-case-23)、[The Mill · Armor Games](https://armorgames.com/play/17879/cube-escape-the-mill)、[Birthday · Armor Games](https://armorgames.com/play/17991/cube-escape-birthday)、[Theatre · Armor Games](https://armorgames.com/play/18024/cube-escape-theatre) |
+| [Samsara Room](https://store.steampowered.com/app/1281800/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1281800" aria-label="查看 Samsara Room 的 Steam 信息盒" hidden>信息盒</button> | 轮回的房间 | [2013 原版 · Armor Games](https://armorgames.com/play/15675/samsara-room) |
+| [Rusty Lake Hotel](https://store.steampowered.com/app/435120/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="435120" aria-label="查看 Rusty Lake Hotel 的 Steam 信息盒" hidden>信息盒</button> | 锈湖：旅馆 | — |
+| [Rusty Lake: Roots](https://store.steampowered.com/app/532110/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="532110" aria-label="查看 Rusty Lake: Roots 的 Steam 信息盒" hidden>信息盒</button> | 锈湖：根源 | — |
+| [Rusty Lake Paradise](https://store.steampowered.com/app/744190/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="744190" aria-label="查看 Rusty Lake Paradise 的 Steam 信息盒" hidden>信息盒</button> | 锈湖：天堂岛 | — |
+| [Deep Sleep Trilogy](https://store.steampowered.com/app/1146510/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1146510" aria-label="查看 Deep Sleep Trilogy 的 Steam 信息盒" hidden>信息盒</button> | 深度睡眠传承合集 | [初代 · Armor Games](https://armorgames.com/play/13979/deep-sleep)、[2代 · Armor Games](https://armorgames.com/play/15698/deeper-sleep)、[3代 · Armor Games](https://armorgames.com/play/16018/the-deepest-sleep)、[The Deepest Sleep · Newgrounds](https://www.newgrounds.com/portal/view/643590) |
+| [Deep Sleep: Labyrinth of the Forsaken](https://store.steampowered.com/app/1868360/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1868360" aria-label="查看 Deep Sleep: Labyrinth of the Forsaken 的 Steam 信息盒" hidden>信息盒</button> | — | [系列初代 · Armor Games](https://armorgames.com/play/13979/deep-sleep)、[系列旧作 The Deepest Sleep · Newgrounds](https://www.newgrounds.com/portal/view/643590) |
+| [Don't Escape Trilogy](https://store.steampowered.com/app/1070550/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1070550" aria-label="查看 Don&#x27;t Escape Trilogy 的 Steam 信息盒" hidden>信息盒</button> | 不要逃脱传承合集 | [初代 · Armor Games](https://armorgames.com/play/15214/dont-escape)、[2代 · Armor Games](https://armorgames.com/play/17657/dont-escape-2)、[3代 · Armor Games](https://armorgames.com/play/17813/dont-escape-3) |
+| [Don't Escape: 4 Days to Survive](https://store.steampowered.com/app/611760/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="611760" aria-label="查看 Don&#x27;t Escape: 4 Days to Survive 的 Steam 信息盒" hidden>信息盒</button> | 不要逃脱：在荒原的4天 | [系列初代 · Armor Games](https://armorgames.com/play/15214/dont-escape) |
+| [Submachine: Legacy](https://store.steampowered.com/app/1564790/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1564790" aria-label="查看 Submachine: Legacy 的 Steam 信息盒" hidden>信息盒</button> | 深海遗迹（Submachine 系列合集） | [初代 · Armor Games](https://armorgames.com/play/475/submachine)、[2代 · Armor Games](https://armorgames.com/play/464/submachine-2)、[3代 · Armor Games](https://armorgames.com/play/463/submachine-3)、[4代 · Armor Games](https://armorgames.com/play/452/submachine-4)、[5代 · Armor Games](https://armorgames.com/play/744/submachine-5)、[系列官网 · 官网](https://www.mateuszskutnik.com/submachine/) |
+| [Daymare Town](https://store.steampowered.com/app/2619240/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2619240" aria-label="查看 Daymare Town 的 Steam 信息盒" hidden>信息盒</button> | — | [官网原作系列 · 官网](https://www.mateuszskutnik.com/daymare-town/) |
+| [Hapland Trilogy](https://store.steampowered.com/app/1458090/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1458090" aria-label="查看 Hapland Trilogy 的 Steam 信息盒" hidden>信息盒</button> | — | [初代 · 官网](https://foon.uk/farcade/hapland/)、[2代 · 官网](https://foon.uk/farcade/hapland2/)、[3代 · 官网](https://foon.uk/farcade/hapland3/) |
+| [Mu Complex](https://store.steampowered.com/app/383690/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="383690" aria-label="查看 Mu Complex 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Alice is Dead: Hearts and Diamonds](https://store.steampowered.com/app/1826770/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="1826770" aria-label="查看 Alice is Dead: Hearts and Diamonds 的 Steam 信息盒" hidden>信息盒</button> | 爱丽丝已死：红心与方块 | [第1章 · Armor Games](https://armorgames.com/play/5214/alice-is-dead-ep-1)、[第2章 · Armor Games](https://armorgames.com/play/5216/alice-is-dead-ep-2)、[第3章 · Newgrounds](https://www.newgrounds.com/portal/view/547837) |
+| [Dead Detective: Zombie Conspiracy](https://store.steampowered.com/app/1700400/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="1700400" aria-label="查看 Dead Detective: Zombie Conspiracy 的 Steam 信息盒" hidden>信息盒</button> | — | [系列旧作 A Cat’s Chance in Hell · Armor Games](https://armorgames.com/play/18295/zs-dead-detective-a-cats-chance-in-hell)、[Brain Drain · Armor Games](https://armorgames.com/play/18246/zs-dead-detective-brain-drain) |
+| [Detective Grimoire](https://store.steampowered.com/app/272600/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="272600" aria-label="查看 Detective Grimoire 的 Steam 信息盒" hidden>信息盒</button> | — | [2007 年原作 · Newgrounds](https://www.newgrounds.com/portal/view/386799) |
+| [Tangle Tower](https://store.steampowered.com/app/359510/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="359510" aria-label="查看 Tangle Tower 的 Steam 信息盒" hidden>信息盒</button> | 缠结塔 | [系列早期作品 Detective Grimoire · Newgrounds](https://www.newgrounds.com/portal/view/386799) |
+| [The Mermaid Mask](https://store.steampowered.com/app/1696770/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1696770" aria-label="查看 The Mermaid Mask 的 Steam 信息盒" hidden>信息盒</button> | — | [系列早期作品 Detective Grimoire · Newgrounds](https://www.newgrounds.com/portal/view/386799) |
+| [The Last Door - Collector's Edition](https://store.steampowered.com/app/284390/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="284390" aria-label="查看 The Last Door - Collector&#x27;s Edition 的 Steam 信息盒" hidden>信息盒</button> | 最后一扇门：典藏版 | [第1章 · Armor Games](https://armorgames.com/play/15353/the-last-door-chapter-1-the-letter)、[第2章 · Armor Games](https://armorgames.com/play/15723/the-last-door-chapter-2-memories)、[第3章 · Armor Games](https://armorgames.com/play/15840/the-last-door-chapter-3-the-four-witnesses)、[第4章 · Armor Games](https://armorgames.com/play/16120/the-last-door-chapter-4-ancient-shadows) |
+| [The Last Door: Season 2 - Collector's Edition](https://store.steampowered.com/app/402530/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="402530" aria-label="查看 The Last Door: Season 2 - Collector&#x27;s Edition 的 Steam 信息盒" hidden>信息盒</button> | 最后一扇门：第二季典藏版 | [第一季第1章 · Armor Games](https://armorgames.com/play/15353/the-last-door-chapter-1-the-letter) |
+| [Through Abandoned: The Underground City](https://store.steampowered.com/app/389270/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="389270" aria-label="查看 Through Abandoned: The Underground City 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Through Abandoned: The Forest](https://store.steampowered.com/app/513340/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="513340" aria-label="查看 Through Abandoned: The Forest 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Through Abandoned: The Refuge](https://store.steampowered.com/app/1012460/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1012460" aria-label="查看 Through Abandoned: The Refuge 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Morningstar: Descent to Deadrock](https://store.steampowered.com/app/339130/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="339130" aria-label="查看 Morningstar: Descent to Deadrock 的 Steam 信息盒" hidden>信息盒</button> | — | [原作 · Newgrounds](https://www.newgrounds.com/portal/view/495972) |
+| [Shapik: The Moon Quest](https://store.steampowered.com/app/1073810/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1073810" aria-label="查看 Shapik: The Moon Quest 的 Steam 信息盒" hidden>信息盒</button> | — | [前作 Shapik: The Quest · Newgrounds](https://www.newgrounds.com/portal/view/608861) |
+| [Gretel & Hansel](https://store.steampowered.com/app/3299820/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="3299820" aria-label="查看 Gretel &amp; Hansel 的 Steam 信息盒" hidden>信息盒</button> | 格蕾特与汉塞尔 | [第1章 · Armor Games](https://armorgames.com/play/5142/gretel-and-hansel)、[第2章 · Armor Games](https://armorgames.com/play/10350/gretel-and-hansel-part-2) |
+| [Homestar Runner: Halloween Hide n' Seek](https://store.steampowered.com/app/2429100/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2429100" aria-label="查看 Homestar Runner: Halloween Hide n&#x27; Seek 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Dangeresque: The Roomisode Triungulate](https://store.steampowered.com/app/2442020/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2442020" aria-label="查看 Dangeresque: The Roomisode Triungulate 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Ballads of Reemus: When the Bed Bites](https://store.steampowered.com/app/327450/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="327450" aria-label="查看 Ballads of Reemus: When the Bed Bites 的 Steam 信息盒" hidden>信息盒</button> | — | [原系列序章 · 官网](https://www.clickshakegames.com/reemus/several-journeys-of-reemus-prologue-lair-of-ant-queen.php)、[第1章 · 官网](https://www.clickshakegames.com/reemus/several-journeys-of-reemus-1-royal-journey.php)、[第2章 · 官网](https://www.clickshakegames.com/reemus/several-journeys-of-reemus-2-all-knowing-parasite.php?ruffle=true)、[第3章 · 官网](https://www.clickshakegames.com/reemus/several-journeys-of-reemus-3-know-thy-enemy.php?ruffle=true)、[原系列第4章 · Newgrounds](https://www.newgrounds.com/portal/view/588962) |
+| [Bloody Horror Plant](https://store.steampowered.com/app/2304590/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="2304590" aria-label="查看 Bloody Horror Plant 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Forgotten Hill Mementoes](https://store.steampowered.com/app/783940/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="783940" aria-label="查看 Forgotten Hill Mementoes 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Mitoza](https://store.steampowered.com/app/1516240/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1516240" aria-label="查看 Mitoza 的 Steam 信息盒" hidden>信息盒</button> | — | [2011 年 Flash 原版官方说明 · 官网](https://blog.rustylake.com/mitoza-coming-march-5th/) |
+| [The Gateway Trilogy](https://store.steampowered.com/app/661470/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="661470" aria-label="查看 The Gateway Trilogy 的 Steam 信息盒" hidden>信息盒</button> | 传送门三部曲（Gateway） | [初代 · Newgrounds](https://www.newgrounds.com/portal/view/345127) |
+| [The Majesty of Colors Remastered](https://store.steampowered.com/app/632880/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="632880" aria-label="查看 The Majesty of Colors Remastered 的 Steam 信息盒" hidden>信息盒</button> | — | [原作 · Newgrounds](https://www.newgrounds.com/portal/view/474519) |
+| [Sprout](https://store.steampowered.com/app/758530/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="758530" aria-label="查看 Sprout 的 Steam 信息盒" hidden>信息盒</button> | — | [原作页面 · 官网](https://www.mindfulmammoth.com/projects/sprout/) |
+| [Frog Fractions: Game of the Decade Edition](https://store.steampowered.com/app/1194840/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1194840" aria-label="查看 Frog Fractions: Game of the Decade Edition 的 Steam 信息盒" hidden>信息盒</button> | 青蛙分数 | — |
+| [Repella Fella](https://store.steampowered.com/app/1008860/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1008860" aria-label="查看 Repella Fella 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Socrates Jones: Pro Philosopher](https://store.steampowered.com/app/2120060/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2120060" aria-label="查看 Socrates Jones: Pro Philosopher 的 Steam 信息盒" hidden>信息盒</button> | — | [原作 · Newgrounds](https://www.newgrounds.com/portal/view/625356) |
+| [Pro Philosopher 2: Governments & Grievances](https://store.steampowered.com/app/2120070/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2120070" aria-label="查看 Pro Philosopher 2: Governments &amp; Grievances 的 Steam 信息盒" hidden>信息盒</button> | — | [前作 Socrates Jones · Newgrounds](https://www.newgrounds.com/portal/view/625356) |
+| [Love is Dead](https://store.steampowered.com/app/453910/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="453910" aria-label="查看 Love is Dead 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [I Can't Escape: Darkness](https://store.steampowered.com/app/346090/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="346090" aria-label="查看 I Can&#x27;t Escape: Darkness 的 Steam 信息盒" hidden>信息盒</button> | — | [初代官网 · 官网](https://press.fancyfishgames.com/sheet.php?p=i_cant_escape) |
+| [CRIMSON ROOM® DECADE](https://store.steampowered.com/app/262510/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="262510" aria-label="查看 CRIMSON ROOM® DECADE 的 Steam 信息盒" hidden>信息盒</button> | 深红色房间 | — |
+| [Why Am I Dead At Sea](https://store.steampowered.com/app/359400/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="359400" aria-label="查看 Why Am I Dead At Sea 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Neversong](https://store.steampowered.com/app/733210/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="733210" aria-label="查看 Neversong 的 Steam 信息盒" hidden>信息盒</button> | — | [原作 Coma · Newgrounds](https://www.newgrounds.com/portal/view/541124) |
+| [Haunt the House: Terrortown](https://store.steampowered.com/app/270630/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="270630" aria-label="查看 Haunt the House: Terrortown 的 Steam 信息盒" hidden>信息盒</button> | 鬼屋：恐怖小镇 | [Armor Games](https://armorgames.com/play/7195/haunt-the-house) |
+| [Storyteller](https://store.steampowered.com/app/1624540/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1624540" aria-label="查看 Storyteller 的 Steam 信息盒" hidden>信息盒</button> | 故事讲述者 | — |
+| [William and Sly](https://store.steampowered.com/app/2459620/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2459620" aria-label="查看 William and Sly 的 Steam 信息盒" hidden>信息盒</button> | — | [前作 William and Sly 2 · Armor Games](https://armorgames.com/play/12754/william-and-sly-2)、[系列初代 · Newgrounds](https://www.newgrounds.com/portal/view/503833) |
 
 ## 塔防、策略与角色扮演
 
-| Steam 商店 | 中文名 / 常用译名 |
-| --- | --- |
-| [Kingdom Rush  - Tower Defense](https://store.steampowered.com/app/246420/?l=schinese) | 王国保卫战（皇家守卫军） |
-| [Kingdom Rush Frontiers - Tower Defense](https://store.steampowered.com/app/458710/?l=schinese) | 王国保卫战：前线 |
-| [Kingdom Rush Origins - Tower Defense](https://store.steampowered.com/app/816340/?l=schinese) | 王国保卫战：起源 |
-| [Kingdom Rush Vengeance - Tower Defense](https://store.steampowered.com/app/1367550/?l=schinese) | 王国保卫战：复仇 |
-| [Kingdom Rush 5: Alliance TD](https://store.steampowered.com/app/2849080/?l=schinese) | 王国保卫战 5：联盟 |
-| [Kingdom Rush 6: Genesis TD](https://store.steampowered.com/app/4259190/?l=schinese) | 王国保卫战 6：新启程 |
-| [Legends of Kingdom Rush](https://store.steampowered.com/app/1904860/?l=schinese) | 王国保卫战：传奇 |
-| [Bloons TD 5](https://store.steampowered.com/app/306020/?l=schinese) | 气球塔防5 |
-| [Bloons TD 6](https://store.steampowered.com/app/960090/?l=schinese) | 气球塔防6 |
-| [Bloons Monkey City](https://store.steampowered.com/app/1252780/?l=schinese) | 气球猴子城 |
-| [Bloons TD Battles 2](https://store.steampowered.com/app/1276390/?l=schinese) | 气球塔防对战2 |
-| [Bloons Adventure Time TD](https://store.steampowered.com/app/979060/?l=schinese) | 气球塔防：探险时光 |
-| [Bloons Card Storm](https://store.steampowered.com/app/2876550/?l=schinese) | 气球大乱斗 |
-| [GemCraft - Chasing Shadows](https://store.steampowered.com/app/296490/?l=schinese) | 宝石争霸：暗影追击 |
-| [GemCraft - Frostborn Wrath](https://store.steampowered.com/app/1106530/?l=schinese) | 宝石争霸：寒怒 |
-| [GemCraft - Legacy Collection](https://store.steampowered.com/app/4207990/?l=schinese) | 宝石争霸（经典合集） |
-| [Creeper World: Anniversary Edition](https://store.steampowered.com/app/422910/?l=schinese) | 爬虫世界（周年纪念版） |
-| [Creeper World 2: Anniversary Edition](https://store.steampowered.com/app/422920/?l=schinese) | 爬虫世界2（周年纪念版） |
-| [Creeper World 3: Arc Eternal](https://store.steampowered.com/app/280220/?l=schinese) | 爬虫世界3：永恒之弧 |
-| [Creeper World 4](https://store.steampowered.com/app/848480/?l=schinese) | 爬虫世界4 |
-| [Creeper World IXE](https://store.steampowered.com/app/2257010/?l=schinese) | — |
-| [Cursed Treasure 2](https://store.steampowered.com/app/643960/?l=schinese) | 被诅咒的宝藏2 |
-| [Cursed Treasure 2 Ultimate Edition - Tower Defense](https://store.steampowered.com/app/1368850/?l=schinese) | 被诅咒的宝藏2 终极版 |
-| [Zombo Buster Rising](https://store.steampowered.com/app/518730/?l=schinese) | 丧尸克星：崛起 |
-| [Zombo Buster Advance](https://store.steampowered.com/app/1302780/?l=schinese) | 丧尸克星进阶版 |
-| [Epic Battle Fantasy 3](https://store.steampowered.com/app/521200/?l=schinese) | 史诗幻想3 |
-| [Epic Battle Fantasy 4](https://store.steampowered.com/app/265610/?l=schinese) | 史诗幻想4 |
-| [Epic Battle Fantasy 5](https://store.steampowered.com/app/432350/?l=schinese) | 史诗幻想5 |
-| [Epic Battle Fantasy Collection](https://store.steampowered.com/app/1469620/?l=schinese) | 史诗幻想（合集） |
-| [Bullet Heaven 2](https://store.steampowered.com/app/412670/?l=schinese) | — |
-| [Find Matt's Cats](https://store.steampowered.com/app/2624670/?l=schinese) | 马特的寻猫游戏 |
-| [Swords and Sandals Classic Collection](https://store.steampowered.com/app/1055430/?l=schinese) | 剑与凉鞋（经典合集） |
-| [Swords and Sandals 2 Redux](https://store.steampowered.com/app/649600/?l=schinese) | 剑与凉鞋2（重制版） |
-| [Swords and Sandals 3 Redux](https://store.steampowered.com/app/2116620/?l=schinese) | 剑与凉鞋3（重制版） |
-| [Swords and Sandals 5 Redux: Maximus Edition](https://store.steampowered.com/app/770070/?l=schinese) | 剑与凉鞋5（重制版） |
-| [Swords and Sandals Crusader Redux](https://store.steampowered.com/app/1302590/?l=schinese) | 剑与凉鞋：十字军（重制版） |
-| [Swords and Sandals Immortals](https://store.steampowered.com/app/1707650/?l=schinese) | 剑刃与战靴 |
-| [Swords and Sandals Medieval](https://store.steampowered.com/app/672970/?l=schinese) | 剑与凉鞋：中世纪 |
-| [Swords and Sandals Pirates](https://store.steampowered.com/app/957440/?l=schinese) | 剑与凉鞋：海盗 |
-| [Swords and Sandals Spartacus](https://store.steampowered.com/app/1149080/?l=schinese) | 剑与凉鞋：斯巴达克斯 |
-| [Swords & Souls Legacy Collection](https://store.steampowered.com/app/3189440/?l=schinese) | 剑与灵魂（合集） |
-| [Swords & Souls: Neverseen](https://store.steampowered.com/app/679900/?l=schinese) | 剑与魂：未见（刀剑与灵魂：尼弗森） |
-| [Defender's Quest: Valley of the Forgotten (DX edition)](https://store.steampowered.com/app/218410/?l=schinese) | 守护者冒险：遗忘山谷 |
-| [Defender's Quest 2: Mists of Ruin](https://store.steampowered.com/app/252190/?l=schinese) | — |
-| [Caravaneer 2](https://store.steampowered.com/app/1500820/?l=schinese) | — |
-| [MARDEK](https://store.steampowered.com/app/1302990/?l=schinese) | — |
-| [Crystal Story II](https://store.steampowered.com/app/344860/?l=schinese) | — |
-| [Crystal Story: The Hero and the Evil Witch](https://store.steampowered.com/app/1300190/?l=schinese) | — |
-| [The Enchanted Cave 2](https://store.steampowered.com/app/368610/?l=schinese) | 魔法洞穴2 |
-| [Monsters' Den: Book of Dread](https://store.steampowered.com/app/502230/?l=schinese) | — |
-| [Monsters' Den Chronicles](https://store.steampowered.com/app/1121720/?l=schinese) | — |
-| [Monsters' Den: Godfall](https://store.steampowered.com/app/469720/?l=schinese) | — |
-| [Monsters' Den: Book of Vengeance](https://store.steampowered.com/app/3579490/?l=schinese) | — |
-| [Rebuild 3: Gangs of Deadsville](https://store.steampowered.com/app/257170/?l=schinese) | — |
-| [Infectonator 3: Apocalypse](https://store.steampowered.com/app/666570/?l=schinese) | 感染者3：启示录 |
-| [Infectonator: Survivors](https://store.steampowered.com/app/269310/?l=schinese) | 感染者：幸存者 |
-| [Necronator: Dead Wrong](https://store.steampowered.com/app/1144970/?l=schinese) | 魔君：致命错误 |
-| [Mud and Blood](https://store.steampowered.com/app/1391530/?l=schinese) | — |
-| [Phoenotopia: Awakening](https://store.steampowered.com/app/1436590/?l=schinese) | 不死鸟传说：觉醒 |
-| [Evoland](https://store.steampowered.com/app/233470/?l=schinese) | 进化之地 |
-| [Evoland 2](https://store.steampowered.com/app/359310/?l=schinese) | 进化之地2 |
-| [Evoland Legendary Edition](https://store.steampowered.com/app/1020470/?l=schinese) | 进化之地（传奇版） |
-| [King's League II](https://store.steampowered.com/app/996080/?l=schinese) | — |
-| [Swarm Queen](https://store.steampowered.com/app/701870/?l=schinese) | 虫后争霸 |
-| [Gravitee Wars](https://store.steampowered.com/app/2944610/?l=schinese)（待发售） | — |
-| [Rogue AI Simulator](https://store.steampowered.com/app/1790370/?l=schinese) | 叛逆AI模拟器 |
-| [Stick RPG 2: Director's Cut](https://store.steampowered.com/app/307640/?l=schinese) | 火柴人 RPG 2 |
-| [Sushi Cat - Tower Defense](https://store.steampowered.com/app/3498010/?l=schinese) | 寿司猫：塔防 |
-| [Captain Forever Remix](https://store.steampowered.com/app/298560/?l=schinese) | — |
+| Steam 商店 | 中文名 / 常用译名 | Flash 原作 |
+| --- | --- | --- |
+| [Kingdom Rush  - Tower Defense](https://store.steampowered.com/app/246420/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="246420" aria-label="查看 Kingdom Rush  - Tower Defense 的 Steam 信息盒" hidden>信息盒</button> | 王国保卫战（皇家守卫军） | [Armor Games](https://armorgames.com/play/12141/kingdom-rush) |
+| [Kingdom Rush Frontiers - Tower Defense](https://store.steampowered.com/app/458710/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="458710" aria-label="查看 Kingdom Rush Frontiers - Tower Defense 的 Steam 信息盒" hidden>信息盒</button> | 王国保卫战：前线 | [Armor Games](https://armorgames.com/play/15717/kingdom-rush-frontiers) |
+| [Kingdom Rush Origins - Tower Defense](https://store.steampowered.com/app/816340/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="816340" aria-label="查看 Kingdom Rush Origins - Tower Defense 的 Steam 信息盒" hidden>信息盒</button> | 王国保卫战：起源 | [系列初代 · Armor Games](https://armorgames.com/play/12141/kingdom-rush)、[前线 · Armor Games](https://armorgames.com/play/15717/kingdom-rush-frontiers) |
+| [Kingdom Rush Vengeance - Tower Defense](https://store.steampowered.com/app/1367550/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1367550" aria-label="查看 Kingdom Rush Vengeance - Tower Defense 的 Steam 信息盒" hidden>信息盒</button> | 王国保卫战：复仇 | [系列初代 · Armor Games](https://armorgames.com/play/12141/kingdom-rush) |
+| [Kingdom Rush 5: Alliance TD](https://store.steampowered.com/app/2849080/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2849080" aria-label="查看 Kingdom Rush 5: Alliance TD 的 Steam 信息盒" hidden>信息盒</button> | 王国保卫战 5：联盟 | [系列初代 · Armor Games](https://armorgames.com/play/12141/kingdom-rush) |
+| [Kingdom Rush 6: Genesis TD](https://store.steampowered.com/app/4259190/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="4259190" aria-label="查看 Kingdom Rush 6: Genesis TD 的 Steam 信息盒" hidden>信息盒</button> | 王国保卫战 6：新启程 | [系列初代 · Armor Games](https://armorgames.com/play/12141/kingdom-rush) |
+| [Legends of Kingdom Rush](https://store.steampowered.com/app/1904860/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1904860" aria-label="查看 Legends of Kingdom Rush 的 Steam 信息盒" hidden>信息盒</button> | 王国保卫战：传奇 | [系列初代 · Armor Games](https://armorgames.com/play/12141/kingdom-rush) |
+| [Bloons TD 5](https://store.steampowered.com/app/306020/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="306020" aria-label="查看 Bloons TD 5 的 Steam 信息盒" hidden>信息盒</button> | 气球塔防5 | [Armor Games](https://armorgames.com/play/17839/bloons-td-5) |
+| [Bloons TD 6](https://store.steampowered.com/app/960090/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="960090" aria-label="查看 Bloons TD 6 的 Steam 信息盒" hidden>信息盒</button> | 气球塔防6 | [前作 Bloons TD 5 · Armor Games](https://armorgames.com/play/17839/bloons-td-5) |
+| [Bloons Monkey City](https://store.steampowered.com/app/1252780/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1252780" aria-label="查看 Bloons Monkey City 的 Steam 信息盒" hidden>信息盒</button> | 气球猴子城 | — |
+| [Bloons TD Battles 2](https://store.steampowered.com/app/1276390/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1276390" aria-label="查看 Bloons TD Battles 2 的 Steam 信息盒" hidden>信息盒</button> | 气球塔防对战2 | [系列旧作 Bloons TD 5 · Armor Games](https://armorgames.com/play/17839/bloons-td-5) |
+| [Bloons Adventure Time TD](https://store.steampowered.com/app/979060/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="979060" aria-label="查看 Bloons Adventure Time TD 的 Steam 信息盒" hidden>信息盒</button> | 气球塔防：探险时光 | [塔防系列初代 · Armor Games](https://armorgames.com/play/795/bloons-tower-defense) |
+| [Bloons Card Storm](https://store.steampowered.com/app/2876550/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2876550" aria-label="查看 Bloons Card Storm 的 Steam 信息盒" hidden>信息盒</button> | 气球大乱斗 | [系列初代 Bloons · Armor Games](https://armorgames.com/play/793/bloons) |
+| [GemCraft - Chasing Shadows](https://store.steampowered.com/app/296490/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="296490" aria-label="查看 GemCraft - Chasing Shadows 的 Steam 信息盒" hidden>信息盒</button> | 宝石争霸：暗影追击 | [Armor Games](https://armorgames.com/play/15760/gemcraft-chasing-shadows) |
+| [GemCraft - Frostborn Wrath](https://store.steampowered.com/app/1106530/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1106530" aria-label="查看 GemCraft - Frostborn Wrath 的 Steam 信息盒" hidden>信息盒</button> | 宝石争霸：寒怒 | [系列旧作 Chasing Shadows · Armor Games](https://armorgames.com/play/15760/gemcraft-chasing-shadows) |
+| [GemCraft - Legacy Collection](https://store.steampowered.com/app/4207990/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="4207990" aria-label="查看 GemCraft - Legacy Collection 的 Steam 信息盒" hidden>信息盒</button> | 宝石争霸（经典合集） | [第1章 · Armor Games](https://armorgames.com/play/1716/gemcraft)、[第0章 · Armor Games](https://armorgames.com/play/3527/gemcraft-chapter-0)、[Labyrinth · Armor Games](https://armorgames.com/play/10317/gemcraft-labyrinth) |
+| [Creeper World: Anniversary Edition](https://store.steampowered.com/app/422910/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="422910" aria-label="查看 Creeper World: Anniversary Edition 的 Steam 信息盒" hidden>信息盒</button> | 爬虫世界（周年纪念版） | [初代训练版 · Armor Games](https://armorgames.com/play/5086/creeper-world-training-sim)、[Evermore · Armor Games](https://armorgames.com/play/12592/creeper-world-evermore) |
+| [Creeper World 2: Anniversary Edition](https://store.steampowered.com/app/422920/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="422920" aria-label="查看 Creeper World 2: Anniversary Edition 的 Steam 信息盒" hidden>信息盒</button> | 爬虫世界2（周年纪念版） | [2代网页版本 Academy · Armor Games](https://armorgames.com/play/12730/creeper-world-2-academy) |
+| [Creeper World 3: Arc Eternal](https://store.steampowered.com/app/280220/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="280220" aria-label="查看 Creeper World 3: Arc Eternal 的 Steam 信息盒" hidden>信息盒</button> | 爬虫世界3：永恒之弧 | [初代训练版 · Armor Games](https://armorgames.com/play/5086/creeper-world-training-sim) |
+| [Creeper World 4](https://store.steampowered.com/app/848480/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="848480" aria-label="查看 Creeper World 4 的 Steam 信息盒" hidden>信息盒</button> | 爬虫世界4 | [初代训练版 · Armor Games](https://armorgames.com/play/5086/creeper-world-training-sim) |
+| [Creeper World IXE](https://store.steampowered.com/app/2257010/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2257010" aria-label="查看 Creeper World IXE 的 Steam 信息盒" hidden>信息盒</button> | — | [初代训练版 · Armor Games](https://armorgames.com/play/5086/creeper-world-training-sim) |
+| [Cursed Treasure 2](https://store.steampowered.com/app/643960/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="643960" aria-label="查看 Cursed Treasure 2 的 Steam 信息盒" hidden>信息盒</button> | 被诅咒的宝藏2 | [Armor Games](https://armorgames.com/play/14412/cursed-treasure-2) |
+| [Cursed Treasure 2 Ultimate Edition - Tower Defense](https://store.steampowered.com/app/1368850/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1368850" aria-label="查看 Cursed Treasure 2 Ultimate Edition - Tower Defense 的 Steam 信息盒" hidden>信息盒</button> | 被诅咒的宝藏2 终极版 | [原版 Cursed Treasure 2 · Armor Games](https://armorgames.com/play/14412/cursed-treasure-2) |
+| [Zombo Buster Rising](https://store.steampowered.com/app/518730/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="518730" aria-label="查看 Zombo Buster Rising 的 Steam 信息盒" hidden>信息盒</button> | 丧尸克星：崛起 | [Armor Games](https://armorgames.com/play/16145/zombo-buster-rising) |
+| [Zombo Buster Advance](https://store.steampowered.com/app/1302780/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1302780" aria-label="查看 Zombo Buster Advance 的 Steam 信息盒" hidden>信息盒</button> | 丧尸克星进阶版 | [系列初代 · Armor Games](https://armorgames.com/play/15658/zombo-buster) |
+| [Epic Battle Fantasy 3](https://store.steampowered.com/app/521200/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="521200" aria-label="查看 Epic Battle Fantasy 3 的 Steam 信息盒" hidden>信息盒</button> | 史诗幻想3 | [Armor Games](https://armorgames.com/play/6897/epic-battle-fantasy-3) |
+| [Epic Battle Fantasy 4](https://store.steampowered.com/app/265610/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="265610" aria-label="查看 Epic Battle Fantasy 4 的 Steam 信息盒" hidden>信息盒</button> | 史诗幻想4 | [Armor Games](https://armorgames.com/play/14799/epic-battle-fantasy-4) |
+| [Epic Battle Fantasy 5](https://store.steampowered.com/app/432350/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="432350" aria-label="查看 Epic Battle Fantasy 5 的 Steam 信息盒" hidden>信息盒</button> | 史诗幻想5 | [Armor Games](https://armorgames.com/play/18869/epic-battle-fantasy-5) |
+| [Epic Battle Fantasy Collection](https://store.steampowered.com/app/1469620/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1469620" aria-label="查看 Epic Battle Fantasy Collection 的 Steam 信息盒" hidden>信息盒</button> | 史诗幻想（合集） | [初代 · Armor Games](https://armorgames.com/play/3776/epic-battle-fantasy)、[2代 · Armor Games](https://armorgames.com/play/4353/epic-battle-fantasy-2)、[Adventure Story · Newgrounds](https://www.newgrounds.com/portal/view/586861) |
+| [Bullet Heaven 2](https://store.steampowered.com/app/412670/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="412670" aria-label="查看 Bullet Heaven 2 的 Steam 信息盒" hidden>信息盒</button> | — | [原作 · Newgrounds](https://www.newgrounds.com/portal/view/666077) |
+| [Find Matt's Cats](https://store.steampowered.com/app/2624670/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2624670" aria-label="查看 Find Matt&#x27;s Cats 的 Steam 信息盒" hidden>信息盒</button> | 马特的寻猫游戏 | — |
+| [Swords and Sandals Classic Collection](https://store.steampowered.com/app/1055430/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1055430" aria-label="查看 Swords and Sandals Classic Collection 的 Steam 信息盒" hidden>信息盒</button> | 剑与凉鞋（经典合集） | [2代 · Armor Games](https://armorgames.com/play/18422/swords-and-sandals-2-emperors-reign)、[初代 · Newgrounds](https://www.newgrounds.com/portal/view/340683) |
+| [Swords and Sandals 2 Redux](https://store.steampowered.com/app/649600/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="649600" aria-label="查看 Swords and Sandals 2 Redux 的 Steam 信息盒" hidden>信息盒</button> | 剑与凉鞋2（重制版） | [Armor Games](https://armorgames.com/play/18422/swords-and-sandals-2-emperors-reign) |
+| [Swords and Sandals 3 Redux](https://store.steampowered.com/app/2116620/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2116620" aria-label="查看 Swords and Sandals 3 Redux 的 Steam 信息盒" hidden>信息盒</button> | 剑与凉鞋3（重制版） | [3代原作 · Newgrounds](https://www.newgrounds.com/portal/view/462187) |
+| [Swords and Sandals 5 Redux: Maximus Edition](https://store.steampowered.com/app/770070/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="770070" aria-label="查看 Swords and Sandals 5 Redux: Maximus Edition 的 Steam 信息盒" hidden>信息盒</button> | 剑与凉鞋5（重制版） | — |
+| [Swords and Sandals Crusader Redux](https://store.steampowered.com/app/1302590/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1302590" aria-label="查看 Swords and Sandals Crusader Redux 的 Steam 信息盒" hidden>信息盒</button> | 剑与凉鞋：十字军（重制版） | — |
+| [Swords and Sandals Immortals](https://store.steampowered.com/app/1707650/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1707650" aria-label="查看 Swords and Sandals Immortals 的 Steam 信息盒" hidden>信息盒</button> | 剑刃与战靴 | [系列旧作 2代 · Armor Games](https://armorgames.com/play/18422/swords-and-sandals-2-emperors-reign) |
+| [Swords and Sandals Medieval](https://store.steampowered.com/app/672970/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="672970" aria-label="查看 Swords and Sandals Medieval 的 Steam 信息盒" hidden>信息盒</button> | 剑与凉鞋：中世纪 | [系列旧作 2代 · Armor Games](https://armorgames.com/play/18422/swords-and-sandals-2-emperors-reign) |
+| [Swords and Sandals Pirates](https://store.steampowered.com/app/957440/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="957440" aria-label="查看 Swords and Sandals Pirates 的 Steam 信息盒" hidden>信息盒</button> | 剑与凉鞋：海盗 | [系列旧作 2代 · Armor Games](https://armorgames.com/play/18422/swords-and-sandals-2-emperors-reign) |
+| [Swords and Sandals Spartacus](https://store.steampowered.com/app/1149080/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1149080" aria-label="查看 Swords and Sandals Spartacus 的 Steam 信息盒" hidden>信息盒</button> | 剑与凉鞋：斯巴达克斯 | [系列旧作 2代 · Armor Games](https://armorgames.com/play/18422/swords-and-sandals-2-emperors-reign) |
+| [Swords & Souls Legacy Collection](https://store.steampowered.com/app/3189440/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3189440" aria-label="查看 Swords &amp; Souls Legacy Collection 的 Steam 信息盒" hidden>信息盒</button> | 剑与灵魂（合集） | [Armor Games](https://armorgames.com/play/17817/swords-and-souls) |
+| [Swords & Souls: Neverseen](https://store.steampowered.com/app/679900/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="679900" aria-label="查看 Swords &amp; Souls: Neverseen 的 Steam 信息盒" hidden>信息盒</button> | 剑与魂：未见（刀剑与灵魂：尼弗森） | [前作 Swords & Souls · Armor Games](https://armorgames.com/play/17817/swords-and-souls) |
+| [Defender's Quest: Valley of the Forgotten (DX edition)](https://store.steampowered.com/app/218410/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="218410" aria-label="查看 Defender&#x27;s Quest: Valley of the Forgotten (DX edition) 的 Steam 信息盒" hidden>信息盒</button> | 守护者冒险：遗忘山谷 | — |
+| [Defender's Quest 2: Mists of Ruin](https://store.steampowered.com/app/252190/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="252190" aria-label="查看 Defender&#x27;s Quest 2: Mists of Ruin 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Caravaneer 2](https://store.steampowered.com/app/1500820/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1500820" aria-label="查看 Caravaneer 2 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [MARDEK](https://store.steampowered.com/app/1302990/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1302990" aria-label="查看 MARDEK 的 Steam 信息盒" hidden>信息盒</button> | — | [第1章 · Armor Games](https://armorgames.com/play/154/mardek)、[第2章 · Armor Games](https://armorgames.com/play/155/mardek-2) |
+| [Crystal Story II](https://store.steampowered.com/app/344860/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="344860" aria-label="查看 Crystal Story II 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/15779/crystal-story-ii) |
+| [Crystal Story: The Hero and the Evil Witch](https://store.steampowered.com/app/1300190/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1300190" aria-label="查看 Crystal Story: The Hero and the Evil Witch 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/12365/crystal-story) |
+| [The Enchanted Cave 2](https://store.steampowered.com/app/368610/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="368610" aria-label="查看 The Enchanted Cave 2 的 Steam 信息盒" hidden>信息盒</button> | 魔法洞穴2 | [Armor Games](https://armorgames.com/play/17682/the-enchanted-cave-2) |
+| [Monsters' Den: Book of Dread](https://store.steampowered.com/app/502230/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="502230" aria-label="查看 Monsters&#x27; Den: Book of Dread 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/1614/monsters-den-the-book-of-dread) |
+| [Monsters' Den Chronicles](https://store.steampowered.com/app/1121720/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1121720" aria-label="查看 Monsters&#x27; Den Chronicles 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/13132/monsters-den-chronicles) |
+| [Monsters' Den: Godfall](https://store.steampowered.com/app/469720/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="469720" aria-label="查看 Monsters&#x27; Den: Godfall 的 Steam 信息盒" hidden>信息盒</button> | — | [系列初代 · Armor Games](https://armorgames.com/play/1549/monsters-den) |
+| [Monsters' Den: Book of Vengeance](https://store.steampowered.com/app/3579490/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3579490" aria-label="查看 Monsters&#x27; Den: Book of Vengeance 的 Steam 信息盒" hidden>信息盒</button> | — | [系列初代 · Armor Games](https://armorgames.com/play/1549/monsters-den) |
+| [Rebuild 3: Gangs of Deadsville](https://store.steampowered.com/app/257170/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="257170" aria-label="查看 Rebuild 3: Gangs of Deadsville 的 Steam 信息盒" hidden>信息盒</button> | — | [初代 · Armor Games](https://armorgames.com/play/10572/rebuild)、[2代 · Armor Games](https://armorgames.com/play/12389/rebuild-2) |
+| [Infectonator 3: Apocalypse](https://store.steampowered.com/app/666570/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="666570" aria-label="查看 Infectonator 3: Apocalypse 的 Steam 信息盒" hidden>信息盒</button> | 感染者3：启示录 | [初代 · Armor Games](https://armorgames.com/play/5020/infectonator)、[2代 · Armor Games](https://armorgames.com/play/13150/infectonator-2) |
+| [Infectonator: Survivors](https://store.steampowered.com/app/269310/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="269310" aria-label="查看 Infectonator: Survivors 的 Steam 信息盒" hidden>信息盒</button> | 感染者：幸存者 | [系列初代 · Armor Games](https://armorgames.com/play/5020/infectonator) |
+| [Necronator: Dead Wrong](https://store.steampowered.com/app/1144970/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1144970" aria-label="查看 Necronator: Dead Wrong 的 Steam 信息盒" hidden>信息盒</button> | 魔君：致命错误 | [系列初代 · Armor Games](https://armorgames.com/play/5826/necronator)、[2代 · Armor Games](https://armorgames.com/play/12524/necronator-2) |
+| [Mud and Blood](https://store.steampowered.com/app/1391530/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1391530" aria-label="查看 Mud and Blood 的 Steam 信息盒" hidden>信息盒</button> | — | [Mud and Blood: Vietnam · Newgrounds](https://www.newgrounds.com/portal/view/190051)、[Mud and Blood 2 · Newgrounds](https://www.newgrounds.com/portal/view/457810) |
+| [Phoenotopia: Awakening](https://store.steampowered.com/app/1436590/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1436590" aria-label="查看 Phoenotopia: Awakening 的 Steam 信息盒" hidden>信息盒</button> | 不死鸟传说：觉醒 | [原作 · Newgrounds](https://www.newgrounds.com/portal/view/644696) |
+| [Evoland](https://store.steampowered.com/app/233470/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="233470" aria-label="查看 Evoland 的 Steam 信息盒" hidden>信息盒</button> | 进化之地 | — |
+| [Evoland 2](https://store.steampowered.com/app/359310/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="359310" aria-label="查看 Evoland 2 的 Steam 信息盒" hidden>信息盒</button> | 进化之地2 | — |
+| [Evoland Legendary Edition](https://store.steampowered.com/app/1020470/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1020470" aria-label="查看 Evoland Legendary Edition 的 Steam 信息盒" hidden>信息盒</button> | 进化之地（传奇版） | — |
+| [King's League II](https://store.steampowered.com/app/996080/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="996080" aria-label="查看 King&#x27;s League II 的 Steam 信息盒" hidden>信息盒</button> | — | [系列初代 · Armor Games](https://armorgames.com/play/12310/the-kings-league)、[Odyssey · Armor Games](https://armorgames.com/play/15037/the-kings-league-odyssey) |
+| [Swarm Queen](https://store.steampowered.com/app/701870/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="701870" aria-label="查看 Swarm Queen 的 Steam 信息盒" hidden>信息盒</button> | 虫后争霸 | [Armor Games](https://armorgames.com/play/18255/swarm-queen) |
+| [Gravitee Wars](https://store.steampowered.com/app/2944610/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="2944610" aria-label="查看 Gravitee Wars 的 Steam 信息盒" hidden>信息盒</button> | — | [原作 · Newgrounds](https://www.newgrounds.com/portal/view/553689)、[旧作 Gravitee Wars Online · Newgrounds](https://www.newgrounds.com/portal/view/648715) |
+| [Rogue AI Simulator](https://store.steampowered.com/app/1790370/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1790370" aria-label="查看 Rogue AI Simulator 的 Steam 信息盒" hidden>信息盒</button> | 叛逆AI模拟器 | [前作 I Am an Insane Rogue AI · Newgrounds](https://www.newgrounds.com/portal/view/560065) |
+| [Stick RPG 2: Director's Cut](https://store.steampowered.com/app/307640/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="307640" aria-label="查看 Stick RPG 2: Director&#x27;s Cut 的 Steam 信息盒" hidden>信息盒</button> | 火柴人 RPG 2 | — |
+| [Sushi Cat - Tower Defense](https://store.steampowered.com/app/3498010/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3498010" aria-label="查看 Sushi Cat - Tower Defense 的 Steam 信息盒" hidden>信息盒</button> | 寿司猫：塔防 | [系列初代 · Armor Games](https://armorgames.com/play/5379/sushi-cat) |
+| [Captain Forever Remix](https://store.steampowered.com/app/298560/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="298560" aria-label="查看 Captain Forever Remix 的 Steam 信息盒" hidden>信息盒</button> | — | — |
 
 ## 经营、养成与多人网页游戏
 
-| Steam 商店 | 中文名 / 常用译名 |
-| --- | --- |
-| [Papa's Freezeria Deluxe](https://store.steampowered.com/app/2291760/?l=schinese) | 老爹冰淇淋店豪华版 |
-| [Papa's Pizzeria Deluxe](https://store.steampowered.com/app/3259470/?l=schinese) | 老爹披萨店豪华版 |
-| [Jacksmith: Weapons and Warriors](https://store.steampowered.com/app/3580580/?l=schinese) | 杰克驴铁匠：武器与战士 |
-| [Papa's Mocharia Deluxe](https://store.steampowered.com/app/4656700/?l=schinese) | 老爹摩卡咖啡店豪华版 |
-| [Papa's Paleteria Deluxe](https://store.steampowered.com/app/5529380/?l=schinese)（待发售） | 老爹冰棒店豪华版 |
-| [Duck Life: Retro Pack](https://store.steampowered.com/app/1433950/?l=schinese) | 小鸭子的生活（经典合集） |
-| [Duck Life 4](https://store.steampowered.com/app/1461200/?l=schinese) | 小鸭子的生活4 |
-| [Duck Life 4 Classic](https://store.steampowered.com/app/3874050/?l=schinese) | 小鸭子的生活4（经典版） |
-| [Duck Life 6: Space](https://store.steampowered.com/app/606490/?l=schinese) | 小鸭子的生活6 |
-| [Duck Life 7: Battle](https://store.steampowered.com/app/914170/?l=schinese) | 小鸭子的生活7 |
-| [Duck Life 8: Adventure](https://store.steampowered.com/app/1321270/?l=schinese) | 小鸭子的生活8 |
-| [Duck Life 9: The Flock](https://store.steampowered.com/app/2416880/?l=schinese) | 小鸭子的生活9 |
-| [Transformice](https://store.steampowered.com/app/335240/?l=schinese) | 搬运鼠（Transformice） |
-| [Realm of the Mad God Exalt](https://store.steampowered.com/app/200210/?l=schinese) | 疯狂之神的领域 |
-| [Poptropica](https://store.steampowered.com/app/1813270/?l=schinese) | — |
-| [Animal Jam](https://store.steampowered.com/app/822240/?l=schinese) | — |
-| [AdventureQuest Worlds: Infinity](https://store.steampowered.com/app/1979810/?l=schinese)（待发售） | — |
-| [AdventureQuest 3D](https://store.steampowered.com/app/429790/?l=schinese) | — |
-| [Clicker Heroes](https://store.steampowered.com/app/363970/?l=schinese) | 点击英雄 |
-| [AdVenture Capitalist](https://store.steampowered.com/app/346900/?l=schinese) | 冒险资本家 |
-| [Realm Grinder](https://store.steampowered.com/app/610080/?l=schinese) | 王国放置 |
-| [Mutilate-a-Doll 2](https://store.steampowered.com/app/665370/?l=schinese) | — |
-| [Farm Frenzy Collection](https://store.steampowered.com/app/391000/?l=schinese) | 疯狂农场（合集） |
-| [Axis Football 2015](https://store.steampowered.com/app/370090/?l=schinese) | — |
-| [Game Corp DX](https://store.steampowered.com/app/399670/?l=schinese) | 游戏开发公司 DX |
-| [Mr.Mine](https://store.steampowered.com/app/1397920/?l=schinese) | 矿工先生 |
+| Steam 商店 | 中文名 / 常用译名 | Flash 原作 |
+| --- | --- | --- |
+| [Papa's Freezeria Deluxe](https://store.steampowered.com/app/2291760/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2291760" aria-label="查看 Papa&#x27;s Freezeria Deluxe 的 Steam 信息盒" hidden>信息盒</button> | 老爹冰淇淋店豪华版 | [Armor Games](https://armorgames.com/play/12067/papas-freezeria)、[原作 · 官网](https://www.flipline.com/games/papasfreezeria/index.html) |
+| [Papa's Pizzeria Deluxe](https://store.steampowered.com/app/3259470/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3259470" aria-label="查看 Papa&#x27;s Pizzeria Deluxe 的 Steam 信息盒" hidden>信息盒</button> | 老爹披萨店豪华版 | [原作 · 官网](https://www.flipline.com/games/papaspizzeria/index.html) |
+| [Jacksmith: Weapons and Warriors](https://store.steampowered.com/app/3580580/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3580580" aria-label="查看 Jacksmith: Weapons and Warriors 的 Steam 信息盒" hidden>信息盒</button> | 杰克驴铁匠：武器与战士 | [Armor Games](https://armorgames.com/play/14015/jacksmith)、[原作 · 官网](https://www.flipline.com/games/jacksmith/index.html) |
+| [Papa's Mocharia Deluxe](https://store.steampowered.com/app/4656700/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="4656700" aria-label="查看 Papa&#x27;s Mocharia Deluxe 的 Steam 信息盒" hidden>信息盒</button> | 老爹摩卡咖啡店豪华版 | [系列旧作 Freezeria · 官网](https://www.flipline.com/games/papasfreezeria/index.html) |
+| [Papa's Paleteria Deluxe](https://store.steampowered.com/app/5529380/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="5529380" aria-label="查看 Papa&#x27;s Paleteria Deluxe 的 Steam 信息盒" hidden>信息盒</button> | 老爹冰棒店豪华版 | [系列旧作 Freezeria · 官网](https://www.flipline.com/games/papasfreezeria/index.html) |
+| [Duck Life: Retro Pack](https://store.steampowered.com/app/1433950/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1433950" aria-label="查看 Duck Life: Retro Pack 的 Steam 信息盒" hidden>信息盒</button> | 小鸭子的生活（经典合集） | — |
+| [Duck Life 4](https://store.steampowered.com/app/1461200/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1461200" aria-label="查看 Duck Life 4 的 Steam 信息盒" hidden>信息盒</button> | 小鸭子的生活4 | [Armor Games](https://armorgames.com/play/13008/ducklife-4) |
+| [Duck Life 4 Classic](https://store.steampowered.com/app/3874050/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="3874050" aria-label="查看 Duck Life 4 Classic 的 Steam 信息盒" hidden>信息盒</button> | 小鸭子的生活4（经典版） | [Armor Games](https://armorgames.com/play/13008/ducklife-4) |
+| [Duck Life 6: Space](https://store.steampowered.com/app/606490/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="606490" aria-label="查看 Duck Life 6: Space 的 Steam 信息盒" hidden>信息盒</button> | 小鸭子的生活6 | [系列旧作 Duck Life 4 · Armor Games](https://armorgames.com/play/13008/ducklife-4) |
+| [Duck Life 7: Battle](https://store.steampowered.com/app/914170/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="914170" aria-label="查看 Duck Life 7: Battle 的 Steam 信息盒" hidden>信息盒</button> | 小鸭子的生活7 | [系列旧作 Duck Life 4 · Armor Games](https://armorgames.com/play/13008/ducklife-4) |
+| [Duck Life 8: Adventure](https://store.steampowered.com/app/1321270/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1321270" aria-label="查看 Duck Life 8: Adventure 的 Steam 信息盒" hidden>信息盒</button> | 小鸭子的生活8 | [系列旧作 Duck Life 4 · Armor Games](https://armorgames.com/play/13008/ducklife-4) |
+| [Duck Life 9: The Flock](https://store.steampowered.com/app/2416880/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="2416880" aria-label="查看 Duck Life 9: The Flock 的 Steam 信息盒" hidden>信息盒</button> | 小鸭子的生活9 | [系列旧作 Duck Life 4 · Armor Games](https://armorgames.com/play/13008/ducklife-4) |
+| [Transformice](https://store.steampowered.com/app/335240/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="335240" aria-label="查看 Transformice 的 Steam 信息盒" hidden>信息盒</button> | 搬运鼠（Transformice） | — |
+| [Realm of the Mad God Exalt](https://store.steampowered.com/app/200210/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="200210" aria-label="查看 Realm of the Mad God Exalt 的 Steam 信息盒" hidden>信息盒</button> | 疯狂之神的领域 | — |
+| [Poptropica](https://store.steampowered.com/app/1813270/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1813270" aria-label="查看 Poptropica 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Animal Jam](https://store.steampowered.com/app/822240/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="822240" data-steam-unavailable aria-label="查看 Animal Jam 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [AdventureQuest Worlds: Infinity](https://store.steampowered.com/app/1979810/?l=schinese)（待发售） <button type="button" class="steam-store-trigger" data-steam-app="1979810" aria-label="查看 AdventureQuest Worlds: Infinity 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [AdventureQuest 3D](https://store.steampowered.com/app/429790/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="429790" aria-label="查看 AdventureQuest 3D 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Clicker Heroes](https://store.steampowered.com/app/363970/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="363970" aria-label="查看 Clicker Heroes 的 Steam 信息盒" hidden>信息盒</button> | 点击英雄 | — |
+| [AdVenture Capitalist](https://store.steampowered.com/app/346900/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="346900" aria-label="查看 AdVenture Capitalist 的 Steam 信息盒" hidden>信息盒</button> | 冒险资本家 | — |
+| [Realm Grinder](https://store.steampowered.com/app/610080/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="610080" aria-label="查看 Realm Grinder 的 Steam 信息盒" hidden>信息盒</button> | 王国放置 | — |
+| [Mutilate-a-Doll 2](https://store.steampowered.com/app/665370/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="665370" aria-label="查看 Mutilate-a-Doll 2 的 Steam 信息盒" hidden>信息盒</button> | — | — |
+| [Farm Frenzy Collection](https://store.steampowered.com/app/391000/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="391000" aria-label="查看 Farm Frenzy Collection 的 Steam 信息盒" hidden>信息盒</button> | 疯狂农场（合集） | — |
+| [Axis Football 2015](https://store.steampowered.com/app/370090/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="370090" aria-label="查看 Axis Football 2015 的 Steam 信息盒" hidden>信息盒</button> | — | [Armor Games](https://armorgames.com/play/6500/axis-football-league) |
+| [Game Corp DX](https://store.steampowered.com/app/399670/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="399670" aria-label="查看 Game Corp DX 的 Steam 信息盒" hidden>信息盒</button> | 游戏开发公司 DX | [Armor Games](https://armorgames.com/play/14554/game-corp) |
+| [Mr.Mine](https://store.steampowered.com/app/1397920/?l=schinese) <button type="button" class="steam-store-trigger" data-steam-app="1397920" aria-label="查看 Mr.Mine 的 Steam 信息盒" hidden>信息盒</button> | 矿工先生 | — |
 
 ## 参考资料
 

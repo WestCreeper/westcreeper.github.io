@@ -1,0 +1,13 @@
+{%- assign paragraphs = include.body | split: '<p>' -%}
+{%- assign post_excerpt_text = '' -%}
+{%- for paragraph in paragraphs offset: 1 -%}
+  {%- assign fragment = paragraph | split: '</p>' | first | strip_html | normalize_whitespace -%}
+  {%- assign fragment_length = fragment | size -%}
+  {%- if fragment contains '。' or fragment contains '！' or fragment contains '？' or fragment_length >= 25 -%}
+    {%- assign post_excerpt_text = fragment -%}
+    {%- break -%}
+  {%- elsif post_excerpt_text == '' -%}
+    {%- assign post_excerpt_text = fragment -%}
+  {%- endif -%}
+{%- endfor -%}
+{{- post_excerpt_text | default: include.fallback | strip_html | normalize_whitespace | truncate: include.length -}}

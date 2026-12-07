@@ -209,6 +209,37 @@
 
   const article = document.querySelector("[data-article-body]");
   if (article) {
+    const steamDialog = document.getElementById("steam-store-dialog");
+    if (steamDialog && typeof steamDialog.showModal === "function") {
+      const title = steamDialog.querySelector("h2");
+      const frame = steamDialog.querySelector("iframe");
+      const link = steamDialog.querySelector("[data-steam-store-link]");
+      const note = steamDialog.querySelector("[data-steam-store-note]");
+      let steamOpener;
+      article.querySelectorAll("[data-steam-app]").forEach((button) => {
+        button.hidden = false;
+      });
+      article.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-steam-app]");
+        if (!button || steamDialog.open) return;
+        const appId = button.dataset.steamApp;
+        if (!/^\d+$/.test(appId)) return;
+        steamOpener = button;
+        title.textContent = button.closest("td").querySelector("a").textContent;
+        frame.title = `${title.textContent}的 Steam 商店信息`;
+        link.href = `https://store.steampowered.com/app/${appId}/?l=schinese`;
+        frame.hidden = button.hasAttribute("data-steam-unavailable");
+        note.hidden = !frame.hidden;
+        if (!frame.hidden) {
+          frame.src = `https://store.steampowered.com/widget/${appId}/?l=schinese`;
+        }
+        steamDialog.showModal();
+      });
+      steamDialog.addEventListener("close", () => {
+        frame.removeAttribute("src");
+        steamOpener?.focus();
+      });
+    }
     const toc = document.querySelector("[data-article-toc]");
     const headings = article.querySelectorAll("h1, h2, h3");
     if (headings.length > 1) {

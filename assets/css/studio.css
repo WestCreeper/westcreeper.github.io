@@ -666,6 +666,14 @@ svg {
     11px Consolas,
     monospace;
 }
+.post-art-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
 .post-art--2 {
   background: #e6e9ed;
   color: #697c90;
@@ -1080,7 +1088,7 @@ svg {
   max-width: 646px;
   font-size: 13px;
 }
-.steam-widget iframe {
+.steam-widget iframe:not([hidden]) {
   display: block;
   width: 100%;
   border: 0;
@@ -1097,6 +1105,42 @@ svg {
 }
 .steam-widget--archived span {
   color: var(--muted);
+}
+.steam-store-trigger {
+  margin-inline-start: 0.35em;
+  padding: 0.2em 0.5em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--soft);
+  color: var(--green);
+  font: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+.steam-store-dialog {
+  width: min(680px, calc(100% - 24px));
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.steam-store-dialog::backdrop {
+  background: #13221b99;
+}
+.steam-store-dialog header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.steam-store-dialog h2 {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.steam-store-dialog a {
+  color: var(--green);
+  text-decoration: underline;
 }
 .prose hr {
   border: 0;

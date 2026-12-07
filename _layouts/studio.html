@@ -7,7 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% assign page_title = page.title | default: page.titles.zh-Hans %}
   <title>{% if page_title %}{{ page_title | escape }} · {% endif %}{{ site.title | escape }}</title>
-  <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+  {% if page.layout == 'article' %}
+    {% capture page_intro %}{% include studio/post-excerpt.html body=page.content fallback=page.excerpt length=160 %}{% endcapture %}
+  {% else %}
+    {% assign page_intro = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
+  {% endif %}
+  <meta name="description" content="{{ page_intro | escape_once }}">
   <meta name="theme-color" content="#f8f9f5">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" href="{{ '/assets/images/cactus.svg' | relative_url }}" type="image/svg+xml">
