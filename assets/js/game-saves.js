@@ -144,22 +144,6 @@
       name,
     };
   }
-  function legacyEntries(value) {
-    if (value?.format !== "westcreeper-flash-save" || value.version !== 1 || value.game !== gameId) {
-      throw new Error("请选择本站为当前游戏导出的 JSON 备份。");
-    }
-    if (!Array.isArray(value.entries) || !value.entries.length || value.entries.length > maxEntries) {
-      throw new Error("备份中的存档列表无效。");
-    }
-    const keys = new Set();
-    for (const entry of value.entries) {
-      if (!entry || !scopeOf(entry.key) || !decodeSOL(entry.data) || keys.has(entry.key)) {
-        throw new Error("备份包含无效、重复或不属于当前游戏位置的条目，未修改任何存档。");
-      }
-      keys.add(entry.key);
-    }
-    return value.entries;
-  }
   let rows = [],
     importing = false,
     reading = false,
@@ -335,28 +319,20 @@
       }
       const entries = [];
       for (const file of files) {
+        if (!/\.sol$/i.test(file.name)) throw new Error("请选择 .sol 存档文件。");
         const buffer = new Uint8Array(await file.arrayBuffer());
         if (version !== readVersion || !dialog.open) return;
         const name = solHeader(buffer);
-        if (name !== null) entries.push(importSOL(file.name, buffer, name));
-        else {
-          if ((buffer[0] === 0 && buffer[1] === 191) || /\.sol$/i.test(file.name)) {
-            throw new Error("无法读取这份 .sol，或该文件超过浏览器存档大小限制。");
-          }
-          if (files.length !== 1) {
-            throw new Error("请单独导入旧版 JSON 备份，或一次选择多个 .sol。");
-          }
-          entries.push(...legacyEntries(JSON.parse(new TextDecoder().decode(buffer))));
+        if (name === null) {
+          throw new Error("无法读取这份 .sol，或该文件超过浏览器存档大小限制。");
         }
+        entries.push(importSOL(file.name, buffer, name));
       }
       render(entries, true);
     } catch (error) {
       if (version !== readVersion) return;
       refresh();
-      status.textContent =
-        error instanceof SyntaxError
-          ? "文件不是有效的 JSON 备份，未修改任何存档。"
-          : error.message;
+      status.textContent = error.message;
     } finally {
       if (version === readVersion) {
         reading = false;

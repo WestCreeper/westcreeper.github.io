@@ -1,6 +1,6 @@
 import {
   addSolField, availableSolTypes, canAddSolField, canDeleteSolField, changeSolField, deleteSolField, fieldInput,
-  fieldPath, findSolField, MAX_SOL_SIZE, parseSol, parseSolPath, parseSolValue, sampleSol, SOL_TYPES, solPathVersion,
+  fieldPath, findSolField, MAX_SOL_SIZE, parseSol, parseSolPath, parseSolValue, SOL_TYPES, solPathVersion,
 } from './sol-format.mjs?v=2';
 import { sortSolFields } from './sol-sort.mjs';
 
@@ -539,12 +539,6 @@ find('[data-sol-open]').addEventListener('click', () => picker.click());
 picker.addEventListener('change', () => {
   openFile(picker.files[0]);
   picker.value = '';
-});
-find('[data-sol-sample]').addEventListener('click', () => {
-  if (!mayReplace()) return;
-  ++loadId;
-  notifyError();
-  load(sampleSol(), 'demo-save.sol');
 });
 dropTarget.addEventListener('dragover', (event) => {
   if (!event.dataTransfer.types.includes('Files')) return;

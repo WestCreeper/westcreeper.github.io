@@ -146,16 +146,6 @@ function saves(initial = {}) {
     URL: TestURL,
     confirm: () => accepted,
   });
-  const payload = (entries) => ({
-    format: "westcreeper-flash-save",
-    version: 1,
-    game: "test-game",
-    entries,
-  });
-  const load = async (data) => {
-    const text = typeof data === "string" ? data : JSON.stringify(data);
-    await loadFiles([{ name: "backup.json", bytes: Buffer.from(text) }]);
-  };
   const loadFiles = async (files) => {
     nodes.file.files = files.map(({ name, bytes }) => ({
       name, size: bytes.length,
@@ -169,8 +159,6 @@ function saves(initial = {}) {
     open,
     nodes,
     localStorage,
-    payload,
-    load,
     loadFiles,
     checkbox: (i) => nodes.list.children[i].children[0].children[0],
     download: () => ({ blob, filename: document.body.children.at(-1).download }),
@@ -261,25 +249,24 @@ function sol(value, name = "progress", version = 0) {
   assert.equal(s.download().filename, "wc-sol~test-game~2~common.sol");
   assert.deepEqual(Buffer.from(await s.download().blob.arrayBuffer()), Buffer.from(sol("shared", "common"), "base64"));
   const before = JSON.stringify(s.localStorage);
-  for (const entries of [
-    [{ key: sibling, data: sol("bad") }],
-    [{ key: "wc-theme", data: sol("bad") }],
-    [{ key: own, data: "bad" }],
-    [
-      { key: own, data: sol("x") },
-      { key: own, data: sol("y") },
-    ],
+  const classicBackup = Buffer.from(JSON.stringify({
+    format: "westcreeper-flash-save",
+    version: 1,
+    game: "test-game",
+    entries: [{ key: own, data: sol("bad") }],
+  }));
+  for (const [file, message] of [
+    [{ name: "backup.json", bytes: classicBackup }, /请选择 \.sol/],
+    [{ name: "backup.sol", bytes: classicBackup }, /无法读取/],
+    [{ name: "wc-sol~test-game~1~other.swf%2Fprogress.sol", bytes: Buffer.from(exported) }, /不匹配/],
+    [{ name: "wc-sol~test-game~7~progress.sol", bytes: Buffer.from(exported) }, /不匹配/],
+    [{ name: "wc-sol~other~0~progress.sol", bytes: Buffer.from(exported) }, /其他游戏/],
   ]) {
-    await s.load(s.payload(entries));
-    assert.match(s.nodes.status.textContent, /无效/);
+    await s.loadFiles([file]);
+    assert.match(s.nodes.status.textContent, message);
     assert.equal(JSON.stringify(s.localStorage), before);
   }
-  await s.load({
-    ...s.payload([{ key: own, data: sol("new") }]),
-    game: "other",
-  });
-  assert.match(s.nodes.status.textContent, /当前游戏/);
-  await s.load(s.payload([{ key: own, data: sol("new") }]));
+  await s.loadFiles([{ name: filename, bytes: Buffer.from(sol("new"), "base64") }]);
   s.confirm(false);
   await s.nodes.apply.emit("click");
   assert.equal(s.localStorage[own], sol("old"));
@@ -291,12 +278,10 @@ function sol(value, name = "progress", version = 0) {
   assert.equal(s.localStorage[own], sol("new"));
   assert.equal(s.localStorage[sibling], sol("other"));
   assert.equal(s.localStorage["wc-theme"], "dark");
-  await s.load(
-    s.payload([
-      { key: own, data: sol("update") },
-      { key: second, data: sol("second") },
-    ]),
-  );
+  await s.loadFiles([
+    { name: filename, bytes: Buffer.from(sol("update"), "base64") },
+    { name: "wc-sol~test-game~0~achievements.sol", bytes: Buffer.from(sol("second", "achievements"), "base64") },
+  ]);
   const write = s.localStorage.setItem;
   let fail = true;
   s.localStorage.setItem = (key, value) => {
@@ -348,7 +333,7 @@ function sol(value, name = "progress", version = 0) {
   assert.match(fresh.nodes.status.textContent, /同一恢复位置/);
   assert.equal(fresh.localStorage[own], sol("desktop"));
   console.log(
-    "PASS: favorites persistence, recent deduplication/limit, cross-tab sync, corrupted/blocked storage, SOL scope isolation, shared opt-in, export/import round-trip, new-browser restore, invalid payload rejection, cancellation, destroy-before-write and quota rollback.",
+    "PASS: favorites, recents, cross-tab sync, SOL scope isolation, shared opt-in, round-trip, new-browser restore, SOL-only validation, cancellation, destroy-before-write and quota rollback.",
   );
 })().catch((error) => {
   console.error(error);
