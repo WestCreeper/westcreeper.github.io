@@ -221,7 +221,7 @@ svg {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 29px;
+  gap: clamp(20px, 2vw, 29px);
   margin-left: auto;
   font-size: 13px;
 }
@@ -862,6 +862,270 @@ svg {
 .collection-page {
   padding-bottom: 80px;
   min-height: 70vh;
+}
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 18px;
+}
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 210px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.resource-card:is(:hover, :focus-visible) {
+  border-color: var(--green);
+}
+.resource-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: var(--green-light);
+  color: var(--green);
+}
+.resource-icon .icon {
+  width: 20px;
+  height: 20px;
+}
+.resource-card h2 {
+  margin: 15px 0 6px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.resource-card p,
+.sol-file-info p,
+.sol-workspace-bar p,
+.sol-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.resource-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 650;
+}
+.sol-page {
+  padding-top: 34px;
+}
+.sol-page .breadcrumbs {
+  margin-bottom: 0;
+}
+.sol-page .sol-intro {
+  padding-top: 12px;
+}
+.sol-file-panel,
+.sol-panel {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.sol-file-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.sol-file-panel.is-dragging {
+  outline: 2px dashed var(--green);
+  outline-offset: -4px;
+  background: var(--green-light);
+}
+.sol-file-info {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.sol-page h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.sol-actions,
+.sol-workspace-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sol-workspace-bar {
+  justify-content: space-between;
+  margin: 18px 0 10px;
+}
+.sol-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.sol-page label {
+  display: block;
+  margin: 10px 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.sol-page :is(input:not([type="file"]), select, textarea) {
+  width: 100%;
+  padding: 9px 12px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+.sol-page textarea {
+  resize: vertical;
+}
+.sol-page :is(button, summary, input, textarea, select):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.sol-page button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.sol-tree {
+  margin-top: 12px;
+  max-height: 460px;
+  overflow: auto;
+}
+.sol-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sol-branch > .sol-list {
+  padding-left: 8px;
+  margin-left: 5px;
+  border-left: 1px solid var(--line);
+}
+.sol-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3px 12px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 5px;
+  text-align: start;
+  cursor: pointer;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+summary.sol-row {
+  display: list-item;
+}
+.sol-row:is(:hover, [aria-pressed="true"]) {
+  background: var(--green-light);
+}
+.sol-key {
+  font-size: 13px;
+  font-weight: 650;
+}
+.sol-preview {
+  color: var(--muted);
+  font-size: 12px;
+}
+summary.sol-row .sol-preview {
+  margin-left: 8px;
+}
+.sol-more {
+  margin-top: 7px;
+}
+.sol-path {
+  margin: 8px 0 3px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.sol-inspector .sol-hint + .sol-hint,
+.sol-inspector .sol-hint + .button {
+  margin-top: 10px;
+}
+.sol-inspector {
+  scroll-margin-top: 90px;
+}
+.sol-form {
+  margin-top: 15px;
+}
+.sol-field-note {
+  min-height: 18px;
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.sol-help {
+  max-width: 780px;
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.sol-help h2,
+.sol-help summary {
+  color: var(--ink);
+  font-weight: 650;
+}
+.sol-help summary {
+  cursor: pointer;
+}
+.sol-references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.sol-references a {
+  color: var(--green);
+  text-decoration: underline;
+}
+.resource-note {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.resource-note a {
+  color: var(--green);
+  text-decoration: underline;
+}
+.sol-error {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .sol-page {
+    padding-top: 22px;
+  }
+  .sol-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sol-file-panel,
+  .sol-panel {
+    padding: 16px;
+  }
+  .sol-tree {
+    max-height: 275px;
+  }
 }
 .filter-bar {
   display: flex;

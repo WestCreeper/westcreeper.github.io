@@ -1,27 +1,36 @@
 ---
-layout: simple
+layout: studio
 title: 工具与资源
 permalink: /resources/
-description: 留给 Flash 爱好者的一只小工具箱。
+description: 编辑 Flash 游戏存档、运行 SWF，以及查找经典网页游戏与开发工具。
 ---
-## Ruffle
-
-在现代浏览器中运行 Flash 内容的模拟器，也是本站游戏档案馆使用的播放器。兼容情况以实际运行与官方说明为准。
-
-[项目主页与下载 {% include studio/icon.html name='external' %}](https://ruffle.rs/)
-
-## Flashpoint Archive
-
-收集和保存网络游戏与动画的项目。想找一款记忆里的小游戏时，可以从这里开始探索。
-
-[访问 Flashpoint Archive {% include studio/icon.html name='external' %}](https://flashpointarchive.org/)
-
-## JPEXS Free Flash Decompiler
-
-用于查看和编辑 SWF 文件的开源工具，可用于研究 ActionScript 与游戏资源。
-
-[项目仓库与使用说明 {% include studio/icon.html name='external' %}](https://github.com/jindrapetrik/jpexs-decompiler)
-
----
-
-想了解本站收录的汉化作品？前往[游戏档案馆]({{ '/swf/' | relative_url }})，在游戏详情页在线游玩或下载 SWF 文件。
+<div class="container collection-page">
+  <header class="page-intro"><h1>工具与资源</h1></header>
+  <div class="resource-grid">
+    <a class="resource-card" href="{{ '/resources/sol-editor/' | relative_url }}">
+      <span class="resource-icon">{% include studio/icon.html name='save' %}</span>
+      <h2>Flash 存档编辑器</h2>
+      <p>在浏览器里打开、查找和修改 .sol 存档，再下载修改后的文件。</p>
+      <span class="resource-action">打开编辑器 {% include studio/icon.html name='arrow' %}</span>
+    </a>
+    <a class="resource-card" href="https://ruffle.rs/">
+      <span class="resource-icon">{% include studio/icon.html name='play' %}</span>
+      <h2>Ruffle</h2>
+      <p>在现代浏览器中运行 Flash 内容的开源模拟器，也是本站游戏档案馆使用的播放器。</p>
+      <span class="resource-action">项目主页与下载 {% include studio/icon.html name='external' %}</span>
+    </a>
+    <a class="resource-card" href="https://flashpointarchive.org/">
+      <span class="resource-icon">{% include studio/icon.html name='archive' %}</span>
+      <h2>Flashpoint Archive</h2>
+      <p>查找和游玩被保存下来的网页游戏与动画。</p>
+      <span class="resource-action">访问项目 {% include studio/icon.html name='external' %}</span>
+    </a>
+    <a class="resource-card" href="https://github.com/jindrapetrik/jpexs-decompiler">
+      <span class="resource-icon">{% include studio/icon.html name='settings' %}</span>
+      <h2>JPEXS Free Flash Decompiler</h2>
+      <p>查看和编辑 SWF 文件，研究 ActionScript 与游戏资源。</p>
+      <span class="resource-action">项目仓库与说明 {% include studio/icon.html name='external' %}</span>
+    </a>
+  </div>
+  <p class="resource-note">想游玩或下载本站收录的汉化作品？前往<a href="{{ '/swf/' | relative_url }}">游戏档案馆</a>。</p>
+</div>
