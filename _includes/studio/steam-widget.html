@@ -1,0 +1,12 @@
+{%- assign steam_title = include.title | escape -%}
+{%- assign steam_store = 'https://store.steampowered.com/app/' | append: include.app_id | append: '/?l=schinese' -%}
+<div class="steam-widget{% if include.archived %} steam-widget--archived{% endif %}">
+  {% if include.archived -%}
+  <strong>{{ steam_title }}</strong>
+  <span>原版已从 Steam 下架</span>
+  <a href="https://steamdb.info/app/{{ include.app_id }}/">查看 SteamDB 存档</a>
+  {%- else -%}
+  <iframe src="https://store.steampowered.com/widget/{{ include.app_id }}/?l=schinese" width="646" height="190" loading="lazy" title="{{ steam_title }}的 Steam 商店信息"></iframe>
+  <a href="{{ steam_store }}" aria-label="打开{{ steam_title }}的 Steam 商店页面">在 Steam 商店查看</a>
+  {%- endif %}
+</div>

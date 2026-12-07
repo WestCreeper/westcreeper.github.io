@@ -1075,6 +1075,29 @@ svg {
 .prose video {
   max-width: 100%;
 }
+.steam-widget {
+  margin: 0.75em 0;
+  max-width: 646px;
+  font-size: 13px;
+}
+.steam-widget iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.steam-widget--archived {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25em 1em;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--soft);
+}
+.steam-widget--archived span {
+  color: var(--muted);
+}
 .prose hr {
   border: 0;
   border-top: 1px solid var(--line);
