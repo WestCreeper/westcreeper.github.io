@@ -2,13 +2,13 @@
 layout: studio
 title: Flash 存档编辑器
 permalink: /resources/sol-editor/
-description: 在浏览器本地查看、修改并导出 Flash 游戏的 AMF0 和 AMF3 SOL 存档。
+description: 在浏览器本地浏览、增删和编辑 Flash 游戏的 AMF0 与 AMF3 存档。
 ---
 <article class="container collection-page sol-page" data-sol-editor>
   <div class="breadcrumbs"><a href="{{ '/' | relative_url }}">首页</a><span>/</span><a href="{{ '/resources/' | relative_url }}">工具与资源</a></div>
   <header class="page-intro sol-intro">
     <h1>Flash 存档编辑器</h1>
-    <p>打开 Flash 游戏的 <code>.sol</code> 存档，编辑已有字段，再下载修改后的文件。存档只在当前浏览器中处理。</p>
+    <p>在列表或目录里查找、增删和编辑 <code>.sol</code> 存档变量。文件只在当前浏览器中处理。</p>
   </header>
   <section class="sol-file-panel" data-sol-drop aria-labelledby="sol-open-title">
     <span class="resource-icon">{% include studio/icon.html name='save' %}</span>
@@ -26,18 +26,49 @@ description: 在浏览器本地查看、修改并导出 Flash 游戏的 AMF0 和
   <noscript><p class="sol-error">启用 JavaScript 后即可使用存档编辑器。</p></noscript>
   <div data-sol-workspace hidden>
     <div class="sol-workspace-bar">
-      <p data-sol-status role="status"></p>
-      <button type="button" class="button" data-sol-download>{% include studio/icon.html name='download' %}下载 .sol</button>
+      <p id="sol-status" data-sol-status role="status"></p>
+      <div class="sol-actions">
+        <button type="button" class="button" data-sol-undo disabled>撤销上一步</button>
+        <button type="button" class="button button-primary" data-sol-download>{% include studio/icon.html name='download' %}下载 .sol</button>
+      </div>
     </div>
     <div class="sol-workspace">
       <section class="sol-panel sol-fields" aria-labelledby="sol-fields-title">
-        <h2 id="sol-fields-title">存档字段</h2>
-        <label for="sol-filter">搜索字段名或路径</label>
-        <input id="sol-filter" type="search" placeholder="例如 gold、progress" autocomplete="off">
-        <div class="sol-tree" data-sol-tree></div>
+        <div class="sol-fields-heading">
+          <h2 id="sol-fields-title">存档变量</h2>
+          <button type="button" class="button" data-sol-add>＋ 新增变量</button>
+        </div>
+        <div class="sol-browse-toolbar">
+          <div class="sol-mode" role="group" aria-label="浏览模式">
+            <button type="button" data-sol-mode="list" aria-pressed="true">列表模式</button>
+            <button type="button" data-sol-mode="directory" aria-pressed="false">目录模式</button>
+          </div>
+          <div class="sol-search">
+            <label for="sol-filter" class="sr-only">搜索变量</label>
+            <input id="sol-filter" type="search" placeholder="搜索名称或路径" autocomplete="off">
+          </div>
+        </div>
+        <nav class="sol-crumbs" data-sol-crumbs aria-label="存档目录" hidden></nav>
+        <div class="sol-table-wrap">
+          <table class="sol-table">
+            <thead><tr><th scope="col" data-sol-name-heading>字段路径</th><th scope="col">类型</th><th scope="col">当前值</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead>
+            <tbody data-sol-rows></tbody>
+          </table>
+        </div>
+        <div class="sol-pagination" data-sol-pagination>
+          <div class="sol-page-size"><label for="sol-page-size">每页</label><select id="sol-page-size"><option>10</option><option selected>25</option><option>50</option><option>100</option><option>200</option></select><span>项</span></div>
+          <p class="sol-hint" data-sol-range role="status"></p>
+          <div class="sol-page-buttons">
+            <button type="button" class="button" data-sol-prev aria-label="上一页">‹</button>
+            <label for="sol-page-number" class="sr-only">页码</label>
+            <input id="sol-page-number" type="number" min="1" value="1">
+            <span data-sol-page-count></span>
+            <button type="button" class="button" data-sol-next aria-label="下一页">›</button>
+          </div>
+        </div>
       </section>
       <section class="sol-panel sol-inspector" aria-labelledby="sol-edit-title">
-        <h2 id="sol-edit-title">编辑字段</h2>
+        <h2 id="sol-edit-title" tabindex="-1">变量详情</h2>
         <div data-sol-inspector></div>
       </section>
     </div>
@@ -46,13 +77,14 @@ description: 在浏览器本地查看、修改并导出 Flash 游戏的 AMF0 和
     <h2 id="sol-help-title">如何使用</h2>
     <ol>
       <li>从播放器导出存档，或从 Flash Player 的 <code>#SharedObjects</code> 文件夹复制出 <code>.sol</code> 文件。</li>
-      <li>找到要修改的字段，调整数值并点「应用修改」。对象和数组可以展开，查看里面的字段。</li>
+      <li>用列表模式浏览完整路径，或在目录模式中逐层查找。两种模式都可以搜索和翻页。</li>
+      <li>选择变量即可改值、改类型或删除。新增支持 <code>progress.gold</code>、<code>inventory[0]</code> 和 <code>["名称.含点"]</code>。</li>
       <li>下载修改后的文件。先保留原文件，再使用播放器的存档导入功能，或关闭游戏后替换原存档。</li>
     </ol>
     <details>
       <summary>SOL 格式与兼容范围</summary>
       <p>Flash 的本地共享对象在文件头记录 <code>TCSO</code> 标记、存档名称和 AMF 版本，后面是带名字的二进制字段。AMF0 和 AMF3 都能保存嵌套数据，AMF3 还使用引用表保存重复字符串、对象和类定义。</p>
-      <p>支持编辑已有的数字、布尔值、字符串、日期、XML 和较小的字节数组。编辑时保留容器结构和引用关系。遇到无法解析的游戏自定义类会停止读取。游戏自行压缩、加密或校验的数据仍由游戏定义。</p>
+      <p>可增删根变量、对象的动态字段和数组元素。密集数组删除后会重排后续索引，新增从末尾追加。类定义中的固定字段、定型向量和仍被其他字段引用的对象受格式约束。游戏自行压缩、加密或校验的数据仍由游戏定义。</p>
       <p class="sol-references"><a href="https://github.com/ruffle-rs/rust-flash-lso">Ruffle 的 LSO 解析器</a><a href="https://ossrs.io/lts/en-us/assets/files/amf0_spec_121207-ac97fd4db9408706cd816b681ca3918c.pdf">Adobe AMF0 规范</a><a href="https://ossrs.net/lts/en-us/assets/files/amf3_spec_121207-5ec039969edc9d9b7cd53607ec3253d9.pdf">Adobe AMF3 规范</a></p>
     </details>
   </section>

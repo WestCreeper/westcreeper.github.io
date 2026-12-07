@@ -1,4 +1,7 @@
-import { exportSol, fieldInput, MAX_SOL_SIZE, parseFieldInput, parseSol, sampleSol } from './sol-format.mjs';
+import {
+  addSolField, availableSolTypes, canAddSolField, canDeleteSolField, changeSolField, deleteSolField, fieldInput,
+  fieldPath, findSolField, MAX_SOL_SIZE, parseSol, parseSolPath, parseSolValue, sampleSol, SOL_TYPES, solPathVersion,
+} from './sol-format.mjs?v=2';
 
 const editor = document.querySelector('[data-sol-editor]');
 const find = (selector) => editor.querySelector(selector);
@@ -7,24 +10,36 @@ const dropTarget = find('[data-sol-drop]');
 const fileSummary = find('[data-sol-file-summary]');
 const workspace = find('[data-sol-workspace]');
 const filter = find('#sol-filter');
-const tree = find('[data-sol-tree]');
+const rows = find('[data-sol-rows]');
+const breadcrumbs = find('[data-sol-crumbs]');
 const inspector = find('[data-sol-inspector]');
+const inspectorTitle = find('#sol-edit-title');
 const status = find('[data-sol-status]');
 const error = find('[data-sol-error]');
-const edits = new Map();
+const pageSize = find('#sol-page-size');
+const pageInput = find('#sol-page-number');
+const previousPage = find('[data-sol-prev]');
+const nextPage = find('[data-sol-next]');
+const undoButton = find('[data-sol-undo]');
+const addButton = find('[data-sol-add]');
+
 const BYTE_EDITOR_LIMIT = 65536;
-const PAGE_SIZE = 100;
-const kinds = {
-  object: '对象', array: '数组', vector: '向量', dictionary: '字典', entry: '键值对', reference: '引用',
-  number: '数字', integer: '整数', boolean: '布尔值', string: '字符串', date: '日期', xml: 'XML', bytes: '字节数组',
-  null: 'null', undefined: 'undefined', unsupported: '保留类型',
-};
+const kinds = { ...SOL_TYPES, vector: '向量', dictionary: '字典', entry: '键值对', reference: '引用', unsupported: '保留类型' };
+const history = [];
+let historyBytes = 0;
 let file;
 let filename;
+let originalBytes;
+let downloadedBytes;
+let parents = [];
+let labels = [];
 let selected;
-let paths = [];
+let folder;
+let mode = 'list';
+let page = 1;
+let pageCount = 1;
+let revision = 0;
 let loadId = 0;
-let downloaded = false;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -33,10 +48,14 @@ function element(tag, className, text) {
   return node;
 }
 
-const fieldName = (field) => field.name || '（空名称）';
-const truncate = (value, length = 64) => value.length > length ? `${value.slice(0, length)}…` : value;
-const currentValue = (field) => edits.has(field.id) ? edits.get(field.id) : field.value;
-const editable = (field) => field.edit && (field.kind !== 'bytes' || currentValue(field).length <= BYTE_EDITOR_LIMIT);
+function button(text, className = 'button') {
+  const node = element('button', className, text);
+  node.type = 'button';
+  return node;
+}
+
+const clip = (text, length = 160) => text.length > length ? text.slice(0, length - 1) + '…' : text;
+const nameOf = (field) => field.name || '（空名称）';
 
 function notifyError(message = '') {
   error.textContent = message;
@@ -45,222 +64,434 @@ function notifyError(message = '') {
 
 function updateStatus(message = '') {
   status.textContent = [
-    `${file.fields.length.toLocaleString()} 个字段`,
-    edits.size ? `已修改 ${edits.size.toLocaleString()} 项` : '暂无修改',
+    file.fields.length.toLocaleString() + ' 个变量',
+    revision ? revision.toLocaleString() + ' 次编辑' : '暂无修改',
     message,
   ].filter(Boolean).join(' · ');
+  undoButton.disabled = !history.length;
 }
 
 function describe(field) {
-  const value = currentValue(field);
-  if (field.children) return `${kinds[field.kind]} · ${field.children.length.toLocaleString()} 项`;
-  if (field.kind === 'reference') return `引用 #${value}`;
-  if (field.kind === 'bytes') return `${value.length.toLocaleString()} 字节`;
-  if (field.kind === 'string' || field.kind === 'xml') return value === '' ? '（空字符串）' : truncate(truncate(value, 256).replace(/\s+/g, ' '));
-  if (field.kind === 'date') {
+  const { value, kind } = field;
+  if (field.children) return field.children.length.toLocaleString() + ' 项';
+  if (kind === 'reference') return '引用 #' + value;
+  if (kind === 'bytes') return value.length.toLocaleString() + ' 字节';
+  if (kind === 'string' || kind === 'xml') return value === '' ? '（空字符串）' : clip(clip(value, 256).replace(/\s+/g, ' '), 70);
+  if (kind === 'date') {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? '无效日期' : date.toISOString();
   }
-  if (field.kind === 'boolean') return value ? 'true' : 'false';
-  return value === undefined ? kinds[field.kind] : fieldInput(field, value);
+  return value === undefined ? '—' : fieldInput(field);
 }
 
-function labelRow(field, path) {
-  const label = path ? paths[field.id].label : fieldName(field);
-  const name = element('span', 'sol-key', truncate(label, 180));
-  const value = element('span', 'sol-preview', describe(field));
-  const row = document.createDocumentFragment();
-  row.append(name, value);
-  return row;
+function index(fields, parent) {
+  for (const field of fields) {
+    parents[field.id] = parent;
+    labels[field.id] = clip(fieldPath(parent ? labels[parent.id] : '', { name: clip(field.name, 512), slot: field.slot }), 1024);
+    if (field.children) index(field.children, field);
+  }
 }
 
-function fieldRow(field, searchResult) {
-  const item = element('li', 'sol-node');
-  if (field.children?.length && !searchResult) {
-    const group = element('details', 'sol-branch');
-    const summary = element('summary', 'sol-row');
-    summary.append(labelRow(field, false));
-    group.append(summary);
-    group.addEventListener('toggle', () => {
-      if (group.open && !group.querySelector('ul')) group.append(fieldList(field.children));
+function pathOf(field) {
+  let path = [];
+  for (let node = field; node; node = parents[node.id]) path.push(node);
+  return path.reverse().reduce(fieldPath, '');
+}
+
+function getField(path) {
+  if (!path) return undefined;
+  try { return findSolField(file, path); } catch { return undefined; }
+}
+
+function setFolder(field) {
+  folder = field;
+  page = 1;
+  filter.value = '';
+  renderBrowser();
+  select(field);
+}
+
+function renderBreadcrumbs() {
+  breadcrumbs.hidden = mode !== 'directory';
+  if (breadcrumbs.hidden) return;
+  const root = button('根目录', 'sol-crumb');
+  root.addEventListener('click', () => setFolder(undefined));
+  breadcrumbs.replaceChildren(root);
+  const trail = [];
+  for (let node = folder; node; node = parents[node.id]) trail.unshift(node);
+  for (const node of trail) {
+    const crumb = button(clip(nameOf(node), 50), 'sol-crumb');
+    crumb.title = nameOf(node);
+    if (node === folder) crumb.setAttribute('aria-current', 'location');
+    crumb.addEventListener('click', () => setFolder(node));
+    const separator = element('span', '', '/');
+    separator.setAttribute('aria-hidden', 'true');
+    breadcrumbs.append(separator, crumb);
+  }
+}
+
+function row(field) {
+  const tr = element('tr');
+  const title = mode === 'list' ? labels[field.id] : nameOf(field);
+  const name = button(clip(title), 'sol-item-name');
+  name.title = title;
+  name.dataset.field = field.id;
+  name.classList.toggle('is-folder', Boolean(field.children));
+  name.setAttribute('aria-pressed', String(selected === field));
+  name.addEventListener('click', () => {
+    select(field);
+    revealInspector();
+  });
+  const cell = element('td');
+  cell.append(name);
+  const type = element('td');
+  type.append(element('span', 'sol-type', kinds[field.kind]));
+  const value = element('td', 'sol-cell-value', describe(field));
+  const actions = element('td');
+  const group = element('div', 'sol-row-actions');
+  if (field.children) {
+    const open = button('进入', 'sol-row-button');
+    open.setAttribute('aria-label', '进入 ' + title);
+    open.addEventListener('click', () => {
+      mode = 'directory';
+      setFolder(field);
     });
-    item.append(group);
-  } else {
-    const button = element('button', 'sol-row');
-    button.type = 'button';
-    button.dataset.solField = field.id;
-    button.setAttribute('aria-pressed', String(selected === field));
-    button.append(labelRow(field, searchResult));
-    item.append(button);
+    group.append(open);
   }
-  return item;
+  if (canDeleteSolField(field)) {
+    const remove = button('删除', 'sol-row-button sol-remove');
+    remove.setAttribute('aria-label', '删除 ' + title);
+    remove.addEventListener('click', () => removeField(field));
+    group.append(remove);
+  }
+  actions.append(group);
+  tr.append(cell, type, value, actions);
+  return tr;
 }
 
-function fieldList(fields, searchResults = false) {
-  const list = element('ul', 'sol-list');
-  let rendered = 0;
-  function appendPage() {
-    list.querySelector(':scope > .sol-more')?.remove();
-    for (const field of fields.slice(rendered, rendered + PAGE_SIZE)) list.append(fieldRow(field, searchResults));
-    rendered += PAGE_SIZE;
-    if (rendered >= fields.length) return;
-    const extra = element('li', 'sol-more');
-    const button = element('button', 'button', `再显示 ${Math.min(PAGE_SIZE, fields.length - rendered)} 项`);
-    button.type = 'button';
-    button.addEventListener('click', () => {
-      const firstNew = list.childElementCount - 1;
-      appendPage();
-      const item = list.children[firstNew];
-      item?.querySelector('button, summary')?.focus();
-    }, { once: true });
-    extra.append(button);
-    list.append(extra);
+function renderBrowser() {
+  for (const toggle of editor.querySelectorAll('[data-sol-mode]')) {
+    toggle.setAttribute('aria-pressed', String(toggle.dataset.solMode === mode));
   }
-  appendPage();
-  return list;
-}
-
-function renderTree() {
+  find('[data-sol-name-heading]').textContent = mode === 'list' ? '字段路径' : '字段名';
+  filter.placeholder = mode === 'list' ? '搜索名称或路径' : '搜索当前目录';
+  filter.setAttribute('aria-label', filter.placeholder);
+  addButton.disabled = mode === 'directory' && Boolean(folder) && !canAddSolField(folder);
+  addButton.title = addButton.disabled ? '此目录的结构由类或容器定义' : '';
   const query = filter.value.trim().toLocaleLowerCase();
-  const fields = query ? file.fields.filter((field) => paths[field.id].search.includes(query)) : file.roots;
-  tree.replaceChildren(fields.length ? fieldList(fields, Boolean(query)) : element('p', 'sol-hint', query ? '没有找到匹配字段。' : '此存档还没有字段。'));
-}
-
-function refreshRow(field) {
-  const row = tree.querySelector(`[data-sol-field="${field.id}"]`);
-  if (row) row.querySelector('.sol-preview').textContent = describe(field);
-}
-
-function sameValue(left, right) {
-  if (left instanceof Uint8Array && right instanceof Uint8Array) {
-    return left.length === right.length && left.every((value, i) => value === right[i]);
+  const fields = mode === 'directory' ? folder?.children ?? file.roots : file.fields;
+  const matched = query ? fields.filter((field) => (mode === 'directory' ? field.name : labels[field.id]).toLocaleLowerCase().includes(query)) : fields;
+  const size = Number(pageSize.value);
+  pageCount = Math.max(1, Math.ceil(matched.length / size));
+  page = Math.max(1, Math.min(page, pageCount));
+  const start = (page - 1) * size;
+  const visible = matched.slice(start, start + size);
+  rows.replaceChildren(...visible.map(row));
+  find('.sol-table-wrap').scrollTop = 0;
+  if (!visible.length) {
+    const empty = element('td', 'sol-empty', query ? '没有找到匹配的变量。' : '这个目录没有变量。');
+    empty.colSpan = 4;
+    const tr = element('tr');
+    tr.append(empty);
+    rows.append(tr);
   }
-  return Object.is(left, right);
+  find('[data-sol-range]').textContent = matched.length
+    ? (start + 1).toLocaleString() + '–' + (start + visible.length).toLocaleString() + ' / ' + matched.length.toLocaleString() + ' 项'
+    : '0 项';
+  pageInput.value = page;
+  pageInput.max = pageCount;
+  pageInput.disabled = pageCount === 1;
+  find('[data-sol-page-count]').textContent = '/ ' + pageCount;
+  previousPage.disabled = page <= 1;
+  nextPage.disabled = page >= pageCount;
+  renderBreadcrumbs();
 }
 
-function valueForm(field) {
-  const form = element('form', 'sol-form');
-  const label = element('label', '', field.kind === 'date' ? '时间戳（毫秒）' : field.kind === 'bytes' ? '十六进制字节' : '字段值');
-  label.htmlFor = 'sol-value';
-  let input;
-  if (field.kind === 'boolean') {
-    input = element('select');
-    for (const [value, text] of [['true', '真（true）'], ['false', '假（false）']]) {
-      const option = element('option', '', text);
+function revealInspector() {
+  if (window.matchMedia('(max-width: 900px)').matches) {
+    inspectorTitle.scrollIntoView({ block: 'start' });
+    inspectorTitle.focus({ preventScroll: true });
+  }
+}
+
+function typeOptions(select, types, preferred) {
+  const options = types.map((kind) => {
+    const option = element('option', '', kinds[kind]);
+    option.value = kind;
+    return option;
+  });
+  select.replaceChildren(...options);
+  select.value = types.includes(preferred) ? preferred : 'string';
+}
+
+function inputFor(kind, value) {
+  let node;
+  if (kind === 'boolean') {
+    node = element('select');
+    for (const [value, label] of [['true', '真（true）'], ['false', '假（false）']]) {
+      const option = element('option', '', label);
       option.value = value;
-      input.append(option);
+      node.append(option);
     }
-  } else if (['xml', 'bytes', 'string'].includes(field.kind)) {
-    input = element('textarea');
-    input.rows = field.kind === 'string' ? 3 : 6;
-    input.spellcheck = false;
+  } else if (['string', 'bytes', 'xml'].includes(kind)) {
+    node = element('textarea');
+    node.rows = kind === 'string' ? 3 : 5;
+    node.spellcheck = false;
   } else {
-    input = element('input');
-    input.type = 'text';
-    input.autocomplete = 'off';
+    node = element('input');
+    node.type = 'text';
+    node.autocomplete = 'off';
   }
-  input.id = 'sol-value';
-  input.value = fieldInput(field, currentValue(field));
-  const note = element('p', 'sol-field-note');
-  note.id = 'sol-field-message';
-  note.setAttribute('role', 'status');
-  input.setAttribute('aria-describedby', note.id);
-  const actions = element('div', 'sol-actions');
-  const apply = element('button', 'button button-primary', '应用修改');
-  apply.type = 'submit';
-  const restore = element('button', 'button button-text', '恢复原值');
-  restore.type = 'button';
-  restore.disabled = !edits.has(field.id);
-  actions.append(apply, restore);
-  form.append(label, input, note, actions);
+  node.id = 'sol-value';
+  node.value = value;
+  return node;
+}
 
-  function applyValue(value, message) {
-    if (sameValue(value, field.value)) edits.delete(field.id);
-    else edits.set(field.id, value);
-    downloaded = false;
-    input.removeAttribute('aria-invalid');
-    note.textContent = message;
-    restore.disabled = !edits.has(field.id);
-    refreshRow(field);
-    updateStatus();
+function defaultInput(kind) {
+  if (kind === 'boolean') return 'false';
+  if (['number', 'integer', 'date'].includes(kind)) return '0';
+  return '';
+}
+
+function valueEditor(form, type, field) {
+  const group = element('div');
+  const label = element('label');
+  label.htmlFor = 'sol-value';
+  group.append(label);
+  let input;
+  let lastKind = type.value;
+  const drafts = new Map();
+  function sync() {
+    if (input) drafts.set(lastKind, input.value);
+    input?.remove();
+    input = undefined;
+    const kind = type.value;
+    lastKind = kind;
+    group.hidden = ['null', 'undefined', 'object', 'array'].includes(kind);
+    if (group.hidden) return;
+    const startValue = field?.kind === kind ? fieldInput(field) : defaultInput(kind);
+    label.textContent = { date: '时间戳（毫秒）', bytes: '十六进制字节' }[kind] ?? '变量值';
+    input = inputFor(kind, drafts.get(kind) ?? startValue);
+    group.append(input);
   }
+  form.append(group);
+  type.addEventListener('change', sync);
+  sync();
+  return {
+    read() {
+      const value = parseSolValue(type.value, input?.value ?? '', field);
+      if (type.value === 'bytes' && value.length > BYTE_EDITOR_LIMIT) throw new Error('字节数组超过 64 KiB 编辑上限');
+      return value;
+    },
+    sync,
+  };
+}
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    try {
-      const value = parseFieldInput(field, input.value);
-      if (field.kind === 'bytes' && value.length > BYTE_EDITOR_LIMIT) throw new Error('字节数组超过 64 KiB 编辑上限');
-      applyValue(value, '已应用。');
-    } catch (exception) {
-      input.setAttribute('aria-invalid', 'true');
-      note.textContent = exception.message;
-      input.focus();
-    }
-  });
-  restore.addEventListener('click', () => {
-    input.value = fieldInput(field);
-    applyValue(field.value, '已恢复原值。');
-    input.focus();
-  });
-  return form;
+function fieldLabel(name, target) {
+  const label = element('label', '', name);
+  label.htmlFor = target;
+  return label;
 }
 
 function select(field) {
-  const previous = tree.querySelector('[aria-pressed="true"]');
-  previous?.setAttribute('aria-pressed', 'false');
   selected = field;
+  for (const name of rows.querySelectorAll('[data-field]')) name.setAttribute('aria-pressed', String(Number(name.dataset.field) === field?.id));
+  inspectorTitle.textContent = '变量详情';
   inspector.replaceChildren();
   if (!field) {
-    inspector.append(element('p', 'sol-hint', '选择一个字段即可查看或编辑。'));
+    inspector.append(element('p', 'sol-hint', '选择一个变量即可查看或编辑。'));
     return;
   }
-  tree.querySelector(`[data-sol-field="${field.id}"]`)?.setAttribute('aria-pressed', 'true');
-  inspector.append(
-    element('p', 'sol-path', paths[field.id].label),
-    element('p', 'sol-hint', [kinds[field.kind], field.detail, field.reference === undefined ? '' : `对象 #${field.reference}`].filter(Boolean).join(' · ')),
-  );
-  if (editable(field)) {
-    inspector.append(valueForm(field));
-  } else {
-    inspector.append(element('p', 'sol-hint', `${describe(field)}（只读）`));
-    if (field.target) {
-      const button = element('button', 'button', '查看被引用字段');
-      button.type = 'button';
-      button.addEventListener('click', () => select(field.target));
-      inspector.append(button);
+  const path = pathOf(field);
+  inspector.append(element('p', 'sol-path', path));
+  inspector.append(element('p', 'sol-hint', [kinds[field.kind], field.detail, field.children ? describe(field) : ''].filter(Boolean).join(' · ')));
+  const types = availableSolTypes(field.embedded ? 3 : field.version, field);
+  if (types.length && (field.kind !== 'bytes' || field.value.length <= BYTE_EDITOR_LIMIT)) {
+    const form = element('form', 'sol-form');
+    const type = element('select');
+    type.id = 'sol-type';
+    typeOptions(type, types, field.kind);
+    type.disabled = types.length === 1;
+    form.append(fieldLabel('变量类型', type.id), type);
+    const value = valueEditor(form, type, field);
+    const feedback = element('p', 'sol-field-note');
+    feedback.setAttribute('role', 'status');
+    const formActions = element('div', 'sol-actions');
+    const apply = button('应用修改', 'button button-primary');
+    apply.type = 'submit';
+    formActions.append(apply);
+    form.append(feedback, formActions);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      try {
+        const next = changeSolField(file, field, type.value, value.read());
+        if (next === file) {
+          feedback.textContent = '变量没有变化。';
+          return;
+        }
+        if (field.children?.length && type.value !== field.kind && !window.confirm('转换类型会移除该变量的子项。继续吗？')) return;
+        commit(next, '修改已应用', path, field.id);
+      } catch (exception) {
+        feedback.textContent = exception.message;
+      }
+    });
+    inspector.append(form);
+  } else if (!field.children) {
+    inspector.append(element('p', 'sol-hint', describe(field) + '（只读）'));
+  }
+  const actions = element('div', 'sol-actions sol-inspector-actions');
+  if (field.children) {
+    const open = button('查看目录');
+    open.addEventListener('click', () => {
+      mode = 'directory';
+      setFolder(field);
+      find('#sol-fields-title').scrollIntoView({ block: 'nearest' });
+    });
+    actions.append(open);
+    if (canAddSolField(field)) {
+      const add = button('在此新建');
+      add.addEventListener('click', () => showAdd(field));
+      actions.append(add);
     }
+  }
+  if (field.target) {
+    const jump = button('查看被引用变量');
+    jump.addEventListener('click', () => select(field.target));
+    actions.append(jump);
+  }
+  if (canDeleteSolField(field)) {
+    const remove = button('删除变量', 'button sol-remove');
+    remove.addEventListener('click', () => removeField(field));
+    actions.append(remove);
+  }
+  if (actions.children.length) inspector.append(actions);
+}
+
+function showAdd(parent) {
+  inspectorTitle.textContent = '新增变量';
+  const form = element('form', 'sol-form');
+  const path = element('input');
+  path.id = 'sol-new-path';
+  path.type = 'text';
+  path.autocomplete = 'off';
+  path.required = true;
+  path.placeholder = '例如 progress.gold';
+  if (parent) path.value = pathOf(parent) + (parent.denseCount !== undefined ? '[' + parent.denseCount + ']' : '.');
+  const help = element('p', 'sol-hint', '支持点号和 [索引]。缺少的中间层会自动创建。');
+  help.id = 'sol-new-path-note';
+  path.setAttribute('aria-describedby', help.id);
+  const type = element('select');
+  type.id = 'sol-new-type';
+  typeOptions(type, availableSolTypes(parent?.embedded ? 3 : parent?.version ?? file.version), 'string');
+  form.append(fieldLabel('字段路径', path.id), path, help, fieldLabel('变量类型', type.id), type);
+  const value = valueEditor(form, type);
+  path.addEventListener('input', () => {
+    try {
+      const version = solPathVersion(file, parseSolPath(path.value));
+      const types = availableSolTypes(version);
+      if (type.options.length !== types.length) {
+        typeOptions(type, types, type.value);
+        value.sync();
+      }
+    } catch {
+      // An unfinished path is validated on submission.
+    }
+  });
+  const feedback = element('p', 'sol-field-note');
+  feedback.setAttribute('role', 'status');
+  const actions = element('div', 'sol-actions');
+  const create = button('创建变量', 'button button-primary');
+  create.type = 'submit';
+  const cancel = button('取消');
+  cancel.addEventListener('click', () => select(selected));
+  actions.append(create, cancel);
+  form.append(feedback, actions);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    try {
+      const parts = parseSolPath(path.value);
+      const next = addSolField(file, parts, type.value, value.read());
+      commit(next, '已新增变量', path.value);
+    } catch (exception) {
+      feedback.textContent = exception.message;
+    }
+  });
+  inspector.replaceChildren(form);
+  revealInspector();
+  path.focus({ preventScroll: true });
+}
+
+function removeField(field) {
+  if (field.children?.length || field.slot === 'dense') {
+    const prompt = field.slot === 'dense'
+      ? '删除数组项后，后续索引会前移。要删除 ' + clip(nameOf(field), 50) + ' 吗？'
+      : '删除 ' + clip(nameOf(field), 50) + ' 及其中的变量吗？';
+    if (!window.confirm(prompt)) return;
+  }
+  try {
+    const parent = parents[field.id];
+    const currentFolder = folder === field ? parent : folder;
+    commit(deleteSolField(file, field, parent), '已删除变量', pathOf(parent), undefined, currentFolder);
+  } catch (exception) {
+    notifyError(exception.message);
+    error.scrollIntoView({ block: 'nearest' });
   }
 }
 
-function indexFields(fields, parent = '') {
-  for (const field of fields) {
-    const name = fieldName(field);
-    const label = truncate(parent ? `${parent} › ${name}` : name, 200);
-    paths[field.id] = { label, search: `${label} ${truncate(name, 1024)}`.toLocaleLowerCase() };
-    if (field.children) indexFields(field.children, label);
-  }
+function showFile(next, folderPath, selectPath, selectedId) {
+  file = next;
+  parents = [];
+  labels = [];
+  index(file.roots);
+  folder = getField(folderPath);
+  if (!folder?.children) folder = undefined;
+  selected = getField(selectPath) ?? file.fields[selectedId];
+  renderBrowser();
+  select(selected);
 }
+
+function commit(next, message, selectPath, selectedId, nextFolder = folder) {
+  const entry = { bytes: file.bytes, folder: pathOf(folder), selected: pathOf(selected) };
+  history.push(entry);
+  historyBytes += entry.bytes.length;
+  while (history.length > 1 && (history.length > 20 || historyBytes > MAX_SOL_SIZE)) historyBytes -= history.shift().bytes.length;
+  revision++;
+  notifyError();
+  showFile(next, pathOf(nextFolder), selectPath, selectedId);
+  updateStatus(message);
+  const feedback = inspector.querySelector('.sol-field-note');
+  if (feedback) feedback.textContent = message;
+}
+
+undoButton.addEventListener('click', () => {
+  const entry = history.pop();
+  if (!entry) return;
+  historyBytes -= entry.bytes.length;
+  revision--;
+  notifyError();
+  showFile(parseSol(entry.bytes), entry.folder, entry.selected);
+  updateStatus('已撤销上一步');
+});
 
 function load(bytes, name) {
   const next = parseSol(bytes);
-  file = next;
   filename = name;
-  downloaded = false;
-  edits.clear();
-  paths = [];
-  indexFields(file.roots);
+  originalBytes = next.bytes;
+  downloadedBytes = undefined;
+  revision = 0;
+  history.length = 0;
+  historyBytes = 0;
+  page = 1;
   filter.value = '';
-  selected = undefined;
-  const sharedName = file.name && file.name !== filename.replace(/\.sol$/i, '') ? ` · ${file.name}` : '';
-  fileSummary.textContent = `${filename} · AMF${file.version}${sharedName}`;
   workspace.hidden = false;
-  renderTree();
-  select(file.roots.find(editable));
-  updateStatus(file.sizeMismatch ? '文件头的长度与实际大小不同，导出修改时会重算' : '');
+  showFile(next, '', '', next.roots.find((field) => field.edit)?.id);
+  const sharedName = next.name && next.name !== filename.replace(/\.sol$/i, '') ? ' · ' + next.name : '';
+  fileSummary.textContent = filename + ' · AMF' + next.version + sharedName;
+  updateStatus(next.sizeMismatch ? '原存档的文件头长度与实际大小不同' : '');
 }
 
 function mayReplace() {
-  return edits.size === 0 || downloaded || window.confirm('当前存档有尚未下载的修改。要打开其他文件吗？');
+  return !file || file.bytes === originalBytes || file.bytes === downloadedBytes || window.confirm('当前存档有尚未下载的修改。要打开其他文件吗？');
 }
 
 async function openFile(selectedFile) {
@@ -272,7 +503,7 @@ async function openFile(selectedFile) {
     const bytes = new Uint8Array(await selectedFile.arrayBuffer());
     if (currentLoad === loadId) load(bytes, selectedFile.name);
   } catch (exception) {
-    if (currentLoad === loadId) notifyError(`无法打开存档。${exception.message}`);
+    if (currentLoad === loadId) notifyError('无法打开存档。' + exception.message);
   }
 }
 
@@ -303,29 +534,39 @@ dropTarget.addEventListener('drop', (event) => {
   if (event.dataTransfer.files.length > 1) notifyError('请一次拖入一个 .sol 文件。');
   else openFile(event.dataTransfer.files[0]);
 });
-filter.addEventListener('input', renderTree);
-tree.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-sol-field]');
-  if (button) {
-    select(file.fields[Number(button.dataset.solField)]);
-    if (window.matchMedia('(max-width: 700px)').matches) inspector.closest('.sol-panel').scrollIntoView({ block: 'nearest' });
-  }
+for (const toggle of editor.querySelectorAll('[data-sol-mode]')) {
+  toggle.addEventListener('click', () => {
+    if (mode === toggle.dataset.solMode) return;
+    mode = toggle.dataset.solMode;
+    page = 1;
+    renderBrowser();
+  });
+}
+filter.addEventListener('input', () => {
+  page = 1;
+  renderBrowser();
 });
+pageSize.addEventListener('change', () => {
+  page = 1;
+  renderBrowser();
+});
+previousPage.addEventListener('click', () => { page--; renderBrowser(); });
+nextPage.addEventListener('click', () => { page++; renderBrowser(); });
+pageInput.addEventListener('change', () => {
+  page = Math.trunc(Number(pageInput.value)) || 1;
+  renderBrowser();
+});
+addButton.addEventListener('click', () => showAdd(mode === 'directory' ? folder : undefined));
 find('[data-sol-download]').addEventListener('click', () => {
   notifyError();
-  try {
-    const bytes = exportSol(file, edits);
-    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
-    const link = element('a');
-    link.href = url;
-    link.download = /\.sol$/i.test(filename) ? filename : `${filename}.sol`;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
-    downloaded = true;
-    updateStatus('已生成下载文件');
-  } catch (exception) {
-    notifyError(`无法导出存档。${exception.message}`);
-  }
+  const url = URL.createObjectURL(new Blob([file.bytes], { type: 'application/octet-stream' }));
+  const link = element('a');
+  link.href = url;
+  link.download = /\.sol$/i.test(filename) ? filename : filename + '.sol';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  downloadedBytes = file.bytes;
+  updateStatus('已生成下载文件');
 });

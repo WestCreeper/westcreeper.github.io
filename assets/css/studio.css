@@ -921,8 +921,17 @@ svg {
   font-size: 13px;
   font-weight: 650;
 }
+.resource-note {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.resource-note a {
+  color: var(--green);
+  text-decoration: underline;
+}
 .sol-page {
-  padding-top: 34px;
+  padding-top: 32px;
 }
 .sol-page .breadcrumbs {
   margin-bottom: 0;
@@ -930,9 +939,22 @@ svg {
 .sol-page .sol-intro {
   padding-top: 12px;
 }
+.sol-page :is(h2, label) {
+  margin: 0;
+}
+.sol-page h2 {
+  font-size: 17px;
+}
+.sol-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .sol-file-panel,
 .sol-panel {
-  padding: 22px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
@@ -942,6 +964,7 @@ svg {
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
+  padding: 18px 22px;
 }
 .sol-file-panel.is-dragging {
   outline: 2px dashed var(--green);
@@ -952,36 +975,76 @@ svg {
   flex: 1 1 200px;
   min-width: 0;
 }
-.sol-page h2 {
-  margin: 0 0 8px;
-  font-size: 17px;
+.sol-file-info p {
+  margin-top: 4px;
 }
 .sol-actions,
-.sol-workspace-bar {
+.sol-workspace-bar,
+.sol-fields-heading,
+.sol-browse-toolbar,
+.sol-pagination,
+.sol-crumbs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
-.sol-workspace-bar {
+.sol-workspace-bar,
+.sol-fields-heading,
+.sol-browse-toolbar,
+.sol-pagination {
   justify-content: space-between;
-  margin: 18px 0 10px;
+}
+.sol-workspace-bar {
+  margin: 18px 0 12px;
 }
 .sol-workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 14px;
   align-items: start;
 }
-.sol-page label {
-  display: block;
-  margin: 10px 0 6px;
+.sol-panel {
+  min-width: 0;
+}
+.sol-fields-heading {
+  padding: 15px 18px 8px;
+}
+.sol-fields-heading .button {
+  color: var(--green);
+}
+.sol-browse-toolbar {
+  padding: 4px 18px 12px;
+}
+.sol-mode {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.sol-mode button {
+  border: 0;
+  background: transparent;
+  border-radius: 5px;
+  padding: 6px 11px;
   color: var(--muted);
   font-size: 13px;
+  white-space: nowrap;
+}
+.sol-mode button[aria-pressed="true"] {
+  background: var(--green-light);
+  color: var(--green);
+  font-weight: 700;
+}
+.sol-search {
+  flex: 1 1 150px;
+  max-width: 260px;
 }
 .sol-page :is(input:not([type="file"]), select, textarea) {
   width: 100%;
-  padding: 9px 12px;
+  min-width: 0;
+  padding: 7px 10px;
   color: var(--ink);
   background: var(--bg);
   border: 1px solid var(--line);
@@ -996,83 +1059,171 @@ svg {
   outline-offset: 2px;
 }
 .sol-page button:disabled {
-  opacity: 0.5;
+  opacity: 0.48;
   cursor: default;
+  transform: none;
 }
-.sol-tree {
-  margin-top: 12px;
-  max-height: 460px;
-  overflow: auto;
-}
-.sol-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.sol-branch > .sol-list {
-  padding-left: 8px;
-  margin-left: 5px;
-  border-left: 1px solid var(--line);
-}
-.sol-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 3px 12px;
-  width: 100%;
-  padding: 8px;
-  border: 0;
-  border-radius: 5px;
-  text-align: start;
-  cursor: pointer;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-summary.sol-row {
-  display: list-item;
-}
-.sol-row:is(:hover, [aria-pressed="true"]) {
-  background: var(--green-light);
-}
-.sol-key {
-  font-size: 13px;
-  font-weight: 650;
-}
-.sol-preview {
+.sol-crumbs {
+  padding: 0 18px 12px;
   color: var(--muted);
   font-size: 12px;
 }
-summary.sol-row .sol-preview {
-  margin-left: 8px;
+.sol-crumb {
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--green);
 }
-.sol-more {
-  margin-top: 7px;
-}
-.sol-path {
-  margin: 8px 0 3px;
+.sol-crumb[aria-current] {
+  background: var(--green-light);
   font-weight: 650;
+}
+.sol-table-wrap {
+  overflow: auto;
+  max-height: 570px;
+}
+.sol-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 13px;
+}
+.sol-table th,
+.sol-table td {
+  padding: 8px 9px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
   overflow-wrap: anywhere;
 }
-.sol-inspector .sol-hint + .sol-hint,
-.sol-inspector .sol-hint + .button {
-  margin-top: 10px;
+.sol-table :is(th, td):first-child {
+  padding-left: 18px;
+}
+.sol-table :is(th, td):last-child {
+  padding-right: 15px;
+}
+.sol-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+.sol-table th:first-child { width: 40%; }
+.sol-table th:nth-child(2) { width: 15%; }
+.sol-table th:last-child { width: 100px; }
+.sol-table tbody tr:has(.sol-item-name[aria-pressed="true"]) {
+  background: var(--green-light);
+}
+.sol-item-name {
+  max-width: 100%;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  font-weight: 650;
+  text-align: start;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.sol-item-name:is(:hover, .is-folder) {
+  color: var(--green);
+}
+.sol-item-name:hover {
+  text-decoration: underline;
+}
+.sol-type {
+  display: inline-block;
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.sol-cell-value {
+  color: var(--muted);
+}
+.sol-row-actions,
+.sol-page-buttons,
+.sol-page-size {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sol-row-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.sol-row-button {
+  border: 0;
+  border-radius: 5px;
+  padding: 4px;
+  color: var(--green);
+  font-size: 12px;
+}
+.sol-remove {
+  color: var(--muted);
+}
+.sol-row-button:hover {
+  background: var(--green-light);
+  color: var(--ink);
+}
+.sol-table .sol-empty {
+  padding: 24px 18px;
+  color: var(--muted);
+}
+.sol-pagination {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sol-page .sol-pagination select {
+  width: auto;
+}
+.sol-page .sol-pagination input {
+  width: 56px;
+  padding-right: 3px;
+}
+.sol-pagination .button {
+  padding: 3px 10px;
+  min-height: 32px;
+  font-size: 16px;
 }
 .sol-inspector {
-  scroll-margin-top: 90px;
+  padding: 16px 18px 18px;
 }
-.sol-form {
-  margin-top: 15px;
+.sol-inspector h2 {
+  scroll-margin-top: 93px;
+  margin-bottom: 10px;
+}
+.sol-path {
+  margin: 0 0 4px;
+  font-weight: 650;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.sol-form label {
+  display: block;
+  margin: 12px 0 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.sol-form .sol-hint {
+  margin-top: 4px;
 }
 .sol-field-note {
-  min-height: 18px;
+  min-height: 17px;
   margin: 4px 0 8px;
   color: var(--muted);
   font-size: 13px;
 }
+.sol-inspector-actions {
+  margin-top: 12px;
+}
 .sol-help {
   max-width: 780px;
-  margin-top: 32px;
+  margin-top: 28px;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.85;
@@ -1094,15 +1245,6 @@ summary.sol-row .sol-preview {
   color: var(--green);
   text-decoration: underline;
 }
-.resource-note {
-  margin-top: 24px;
-  color: var(--muted);
-  font-size: 14px;
-}
-.resource-note a {
-  color: var(--green);
-  text-decoration: underline;
-}
 .sol-error {
   margin: 12px 0;
   padding: 10px 14px;
@@ -1112,21 +1254,44 @@ summary.sol-row .sol-preview {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-@media (max-width: 700px) {
-  .sol-page {
-    padding-top: 22px;
+@media (min-width: 901px) {
+  .sol-inspector {
+    position: sticky;
+    top: 105px;
   }
+}
+@media (max-width: 900px) {
   .sol-workspace {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sol-file-panel,
-  .sol-panel {
-    padding: 16px;
-  }
-  .sol-tree {
-    max-height: 275px;
+  .sol-table-wrap {
+    max-height: 460px;
   }
 }
+@media (max-width: 540px) {
+  .sol-page {
+    padding-top: 22px;
+  }
+  .sol-file-panel {
+    padding: 14px;
+  }
+  .sol-table :is(th, td):first-child {
+    padding-left: 10px;
+  }
+  .sol-table :is(th, td):last-child {
+    padding-right: 8px;
+  }
+  .sol-table th:last-child {
+    width: 53px;
+  }
+  .sol-table th:nth-child(2) {
+    width: 19%;
+  }
+  .sol-search {
+    max-width: none;
+  }
+}
+
 .filter-bar {
   display: flex;
   align-items: center;

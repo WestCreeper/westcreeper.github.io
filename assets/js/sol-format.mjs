@@ -18,6 +18,8 @@ class SolReader {
     this.stringTokens = [];
     this.objects = [];
     this.traits = [];
+    this.objectTokens = [];
+    this.traitTokens = [];
   }
 
   fail(message) {
@@ -110,22 +112,30 @@ class SolReader {
     return this.byte() !== 0;
   }
 
-  properties0(depth) {
+  properties0(node, depth) {
     const fields = [];
     for (;;) {
+      const start = this.pos;
       const length = this.u16();
       if (length === 0 && this.bytes[this.pos] === 9) {
         this.byte();
+        node.namedEnd = start;
         return fields;
       }
-      fields.push(this.value(this.text(length), 0, depth));
+      fields.push(this.member(this.text(length), 0, depth, start, 'named'));
     }
+  }
+
+  member(name, version, depth, entry, slot) {
+    return Object.assign(this.value(name, version, depth), { entry, slot });
   }
 
   value(name, version, depth) {
     const node = this.makeField(name, depth);
+    Object.assign(node, { start: this.pos, version });
     if (version === 0) this.value0(node, depth + 1);
     else this.value3(node, depth + 1);
+    node.end = this.pos;
     return node;
   }
 
@@ -147,14 +157,17 @@ class SolReader {
         node.kind = marker === 8 ? 'array' : 'object';
         if (marker === 8) this.u32(); // The ECMA-array count is advisory.
         if (marker === 16) node.detail = this.text(this.u16());
-        node.children = this.properties0(depth);
+        node.children = this.properties0(node, depth);
         break;
       case 5: node.kind = 'null'; break;
       case 6: node.kind = 'undefined'; break;
       case 7: Object.assign(node, { kind: 'reference', value: this.u16() }); break;
       case 10:
         node.kind = 'array';
-        node.children = Array.from({ length: this.count(this.u32()) }, (_, i) => this.value(String(i), 0, depth));
+        node.countStart = this.pos;
+        node.denseCount = this.count(this.u32());
+        node.countEnd = this.pos;
+        node.children = Array.from({ length: node.denseCount }, (_, i) => this.member(String(i), 0, depth, this.pos, 'dense'));
         break;
       case 11:
         this.scalar(node, 'date', 'f64', () => this.f64());
@@ -162,43 +175,54 @@ class SolReader {
         break;
       case 13: node.kind = 'unsupported'; break;
       case 15: this.scalar(node, 'xml', 'text32', () => this.text(this.u32())); break;
-      case 17: this.value3(node, depth); break;
+      case 17:
+        node.embedded = true;
+        this.value3(node, depth);
+        break;
       default: this.fail(`无法识别的 AMF0 类型 0x${marker.toString(16)}`);
     }
   }
 
   // Returns the inline header for an object or sets a read-only reference node.
   objectHeader(node) {
+    const start = this.pos;
     const header = this.u29();
     if (!(header & 1)) {
       const index = header >>> 1;
       const target = this.lookup(this.objects, index, '对象');
       Object.assign(node, { kind: 'reference', value: index, target });
+      this.objectTokens.push({ start, end: this.pos, target });
       return null;
     }
     node.reference = this.objects.length;
     this.objects.push(node);
+    this.objectTokens.push({ start: node.start, target: node });
     return header;
   }
 
-  dynamic3(depth) {
+  dynamic3(node, depth) {
     const fields = [];
     for (;;) {
-      const { value: name } = this.string3();
-      if (!name) return fields;
-      fields.push(this.value(name, 3, depth));
+      const { start, value: name } = this.string3();
+      if (!name) {
+        node.namedEnd = start;
+        return fields;
+      }
+      fields.push(this.member(name, 3, depth, start, 'named'));
     }
   }
 
-  object3(node, header, depth) {
+  object3(node, header, depth, start) {
     let trait;
     if (header & 2) {
       const className = this.string3().value;
       const names = Array.from({ length: this.count(header >>> 4) }, () => this.string3().value);
       trait = { className, names, external: Boolean(header & 4), dynamic: Boolean(header & 8) };
       this.traits.push(trait);
+      this.traitTokens.push({ start, target: trait });
     } else {
       trait = this.lookup(this.traits, header >>> 2, '类定义');
+      this.traitTokens.push({ start, end: this.pos, target: trait });
     }
     node.kind = 'object';
     node.detail = trait.className;
@@ -210,7 +234,7 @@ class SolReader {
       return;
     }
     node.children = trait.names.map((name) => this.value(name, 3, depth));
-    if (trait.dynamic) node.children = node.children.concat(this.dynamic3(depth));
+    if (trait.dynamic) node.children = node.children.concat(this.dynamic3(node, depth));
   }
 
   vector3(node, length, marker, depth) {
@@ -221,7 +245,7 @@ class SolReader {
     node.detail = `Vector.<${className || '*'}>${fixed ? ' · 定长' : ''}`;
     const count = this.count(length, marker === 15 ? 8 : marker === 16 ? 1 : 4);
     node.children = Array.from({ length: count }, (_, index) => {
-      if (marker === 16) return this.value(String(index), 3, depth);
+      if (marker === 16) return this.member(String(index), 3, depth, this.pos, 'vector');
       const field = this.makeField(String(index), depth);
       if (marker === 13) this.scalar(field, 'integer', 'i32', () => this.i32());
       if (marker === 14) this.scalar(field, 'integer', 'u32', () => this.u32());
@@ -268,11 +292,14 @@ class SolReader {
       this.scalar(node, 'date', 'f64', () => this.f64());
     } else if (marker === 9) {
       node.kind = 'array';
-      const named = this.dynamic3(depth);
-      const dense = Array.from({ length: this.count(length) }, (_, i) => this.value(String(i), 3, depth));
+      node.countStart = start;
+      node.countEnd = this.pos;
+      const named = this.dynamic3(node, depth);
+      node.denseCount = this.count(length);
+      const dense = Array.from({ length: node.denseCount }, (_, i) => this.member(String(i), 3, depth, this.pos, 'dense'));
       node.children = named.concat(dense);
     } else if (marker === 10) {
-      this.object3(node, header, depth);
+      this.object3(node, header, depth, start);
     } else if (marker >= 13 && marker <= 16) {
       this.vector3(node, length, marker, depth);
     } else {
@@ -304,12 +331,16 @@ class SolReader {
         const recordLength = this.view.getUint32(this.pos + 2);
         if (recordLength === this.bytes.length - this.pos - 6 && this.view.getUint16(this.pos + 6) === recordLength - 2) break;
       }
+      const start = this.pos;
       const key = version === 0 ? this.text(this.u16()) : this.string3().value;
-      roots.push(this.value(key, version, 0));
+      const node = this.member(key, version, 0, start, 'root');
       this.expect([0], 'SOL 字段之间缺少分隔字节');
+      node.entryEnd = this.pos;
+      roots.push(node);
     }
     return {
       bytes: this.bytes, name, version, roots, fields: this.fields,
+      rootEnd: this.pos, objectTokens: this.objectTokens, traitTokens: this.traitTokens,
       stringTokens: this.stringTokens, sizeMismatch: declaredSize !== this.bytes.length - 6,
     };
   }
@@ -441,7 +472,11 @@ export function exportSol(file, edits) {
     }
   }
 
-  patches.sort((left, right) => left.start - right.start);
+  return applyPatches(file, patches);
+}
+
+function applyPatches(file, patches) {
+  patches.sort((left, right) => left.start - right.start || left.end - right.end);
   const length = patches.reduce((length, patch) => length + patch.bytes.length - (patch.end - patch.start), file.bytes.length);
   if (length > MAX_SOL_SIZE) throw new Error('编辑后的存档超过 32 MB 上限');
   const parts = [];
@@ -454,6 +489,263 @@ export function exportSol(file, edits) {
   const output = concat(parts);
   new DataView(output.buffer).setUint32(2, output.length - 6);
   return output;
+}
+
+const namedSyntax = /^[^.[\]\s"\\]+$/u;
+
+export function fieldPath(parent, field) {
+  if (field.slot === 'dense') return `${parent}[${field.name}]`;
+  if (!namedSyntax.test(field.name) || field.name === '$' || /^\d+$/.test(field.name)) return `${parent}[${JSON.stringify(field.name)}]`;
+  return parent ? `${parent}.${field.name}` : field.name;
+}
+
+export function parseSolPath(input) {
+  const path = input.trim().replace(/^\$(?=\.|\[|$)\.?/, '');
+  const parts = [];
+  const segment = /(?:\[(\d+|"(?:[^"\\]|\\.)*")\]|([^.[\]\s"\\]+))/uy;
+  let position = 0;
+  while (position < path.length) {
+    segment.lastIndex = position;
+    const match = segment.exec(path);
+    if (!match) throw new Error('路径格式不正确，例如 progress.gold、items[0] 或 ["带点.的名称"]');
+    let name = match[2] ?? match[1];
+    const quoted = name.startsWith('"');
+    if (quoted) {
+      try { name = JSON.parse(name); } catch { throw new Error('路径中的引号或转义无效'); }
+    }
+    parts.push({ name, index: !quoted && /^(0|[1-9]\d*)$/.test(name) });
+    position = segment.lastIndex;
+    if (path[position] === '.') {
+      position++;
+      if (position === path.length || path[position] === '[') throw new Error('字段路径中有空段');
+    } else if (position < path.length && path[position] !== '[') {
+      throw new Error('字段路径缺少分隔符');
+    }
+  }
+  if (!parts.length || parts.length > MAX_DEPTH) throw new Error('请输入有效的字段路径');
+  return parts;
+}
+
+function findMember(fields, part, parent) {
+  const matches = fields.filter((field) => field.name === part.name && (parent?.denseCount === undefined || (field.slot === 'dense') === part.index));
+  if (matches.length > 1) throw new Error('路径匹配多个同名字段，请在目录中选择');
+  return matches[0];
+}
+
+export function findSolField(file, path) {
+  let fields = file.roots;
+  let node;
+  for (const part of parseSolPath(path)) {
+    node = findMember(fields, part, node);
+    if (!node) return undefined;
+    fields = node.children ?? [];
+  }
+  return node;
+}
+
+export function solPathVersion(file, parts) {
+  let fields = file.roots;
+  let parent;
+  for (const part of parts) {
+    const node = findMember(fields, part, parent);
+    if (!node) break;
+    parent = node;
+    fields = node.children ?? [];
+  }
+  return parent?.embedded ? 3 : parent?.version ?? file.version;
+}
+
+export const SOL_TYPES = {
+  number: '数字', integer: '整数', boolean: '布尔值', string: '字符串', date: '日期',
+  xml: 'XML', bytes: '字节数组', null: 'null', undefined: 'undefined', object: '对象', array: '数组',
+};
+
+export function availableSolTypes(version, field) {
+  if (field?.kind === 'reference' || field?.kind === 'unsupported') return [];
+  if (field && (field.start === undefined || field.slot === 'vector')) return field.edit ? [field.kind] : [];
+  if (field && !(field.kind in SOL_TYPES)) return [];
+  return Object.keys(SOL_TYPES).filter((kind) => version === 3 || !['integer', 'bytes'].includes(kind));
+}
+
+export function parseSolValue(kind, input, field) {
+  if (['null', 'undefined', 'object', 'array'].includes(kind)) return undefined;
+  const node = field?.kind === kind && field.edit ? field : { kind, edit: { format: kind === 'integer' ? 'i29' : 'f64' } };
+  return parseFieldInput(node, input);
+}
+
+function shortText(value) {
+  const bytes = encoder.encode(value);
+  if (bytes.length > 0xffff) throw new Error('字段名的 UTF-8 编码超过 65,535 字节');
+  return concat([u16(bytes.length), bytes]);
+}
+
+function solValue0(kind, value, children = []) {
+  switch (kind) {
+    case 'number': return concat([byte(0), f64(value)]);
+    case 'boolean': return Uint8Array.of(1, value ? 1 : 0);
+    case 'string': return scalarBytes('str0', value);
+    case 'null': return byte(5);
+    case 'undefined': return byte(6);
+    case 'date': return concat([byte(11), f64(value), u16(0)]);
+    case 'xml': return concat([byte(15), scalarBytes('text32', value)]);
+    case 'object': return concat([byte(3), ...children.flatMap((child) => [shortText(child.name), solValue0(child.kind, child.value, child.children)]), Uint8Array.of(0, 0, 9)]);
+    case 'array': return concat([byte(10), u32(children.length), ...children.map((child) => solValue0(child.kind, child.value, child.children))]);
+    default: throw new Error('AMF0 不支持这种字段类型');
+  }
+}
+
+function writeString3(context, value) {
+  if (!value) return byte(1);
+  const reference = context.strings.get(value);
+  if (reference !== undefined) return u29(reference * 2);
+  context.strings.set(value, context.strings.size);
+  return blob3(encoder.encode(value));
+}
+
+function solValue3(context, kind, value, children = []) {
+  switch (kind) {
+    case 'undefined': return byte(0);
+    case 'null': return byte(1);
+    case 'boolean': return byte(value ? 3 : 2);
+    case 'integer': return concat([byte(4), u29(value & 0x1fffffff)]);
+    case 'number': return concat([byte(5), f64(value)]);
+    case 'string': return concat([byte(6), writeString3(context, value)]);
+    case 'xml':
+    case 'bytes':
+    case 'date':
+      context.objects.size++;
+      if (kind === 'xml') return concat([byte(11), scalarBytes('text3', value)]);
+      if (kind === 'bytes') return concat([byte(12), scalarBytes('bytes3', value)]);
+      return concat([Uint8Array.of(8, 1), f64(value)]);
+    case 'array':
+      context.objects.size++;
+      return concat([byte(9), u29(children.length * 2 + 1), byte(1), ...children.map((child) => solValue3(context, child.kind, child.value, child.children))]);
+    case 'object':
+      context.objects.size++;
+      context.traits.size++;
+      return concat([Uint8Array.of(10, 11, 1), ...children.flatMap((child) => [writeString3(context, child.name), solValue3(context, child.kind, child.value, child.children)]), byte(1)]);
+    default: throw new Error('无法写入此字段类型');
+  }
+}
+
+function rewriteSol(file, change, extra = []) {
+  const { start, end } = change;
+  const context = { strings: new Map(), objects: { size: 0, positions: new Map() }, traits: { size: 0, positions: new Map() } };
+  const keep = (token) => token.start < start || token.start >= end;
+  const events = [change];
+  for (const token of file.stringTokens) {
+    if (keep(token)) events.push({ ...token, write: () => writeString3(context, token.value) });
+  }
+  function reindex(tokens, table, marker) {
+    for (const token of tokens) {
+      if (!keep(token)) continue;
+      events.push({ ...token, write: () => {
+        if (token.end === undefined) {
+          table.positions.set(token.target, table.size++);
+          return undefined;
+        }
+        const index = table.positions.get(token.target);
+        if (index === undefined) throw new Error('其他字段仍引用此对象或类定义，无法删除或替换');
+        return u29(marker === 0 ? index * 2 : index * 4 + marker);
+      } });
+    }
+  }
+  reindex(file.objectTokens, context.objects, 0);
+  reindex(file.traitTokens, context.traits, 1);
+  // An insertion at a token boundary must run before that original token.
+  events.sort((left, right) => left.start - right.start);
+  const patches = extra.slice();
+  for (const event of events) {
+    const bytes = event.write(context);
+    if (bytes) patches.push({ start: event.start, end: event.end, bytes });
+  }
+  return parseSol(applyPatches(file, patches));
+}
+
+function guardLegacyReferences(file, start, end, addsComplex = false) {
+  if (file.version !== 0) return;
+  const complex = ['object', 'array', 'xml', 'date'];
+  const hasLegacyReference = file.fields.some((field) => field.version === 0 && !field.embedded && field.kind === 'reference' && !(field.start >= start && field.start < end));
+  if (hasLegacyReference && (addsComplex || file.fields.some((field) => field.version === 0 && !field.embedded && field.start >= start && field.start < end && complex.includes(field.kind)))) {
+    throw new Error('此 AMF0 存档含对象引用，不能安全地改变其对象结构');
+  }
+}
+
+function arrayCount(parent, count) {
+  const bytes = parent.version === 3 || parent.embedded ? u29(count * 2 + 1) : u32(count);
+  return [{ start: parent.countStart, end: parent.countEnd, bytes }];
+}
+
+const isComplex = (kind) => ['object', 'array', 'xml', 'date'].includes(kind);
+
+export function canDeleteSolField(node) {
+  return ['root', 'named', 'dense'].includes(node?.slot);
+}
+
+export function canAddSolField(parent) {
+  return !parent || parent.namedEnd !== undefined || parent.denseCount !== undefined;
+}
+
+export function deleteSolField(file, node, parent) {
+  if (!canDeleteSolField(node)) throw new Error('此字段的结构由类或容器定义，无法删除');
+  const { entry: start, entryEnd: end = node.end } = node;
+  guardLegacyReferences(file, start, end);
+  const counts = node.slot === 'dense' ? arrayCount(parent, parent.denseCount - 1) : [];
+  return rewriteSol(file, { start, end, write: () => new Uint8Array() }, counts);
+}
+
+export function changeSolField(file, node, kind, value) {
+  const version = node.embedded ? 3 : node.version;
+  if (!availableSolTypes(version, node).includes(kind)) throw new Error('此字段无法转换为选中的类型');
+  if (kind === node.kind) {
+    const same = value instanceof Uint8Array ? value.length === node.value.length && value.every((byte, index) => byte === node.value[index]) : Object.is(value, node.value);
+    return !node.edit || same ? file : parseSol(exportSol(file, new Map([[node.id, value]])));
+  }
+  const { start, end } = node;
+  guardLegacyReferences(file, start, end, version === 0 && isComplex(kind));
+  return rewriteSol(file, { start, end, write: (context) => {
+    const bytes = version === 3 ? solValue3(context, kind, value) : solValue0(kind, value);
+    return node.embedded ? concat([byte(17), bytes]) : bytes;
+  } });
+}
+
+function makeMissing(part, remaining, kind, value) {
+  if (!remaining.length) return { name: part.name, kind, value };
+  const [next, ...rest] = remaining;
+  if (next.index && next.name !== '0') throw new Error('新数组从索引 0 开始');
+  if (!next.name) throw new Error('新增嵌套对象的字段名不能为空');
+  return { name: part.name, kind: next.index ? 'array' : 'object', children: [makeMissing(next, rest, kind, value)] };
+}
+
+export function addSolField(file, parts, kind, value) {
+  let fields = file.roots;
+  let parent;
+  for (const [index, part] of parts.entries()) {
+    const node = findMember(fields, part, parent);
+    if (node) {
+      if (index === parts.length - 1) throw new Error('这个路径已经有变量');
+      if (!node.children) throw new Error('路径经过一个无法容纳子字段的变量');
+      parent = node;
+      fields = node.children;
+      continue;
+    }
+    if (!canAddSolField(parent)) throw new Error('这个目录的结构由类或容器定义，无法直接新增');
+    const version = parent ? (parent.embedded ? 3 : parent.version) : file.version;
+    if (!availableSolTypes(version).includes(kind)) throw new Error(`AMF${version} 不支持这种类型`);
+    const field = makeMissing(part, parts.slice(index + 1), kind, value);
+    const dense = parent?.denseCount !== undefined && part.index;
+    if (dense && Number(part.name) !== parent.denseCount) throw new Error(`下一项的数组索引是 ${parent.denseCount}`);
+    if (!dense && (!part.name || (parent && parent.namedEnd === undefined))) throw new Error('请输入字段名，密集数组请用下一个数字索引');
+    const start = parent ? (dense ? parent.end : parent.namedEnd) : file.rootEnd;
+    guardLegacyReferences(file, start, start, version === 0 && isComplex(field.kind));
+    const counts = dense ? arrayCount(parent, parent.denseCount + 1) : [];
+    return rewriteSol(file, { start, end: start, write: (context) => {
+      const name = dense ? new Uint8Array() : version === 3 ? writeString3(context, part.name) : shortText(part.name);
+      const data = version === 3 ? solValue3(context, field.kind, field.value, field.children) : solValue0(field.kind, field.value, field.children);
+      return concat(parent ? [name, data] : [name, data, byte(0)]);
+    } }, counts);
+  }
+  throw new Error('请输入有效的字段路径');
 }
 
 export function sampleSol() {

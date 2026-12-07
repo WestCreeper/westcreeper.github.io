@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { exportSol, fieldInput, parseFieldInput, parseSol, sampleSol } from '../assets/js/sol-format.mjs';
+import {
+  addSolField, changeSolField, deleteSolField, exportSol, fieldInput, findSolField, parseFieldInput, parseSol, parseSolPath, sampleSol,
+} from '../assets/js/sol-format.mjs';
 
 function fixture(version, body) {
   const header = Buffer.from('00bf 00000000 5443534f000400000000 0004 74657374 00000000'.replaceAll(' ', ''), 'hex');
@@ -80,4 +82,60 @@ test('rejects truncated data, dangling AMF3 references and unknown externalizabl
   assert.throws(() => parseSol(sampleSol().slice(0, -1)), /不完整/);
   assert.throws(() => parseSol(fixture(3, '03 73 06 02 00')), /字符串引用/);
   assert.throws(() => parseSol(fixture(3, '03 78 0a 07 03 58 00')), /自定义序列化的类 X/);
+});
+
+test('AMF0 adds a named path with missing parents, edits the type and deletes an array item', () => {
+  const original = parseSol(sampleSol());
+  let file = addSolField(original, parseSolPath('progress.items[0]["key.with.dot"]'), 'boolean', true);
+  file = addSolField(file, parseSolPath('progress.items[1]'), 'number', 3.5);
+  const field = findSolField(file, '$.progress.items[0]["key.with.dot"]');
+  assert.equal(field.value, true);
+  file = changeSolField(file, field, 'string', '完成');
+  assert.equal(findSolField(file, 'progress.items[0]["key.with.dot"]').value, '完成');
+  const items = findSolField(file, 'progress.items');
+  file = deleteSolField(file, items.children[0], items);
+  assert.equal(findSolField(file, 'progress.items[0]').value, 3.5);
+  assert.equal(file.sizeMismatch, false);
+  assert.equal(findSolField(original, 'progress.items'), undefined);
+  assert.throws(() => addSolField(file, parseSolPath('progress.level'), 'number', 7), /已经有变量/);
+  assert.throws(() => addSolField(file, parseSolPath('progress.items[4]'), 'number', 7), /数组索引/);
+});
+
+test('AMF3 remaps string, object and trait references across inserts, deletes and type changes', () => {
+  const bytes = fixture(3, `
+    03 7a 09 03 01 04 01 00
+    03 73 06 07 6f6c64 00
+    04 04 07 00
+    03 61 0a 0b 01 04 03 09 73656c66 0a 02 01 00
+    03 78 0a 13 03 43 04 04 7f 00
+    03 79 0a 05 04 8100 00
+  `);
+  let file = parseSol(bytes);
+  const original = file;
+  file = addSolField(file, parseSolPath('z[1].flag'), 'boolean', true);
+  const access = (path) => findSolField(file, path);
+  assert.equal(access('z[1].flag').value, true);
+  assert.equal(access('a.self').target, access('a'));
+  assert.equal(access('x').children[0].name, 'old');
+  file = changeSolField(file, access('s'), 'integer', -1024);
+  assert.equal(access('s').value, -1024);
+  assert.equal(access('old').value, 7);
+  assert.equal(access('y').children[0].value, 128);
+  assert.throws(() => deleteSolField(file, access('x')), /类定义/);
+  file = deleteSolField(file, access('y'));
+  file = deleteSolField(file, access('z[1]'), access('z'));
+  file = deleteSolField(file, access('z'));
+  assert.equal(access('a.self').target, access('a'));
+  assert.equal(access('a').reference, 0);
+  assert.deepEqual(exportSol(original, new Map()), bytes);
+});
+
+test('protects AMF references and fixed members during structural changes', () => {
+  const legacy = parseSol(fixture(0, '0001 6f 03 000009 00 0001 72 07 0001 00'));
+  assert.throws(() => deleteSolField(legacy, legacy.roots[0]), /AMF0/);
+  assert.equal(addSolField(legacy, parseSolPath('extra'), 'boolean', true).roots.length, 3);
+  const modern = parseSol(fixture(3, '03 62 0c 05 00ff 00 03 72 0c 00 00 03 78 0a 13 03 43 03 61 04 01 00'));
+  assert.throws(() => changeSolField(modern, modern.roots[0], 'string', 'x'), /引用/);
+  assert.throws(() => deleteSolField(modern, modern.roots[2].children[0], modern.roots[2]), /结构/);
+  assert.throws(() => addSolField(modern, parseSolPath('x.new'), 'boolean', true), /结构/);
 });
