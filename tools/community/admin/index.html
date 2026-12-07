@@ -23,7 +23,9 @@
         ><button type="button" data-panel="cookies-panel" aria-pressed="false">
           饼干管理</button
         ><button type="button" data-panel="inbox-panel" aria-pressed="false">
-          邮件收件箱
+          邮件收件箱</button
+        ><button type="button" data-panel="sponsors-panel" aria-pressed="false">
+          赞助名单
         </button>
       </nav>
       <section id="moderation-panel" data-management-panel>
@@ -122,6 +124,42 @@
         <p id="inbox-status" role="status"></p>
         <div id="inbox-list"></div>
         <button id="inbox-more" hidden>再看 20 封</button>
+      </section>
+      <section id="sponsors-panel" data-management-panel hidden>
+        <div class="sponsor-toolbar">
+          <h2>赞助名单</h2>
+          <div class="actions">
+            <a href="https://westcreeper.com/sponsors/" target="_blank" rel="noopener">查看公开名单</a>
+            <button id="sponsors-add" type="button">新增赞助</button>
+          </div>
+        </div>
+        <form id="sponsors-search" class="search">
+          <label>搜索昵称、日期或留言<input type="search" name="q" maxlength="100" /></label>
+          <label>记录状态<select name="state">
+            <option value="active">公开记录</option>
+            <option value="deleted">已删除记录</option>
+          </select></label>
+          <button>搜索</button>
+        </form>
+        <p id="sponsors-status" role="status"></p>
+        <div id="sponsors-list"></div>
+        <button id="sponsors-more" type="button" hidden>再看 20 笔</button>
+        <dialog id="sponsors-dialog" class="sponsor-dialog" aria-labelledby="sponsors-dialog-title">
+          <h2 id="sponsors-dialog-title">新增赞助</h2>
+          <form id="sponsors-editor">
+            <label>公开昵称<input name="name" required maxlength="80" autocomplete="off" /></label>
+            <div class="sponsor-form-grid">
+              <label>赞助日期<input type="date" name="date" required /></label>
+              <label>金额（元）<input name="amount" required inputmode="decimal" maxlength="10" pattern="[0-9]{1,7}(\.[0-9]{1,2})?" /></label>
+            </div>
+            <label>公开留言<textarea name="message" rows="3" maxlength="1000"></textarea></label>
+            <p id="sponsors-editor-status" role="status"></p>
+            <div class="actions">
+              <button type="submit">保存</button>
+              <button id="sponsors-cancel" type="button">取消</button>
+            </div>
+          </form>
+        </dialog>
       </section>
       <footer>
         隐藏主帖也会收起公开回复。删除主帖会同时移除其回复，后台保留审计记录。编辑已公开内容将立即生效。昵称不代表经过身份认证。

@@ -117,18 +117,9 @@ GitHub Issues 留言接口、历史入口及旧版脚本已移除；停用社区
 
 赞助页面为 `/sponsors/`，入口文件是 `sponsors.html`。原 `/releases/` 地址会自动跳转到这里。游戏的在线游玩与 SWF 下载仍在各自的游戏详情页。
 
-编辑 `_data/sponsors.json`，为每笔赞助添加一条记录。首次数据来自提供的「赞助名单.xlsx」Sheet1，保留原有昵称（包括星号匿名）、日期、金额与留言，不合并同名记录。
+登录 [Cloudflare 审核后台](https://westcreeper-community.xiaoshuochyo.workers.dev/admin/)，切换到「赞助名单」即可新增、查询或编辑记录。删除会立即从公开名单移除，可在「已删除记录」恢复。公开名单直接从 Worker 读取，按日期倒序、年份分组，日常更新无需构建博客。
 
-```json
-{
-  "name": "展示昵称",
-  "date": "2026-09-10",
-  "amount": "5.00",
-  "message": "留言内容，没有则填空字符串"
-}
-```
-
-日期使用 `YYYY-MM-DD`；金额使用保留两位小数的字符串，避免显示精度变化。记录之间用逗号分隔，页面会自动按日期倒序、年份分组，更新记录数。不需要手工调整页面顺序。
+`_data/sponsors.json` 是迁移前的公开名单快照。D1 迁移 `0009_sponsors.sql` 将每笔原有赞助分别导入，包括匿名昵称和同名记录。上线顺序为先应用迁移，部署 Worker 并验证 `/api/sponsors`，再发布 GitHub Pages。
 
 替换 `assets/images/sponsor-payment.png` 可以更新赞助方式。保持两个收款码完整清晰；当前原图为 2160 × 1080，若更换尺寸，请同步修改页面中图片的 `width`、`height`。原始 Excel 不会作为公开下载文件发布。
 

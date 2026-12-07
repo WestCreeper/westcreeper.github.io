@@ -38,6 +38,7 @@ sqlite.exec(
     "utf8",
   ),
 );
+sqlite.exec(readFileSync(new URL("migrations/0009_sponsors.sql", import.meta.url), "utf8"));
 const statement = (sql, args = []) => ({
   bind(...params) {
     return statement(sql, params);
@@ -209,6 +210,54 @@ sqlite
   );
 const latest = () =>
   Number(sqlite.prepare("SELECT MAX(id) AS id FROM entries").get().id);
+
+test("sponsors migration preserves existing entries and public reads expose only display fields", async () => {
+  const legacy = JSON.parse(readFileSync(new URL("../../_data/sponsors.json", import.meta.url), "utf8"));
+  const original = sqlite.prepare("SELECT name,date,printf('%.2f',amount_cents/100.0) AS amount,message FROM sponsors ORDER BY id").all();
+  assert.deepEqual(original.map((item) => ({ ...item })), legacy);
+  const publicList = await call("/api/sponsors", { origin: "https://westcreeper.com" });
+  assert.equal(publicList.status, 200);
+  assert.equal(publicList.headers.get("Access-Control-Allow-Origin"), "https://westcreeper.com");
+  assert.equal(publicList.value.items.length, legacy.length);
+  assert.deepEqual(Object.keys(publicList.value.items[0]).sort(), ["amount", "date", "message", "name"]);
+  assert.equal((await call("/api/admin/sponsors")).status, 403);
+  const page = await call("/api/admin/sponsors", { admin: true });
+  assert.equal(page.value.items.length, 20);
+  const next = await call("/api/admin/sponsors?before=" + encodeURIComponent(page.value.next), { admin: true });
+  assert.equal(next.value.items.length, 20);
+  assert.ok(next.value.items.every(({ id }) => !page.value.items.some((item) => item.id === id)));
+});
+
+test("sponsors admin validates writes, deduplicates retries, and synchronizes edits, deletion and restore", async () => {
+  const route = "/api/admin/sponsors";
+  const draft = { name: "测试金额 %_", date: "2026-12-07", amount: "0.1", message: "合并前验证", create_key: crypto.randomUUID() };
+  const send = (path, data) => call(path, { admin: true, data });
+  assert.equal((await call(route, { data: draft })).status, 403);
+  assert.equal((await call(route, { admin: true, origin: "https://westcreeper.com", data: draft })).status, 403);
+  for (const invalid of [{ amount: "0.001" }, { amount: "0" }, { date: "2026-02-30" }])
+    assert.equal((await send(route, { ...draft, ...invalid })).status, 400);
+  assert.equal((await send(route, draft)).status, 201);
+  assert.equal((await send(route, draft)).status, 200);
+  assert.equal((await send(route, { ...draft, amount: "5" })).status, 409);
+  const search = "?q=" + encodeURIComponent("%_");
+  const { value } = await call(route + search, { admin: true });
+  assert.equal(value.items.length, 1);
+  const [item] = value.items;
+  assert.equal(item.amount, "0.10");
+  const entry = route + "/" + item.id;
+  const publicRecord = async () => (await call("/api/sponsors")).value.items.find(({ name }) => name === draft.name);
+  assert.equal((await publicRecord()).message, draft.message);
+  assert.equal((await send(entry, { ...draft, action: "edit", expected_revision: 1, amount: "99.19" })).status, 200);
+  assert.equal((await publicRecord()).amount, "99.19");
+  assert.equal((await send(entry, { action: "delete", expected_revision: 1 })).status, 409);
+  assert.equal((await send(entry, { action: "delete", expected_revision: 2 })).status, 200);
+  assert.equal(await publicRecord(), undefined);
+  const trash = await call(route + search + "&state=deleted", { admin: true });
+  assert.equal(trash.value.items[0].revision, 3);
+  assert.equal((await send(entry, { action: "restore", expected_revision: 3 })).status, 200);
+  assert.equal((await publicRecord()).amount, "99.19");
+});
+
 async function moderate(
   id,
   status,

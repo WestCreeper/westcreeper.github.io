@@ -286,6 +286,132 @@
     more.addEventListener("click", () => load(false));
     loaders[kind + "-panel"] = load;
   }
+
+  function setupSponsors() {
+    const path = "/api/admin/sponsors";
+    const search = $("#sponsors-search");
+    const list = $("#sponsors-list");
+    const status = $("#sponsors-status");
+    const more = $("#sponsors-more");
+    const dialog = $("#sponsors-dialog");
+    const editor = $("#sponsors-editor");
+    const editorStatus = $("#sponsors-editor-status");
+    let cursor;
+    let query;
+    let activeRequest = 0;
+    let editing;
+    let createKey;
+    let saving = false;
+
+    async function load(reset = true, notice = "") {
+      const requestId = ++activeRequest;
+      if (reset) query = new URLSearchParams(new FormData(search));
+      const params = new URLSearchParams(query);
+      if (!reset && cursor) params.set("before", cursor);
+      more.disabled = true;
+      status.textContent = notice || "正在读取赞助名单…";
+      try {
+        const result = await api(path + "?" + params);
+        if (requestId !== activeRequest) return;
+        if (reset) list.replaceChildren();
+        list.append(...result.items.map(card));
+        cursor = result.next;
+        more.hidden = !cursor;
+        status.textContent = [notice, list.children.length ? `已显示 ${list.children.length} 笔。` : "没有匹配的赞助记录。"].filter(Boolean).join(" ");
+      } catch (error) {
+        if (requestId !== activeRequest) return;
+        if (reset) {
+          list.replaceChildren();
+          cursor = null;
+          more.hidden = true;
+        }
+        status.textContent = [notice, error.message].filter(Boolean).join(" ");
+      } finally {
+        if (requestId === activeRequest) more.disabled = false;
+      }
+    }
+
+    function open(item) {
+      editing = item;
+      createKey = item ? null : crypto.randomUUID();
+      editor.reset();
+      editorStatus.textContent = "";
+      $("#sponsors-dialog-title").textContent = item ? "编辑赞助" : "新增赞助";
+      if (item) {
+        for (const field of ["name", "date", "amount", "message"]) editor.elements[field].value = item[field];
+      } else {
+        editor.elements.date.value = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Shanghai" });
+      }
+      dialog.showModal();
+    }
+
+    function card(item) {
+      const article = el("article");
+      const head = el("div");
+      head.className = "sponsor-record-head";
+      const meta = el("p", `${item.date} · ¥ ${item.amount}`);
+      meta.className = "meta";
+      head.append(el("h3", item.name), meta);
+      article.append(head);
+      const message = el("p", item.message || "未留言");
+      message.className = item.message ? "body" : "meta";
+      article.append(message);
+      const actions = el("div");
+      actions.className = "actions";
+      async function change(actionName) {
+        if (actionName === "delete" && !confirm(`从公开名单删除 ${item.name} 在 ${item.date} 的这笔赞助？可从「已删除记录」恢复。`)) return;
+        actions.querySelectorAll("button").forEach((button) => (button.disabled = true));
+        try {
+          const result = await api(`${path}/${item.id}`, { action: actionName, expected_revision: item.revision });
+          await load(true, result.message);
+        } catch (error) {
+          status.textContent = error.message;
+        } finally {
+          actions.querySelectorAll("button").forEach((button) => (button.disabled = false));
+        }
+      }
+      if (item.deleted_at === null) {
+        action(actions, "编辑", () => open(item));
+        action(actions, "删除", () => change("delete")).className = "danger";
+      } else {
+        action(actions, "恢复到公开名单", () => change("restore"));
+      }
+      article.append(actions);
+      return article;
+    }
+
+    $("#sponsors-add").addEventListener("click", () => open(null));
+    $("#sponsors-cancel").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("cancel", (event) => { if (saving) event.preventDefault(); });
+    editor.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (saving) return;
+      saving = true;
+      const values = Object.fromEntries(new FormData(editor));
+      const controls = [...editor.elements];
+      controls.forEach((control) => (control.disabled = true));
+      editorStatus.textContent = "正在保存…";
+      try {
+        const result = editing
+          ? await api(`${path}/${editing.id}`, { ...values, action: "edit", expected_revision: editing.revision })
+          : await api(path, { ...values, create_key: createKey });
+        dialog.close();
+        if (!editing) search.reset();
+        await load(true, result.message);
+      } catch (error) {
+        editorStatus.textContent = error.message;
+      } finally {
+        controls.forEach((control) => (control.disabled = false));
+        saving = false;
+      }
+    });
+    search.addEventListener("submit", (event) => { event.preventDefault(); load(); });
+    search.elements.state.addEventListener("change", () => load());
+    more.addEventListener("click", () => load(false));
+    return load;
+  }
+
+  loaders["sponsors-panel"] = setupSponsors();
   document.querySelectorAll("[data-panel]").forEach((button) =>
     button.addEventListener("click", () => {
       show(button.dataset.panel);

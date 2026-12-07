@@ -176,6 +176,48 @@ select:focus-visible {
   margin: 16px 0;
 }
 
+.sponsor-toolbar,
+.sponsor-record-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.sponsor-toolbar a {
+  color: var(--green);
+}
+.sponsor-record-head h3,
+.sponsor-record-head p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.sponsor-dialog {
+  width: min(520px, calc(100% - 32px));
+  padding: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.sponsor-dialog::backdrop {
+  background: #0007;
+}
+.sponsor-dialog h2 {
+  margin-top: 0;
+}
+.sponsor-dialog label {
+  margin-bottom: 12px;
+}
+.sponsor-dialog textarea {
+  min-height: 88px;
+}
+.sponsor-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 0 12px;
+}
+
 .avatar {
   width: 40px;
   height: 40px;

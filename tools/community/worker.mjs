@@ -12,6 +12,7 @@ import { verifyChallenge } from "./challenge.mjs";
 import { HttpError, fail, csv, json, number, text, body } from "./http.mjs";
 import gameIds from "./game-ids.json" with { type: "json" };
 import { authenticate } from "./auth.mjs";
+import { publicSponsors, sponsorsAdmin } from "./sponsors.mjs";
 const games = new Set(gameIds);
 const categories = ["feedback", "find", "chat"];
 const statuses = ["pending", "approved", "rejected", "hidden"];
@@ -46,6 +47,7 @@ async function parent(db, id, targetScope) {
   return p;
 }
 async function publicApi(request, env, url) {
+  if (url.pathname === "/api/sponsors") return publicSponsors(request, env.DB);
   if (url.pathname.startsWith("/api/identity/"))
     return identityApi(request, env, url);
   if (/^\/api\/entries\/\d+\/reactions$/.test(url.pathname))
@@ -174,6 +176,8 @@ async function publicApi(request, env, url) {
   );
 }
 async function adminApi(request, env, url, email) {
+  if (url.pathname === "/api/admin/sponsors" || url.pathname.startsWith("/api/admin/sponsors/"))
+    return sponsorsAdmin(request, env.DB, url, email);
   if (url.pathname.startsWith("/api/admin/inbox"))
     return inboxAdmin(request, env, url, email);
   if (url.pathname.startsWith("/api/admin/identities"))
