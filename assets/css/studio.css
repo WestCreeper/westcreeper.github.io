@@ -1114,6 +1114,30 @@ svg {
 .sol-table th:first-child { width: 40%; }
 .sol-table th:nth-child(2) { width: 15%; }
 .sol-table th:last-child { width: 100px; }
+.sol-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.sol-sort-icon {
+  flex: none;
+  opacity: 0.72;
+}
+.sol-sort-button:hover,
+.sol-table th[aria-sort] .sol-sort-button {
+  color: var(--green);
+}
+.sol-table th[aria-sort] .sol-sort-icon {
+  opacity: 1;
+}
 .sol-table tbody tr:has(.sol-item-name[aria-pressed="true"]) {
   background: var(--green-light);
 }

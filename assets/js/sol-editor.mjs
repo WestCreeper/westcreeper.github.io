@@ -2,6 +2,7 @@ import {
   addSolField, availableSolTypes, canAddSolField, canDeleteSolField, changeSolField, deleteSolField, fieldInput,
   fieldPath, findSolField, MAX_SOL_SIZE, parseSol, parseSolPath, parseSolValue, sampleSol, SOL_TYPES, solPathVersion,
 } from './sol-format.mjs?v=2';
+import { sortSolFields } from './sol-sort.mjs';
 
 const editor = document.querySelector('[data-sol-editor]');
 const find = (selector) => editor.querySelector(selector);
@@ -22,6 +23,9 @@ const previousPage = find('[data-sol-prev]');
 const nextPage = find('[data-sol-next]');
 const undoButton = find('[data-sol-undo]');
 const addButton = find('[data-sol-add]');
+const sortButtons = Array.from(editor.querySelectorAll('[data-sol-sort]'));
+const sortByMode = { list: null, directory: null };
+const sortedByMode = { list: null, directory: null };
 
 const BYTE_EDITOR_LIMIT = 65536;
 const kinds = { ...SOL_TYPES, vector: '向量', dictionary: '字典', entry: '键值对', reference: '引用', unsupported: '保留类型' };
@@ -169,6 +173,27 @@ function row(field) {
   return tr;
 }
 
+function sortFields(fields) {
+  const sort = sortByMode[mode];
+  for (const control of sortButtons) {
+    const heading = control.parentElement;
+    const direction = control.dataset.solSort === sort?.column ? sort.direction : '';
+    if (direction) heading.setAttribute('aria-sort', direction);
+    else heading.removeAttribute('aria-sort');
+    control.lastElementChild.textContent = direction === 'ascending' ? '↑' : direction === 'descending' ? '↓' : '↕';
+  }
+  if (!sort) return fields;
+  const cached = sortedByMode[mode];
+  if (cached?.source === fields && cached.sort === sort) return cached.fields;
+
+  const textKey = sort.column === 'type' ? (field) => kinds[field.kind] : (field) => {
+    return mode === 'directory' ? field.name : labels[field.id];
+  };
+  const ordered = sortSolFields(fields, sort, textKey);
+  sortedByMode[mode] = { source: fields, sort, fields: ordered };
+  return ordered;
+}
+
 function renderBrowser() {
   for (const toggle of editor.querySelectorAll('[data-sol-mode]')) {
     toggle.setAttribute('aria-pressed', String(toggle.dataset.solMode === mode));
@@ -179,7 +204,7 @@ function renderBrowser() {
   addButton.disabled = mode === 'directory' && Boolean(folder) && !canAddSolField(folder);
   addButton.title = addButton.disabled ? '此目录的结构由类或容器定义' : '';
   const query = filter.value.trim().toLocaleLowerCase();
-  const fields = mode === 'directory' ? folder?.children ?? file.roots : file.fields;
+  const fields = sortFields(mode === 'directory' ? folder?.children ?? file.roots : file.fields);
   const matched = query ? fields.filter((field) => (mode === 'directory' ? field.name : labels[field.id]).toLocaleLowerCase().includes(query)) : fields;
   const size = Number(pageSize.value);
   pageCount = Math.max(1, Math.ceil(matched.length / size));
@@ -441,6 +466,7 @@ function removeField(field) {
 
 function showFile(next, folderPath, selectPath, selectedId) {
   file = next;
+  sortedByMode.list = sortedByMode.directory = null;
   parents = [];
   labels = [];
   index(file.roots);
@@ -539,6 +565,16 @@ for (const toggle of editor.querySelectorAll('[data-sol-mode]')) {
   toggle.addEventListener('click', () => {
     if (mode === toggle.dataset.solMode) return;
     mode = toggle.dataset.solMode;
+    page = 1;
+    renderBrowser();
+  });
+}
+for (const control of sortButtons) {
+  control.addEventListener('click', () => {
+    const column = control.dataset.solSort;
+    const previous = sortByMode[mode];
+    const direction = previous?.column === column && previous.direction === 'ascending' ? 'descending' : 'ascending';
+    sortByMode[mode] = { column, direction };
     page = 1;
     renderBrowser();
   });

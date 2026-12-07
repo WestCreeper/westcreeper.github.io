@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   addSolField, changeSolField, deleteSolField, exportSol, fieldInput, findSolField, parseFieldInput, parseSol, parseSolPath, sampleSol,
 } from '../assets/js/sol-format.mjs';
+import { sortSolFields } from '../assets/js/sol-sort.mjs';
 
 function fixture(version, body) {
   const header = Buffer.from('00bf 00000000 5443534f000400000000 0004 74657374 00000000'.replaceAll(' ', ''), 'hex');
@@ -138,4 +139,30 @@ test('protects AMF references and fixed members during structural changes', () =
   assert.throws(() => changeSolField(modern, modern.roots[0], 'string', 'x'), /引用/);
   assert.throws(() => deleteSolField(modern, modern.roots[2].children[0], modern.roots[2]), /结构/);
   assert.throws(() => addSolField(modern, parseSolPath('x.new'), 'boolean', true), /结构/);
+});
+
+test('sorts paths naturally without changing the save field order', () => {
+  const fields = ['inventory[10]', 'inventory[2]', 'coins', 'inventory[1]'].map((name) => ({ name }));
+  const names = (direction) => sortSolFields(fields, { column: 'name', direction }, (field) => field.name).map((field) => field.name);
+  const ascending = ['coins', 'inventory[1]', 'inventory[2]', 'inventory[10]'];
+  assert.deepEqual(names('ascending'), ascending);
+  assert.deepEqual(names('descending'), ascending.slice().reverse());
+  assert.equal(fields[0].name, 'inventory[10]');
+});
+
+test('orders the current value by its native type, preserves ties, and leaves missing values last', () => {
+  const fields = [
+    { name: 'ten', kind: 'integer', value: 10 },
+    { name: 'negative', kind: 'number', value: -7.5 },
+    { name: 'empty', kind: 'undefined' },
+    { name: 'two', kind: 'integer', value: 2 },
+    { name: 'two also', kind: 'number', value: 2 },
+    { name: 'NaN', kind: 'number', value: NaN },
+    { name: 'unbounded', kind: 'number', value: Infinity },
+    { name: 'title 10', kind: 'string', value: '第10关' },
+    { name: 'title 2', kind: 'string', value: '第2关' },
+  ];
+  const names = (direction) => sortSolFields(fields, { column: 'value', direction }).map((field) => field.name);
+  assert.deepEqual(names('ascending'), ['negative', 'two', 'two also', 'ten', 'unbounded', 'title 2', 'title 10', 'empty', 'NaN']);
+  assert.deepEqual(names('descending'), ['title 10', 'title 2', 'unbounded', 'ten', 'two', 'two also', 'negative', 'empty', 'NaN']);
 });
