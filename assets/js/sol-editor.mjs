@@ -201,6 +201,7 @@ function renderBrowser() {
   pageInput.value = page;
   pageInput.max = pageCount;
   pageInput.disabled = pageCount === 1;
+  find('[data-sol-go]').disabled = pageCount === 1;
   find('[data-sol-page-count]').textContent = '/ ' + pageCount;
   previousPage.disabled = page <= 1;
   nextPage.disabled = page >= pageCount;
@@ -552,7 +553,8 @@ pageSize.addEventListener('change', () => {
 });
 previousPage.addEventListener('click', () => { page--; renderBrowser(); });
 nextPage.addEventListener('click', () => { page++; renderBrowser(); });
-pageInput.addEventListener('change', () => {
+find('[data-sol-page-jump]').addEventListener('submit', (event) => {
+  event.preventDefault();
   page = Math.trunc(Number(pageInput.value)) || 1;
   renderBrowser();
 });

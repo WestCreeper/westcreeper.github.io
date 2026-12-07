@@ -1190,6 +1190,9 @@ svg {
   min-height: 32px;
   font-size: 16px;
 }
+.sol-pagination .sol-jump {
+  font-size: 12px;
+}
 .sol-inspector {
   padding: 16px 18px 18px;
 }
