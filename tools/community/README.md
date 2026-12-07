@@ -8,6 +8,8 @@
 
 详细规则见 [身份方案](IDENTITY_PLAN.md)，邮件配置见 [邮件路由配置](EMAIL_ROUTING_SETUP.md)。
 
+页脚访问统计通过 `/api/site-stats` 读取和累计。上线时先应用 `0010_site_stats.sql` D1 迁移，再部署含 `SITE_STATS_LIMITER` 绑定的 Worker。浏览器生成随机标识保存在本站的本地存储中，D1 只保存用于去重的标识、总数与起算日期。存储不可用时只累加浏览量。IP 仅用于 Cloudflare 请求限流，公开读取只返回两项总数和起算日期。
+
 
 ## 研究结论
 

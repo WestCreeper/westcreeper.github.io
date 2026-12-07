@@ -825,6 +825,13 @@ svg {
   color: var(--muted);
   margin-top: 5px;
 }
+.footer-stats {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
 .footer-links {
   display: flex;
   flex-wrap: wrap;

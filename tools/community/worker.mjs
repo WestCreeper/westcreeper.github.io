@@ -13,6 +13,7 @@ import { HttpError, fail, csv, json, number, text, body } from "./http.mjs";
 import gameIds from "./game-ids.json" with { type: "json" };
 import { authenticate } from "./auth.mjs";
 import { publicSponsors, sponsorsAdmin } from "./sponsors.mjs";
+import { siteStats } from "./site-stats.mjs";
 const games = new Set(gameIds);
 const categories = ["feedback", "find", "chat"];
 const statuses = ["pending", "approved", "rejected", "hidden"];
@@ -48,6 +49,7 @@ async function parent(db, id, targetScope) {
 }
 async function publicApi(request, env, url) {
   if (url.pathname === "/api/sponsors") return publicSponsors(request, env.DB);
+  if (url.pathname === "/api/site-stats") return siteStats(request, env);
   if (url.pathname.startsWith("/api/identity/"))
     return identityApi(request, env, url);
   if (/^\/api\/entries\/\d+\/reactions$/.test(url.pathname))

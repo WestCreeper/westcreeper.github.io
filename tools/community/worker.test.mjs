@@ -39,7 +39,9 @@ sqlite.exec(
   ),
 );
 sqlite.exec(readFileSync(new URL("migrations/0009_sponsors.sql", import.meta.url), "utf8"));
+sqlite.exec(readFileSync(new URL("migrations/0010_site_stats.sql", import.meta.url), "utf8"));
 const statement = (sql, args = []) => ({
+  readOnly: sql.startsWith("SELECT "),
   bind(...params) {
     return statement(sql, params);
   },
@@ -66,7 +68,8 @@ const env = {
       sqlite.exec("BEGIN");
       try {
         const results = [];
-        for (const s of items) results.push(await s.run());
+        for (const s of items)
+          results.push(await (s.readOnly ? s.all() : s.run()));
         sqlite.exec("COMMIT");
         return results;
       } catch (e) {
@@ -82,6 +85,11 @@ const env = {
   IDENTITY_ENABLED: "true",
   IDENTITY_ORIGIN: "https://community.example.test",
   POST_LIMITER: {
+    async limit() {
+      return { success: true };
+    },
+  },
+  SITE_STATS_LIMITER: {
     async limit() {
       return { success: true };
     },
@@ -185,6 +193,32 @@ async function call(
   const value = await response.json().catch(() => null);
   return { status: response.status, value, headers: response.headers };
 }
+test("site stats count page views and deduplicate browsers across visits", async () => {
+  const path = "/api/site-stats";
+  const firstId = "00000000-0000-4000-8000-000000000001";
+  const secondId = "00000000-0000-4000-8000-000000000002";
+  const record = (visitorId, options = {}) => call(path, { data: { visitorId }, ...options });
+  assert.deepEqual((await call(path)).value, { pageViews: 0, uniqueVisitors: 0, since: null });
+
+  const first = await record(firstId);
+  assert.equal(first.status, 200);
+  assert.equal(first.value.pageViews, 1);
+  assert.equal(first.value.uniqueVisitors, 1);
+  assert.match(first.value.since, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(first.headers.get("Access-Control-Allow-Origin"), "https://westcreeper.com");
+
+  assert.equal((await record(firstId)).value.uniqueVisitors, 1);
+  assert.equal((await record(null)).value.uniqueVisitors, 1);
+  assert.equal((await record(secondId)).value.uniqueVisitors, 2);
+  assert.equal((await record("invalid")).status, 400);
+  assert.equal((await record(firstId, { origin: "https://example.com" })).status, 403);
+  const limiter = { async limit() { return { success: false }; } };
+  assert.equal((await record(firstId, { customEnv: { SITE_STATS_LIMITER: limiter } })).status, 429);
+
+  const totals = { pageViews: 4, uniqueVisitors: 2, since: first.value.since };
+  assert.deepEqual((await call(path)).value, totals);
+  assert.deepEqual((await call(path)).value, totals);
+});
 const draft = {
   scope: "board",
   category: "find",
