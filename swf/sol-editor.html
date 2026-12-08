@@ -5,11 +5,11 @@ permalink: /resources/sol-editor/
 description: 扫描本地目录，浏览和编辑 Flash 游戏的 AMF0 与 AMF3 存档，提供 Windows 离线版。
 ---
 <article class="container collection-page sol-page" data-sol-editor>
-  <div class="breadcrumbs" data-sol-web-only><a href="{{ '/' | relative_url }}">首页</a><span>/</span><a href="{{ '/resources/' | relative_url }}">工具与资源</a></div>
+  <div class="breadcrumbs"><a href="{{ '/' | relative_url }}">首页</a><span>/</span><a href="{{ '/resources/' | relative_url }}">工具与资源</a></div>
   <header class="page-intro sol-intro">
     <h1>Flash 存档编辑器</h1>
     <p>在列表或目录里查找、增删和编辑 <code>.sol</code> 存档变量。文件始终在你的设备上处理。</p>
-    <p class="sol-local-download" data-sol-web-only><a class="button" href="{{ '/assets/downloads/sol-editor-windows-x64.zip' | relative_url }}" download>{% include studio/icon.html name='download' %}下载 Windows 本地版</a><span>Windows 10/11 · 64 位 · 解压后离线运行</span></p>
+    <p class="sol-local-download"><a class="button" href="{{ '/assets/downloads/sol-editor-windows-x64.zip' | relative_url }}?v=2" download>{% include studio/icon.html name='download' %}下载 Windows 本地版</a><span>Windows 10/11 · 64 位 · Rust 原生应用，解压即用</span></p>
   </header>
   <section class="sol-file-panel" data-sol-drop aria-labelledby="sol-open-title">
     <span class="resource-icon">{% include studio/icon.html name='save' %}</span>
@@ -26,11 +26,10 @@ description: 扫描本地目录，浏览和编辑 Flash 游戏的 AMF0 与 AMF3 
     <div class="sol-scan-heading">
       <div>
         <h2 id="sol-scan-title">扫描本地存档</h2>
-        <p class="sol-hint" data-sol-scan-help>选择文件夹，递归查找其中的 .sol 文件。网页版显示相对于所选文件夹的路径。</p>
+        <p class="sol-hint">选择文件夹，递归查找其中的 .sol 文件。网页版显示相对于所选文件夹的路径。</p>
       </div>
       <div class="sol-actions">
         <input type="file" webkitdirectory multiple data-sol-scan-picker hidden>
-        <button type="button" class="button button-primary" data-sol-scan-default hidden>扫描常见存档目录</button>
         <button type="button" class="button" data-sol-scan-folder>选择文件夹扫描</button>
       </div>
     </div>
@@ -122,7 +121,7 @@ description: 扫描本地目录，浏览和编辑 Flash 游戏的 AMF0 与 AMF3 
       <summary>SOL 格式与兼容范围</summary>
       <p>Flash 的本地共享对象在文件头记录 <code>TCSO</code> 标记、存档名称和 AMF 版本，后面是带名字的二进制字段。AMF0 和 AMF3 都能保存嵌套数据，AMF3 还使用引用表保存重复字符串、对象和类定义。</p>
       <p>可增删根变量、对象的动态字段和数组元素。密集数组删除后会重排后续索引，新增从末尾追加。类定义中的固定字段、定型向量和仍被其他字段引用的对象受格式约束。游戏自行压缩、加密或校验的数据仍由游戏定义。</p>
-      <p class="sol-references" data-sol-web-only><a href="https://github.com/ruffle-rs/rust-flash-lso">Ruffle 的 LSO 解析器</a><a href="https://ossrs.io/lts/en-us/assets/files/amf0_spec_121207-ac97fd4db9408706cd816b681ca3918c.pdf">Adobe AMF0 规范</a><a href="https://ossrs.net/lts/en-us/assets/files/amf3_spec_121207-5ec039969edc9d9b7cd53607ec3253d9.pdf">Adobe AMF3 规范</a></p>
+      <p class="sol-references"><a href="https://github.com/ruffle-rs/rust-flash-lso">Ruffle 的 LSO 解析器</a><a href="https://ossrs.io/lts/en-us/assets/files/amf0_spec_121207-ac97fd4db9408706cd816b681ca3918c.pdf">Adobe AMF0 规范</a><a href="https://ossrs.net/lts/en-us/assets/files/amf3_spec_121207-5ec039969edc9d9b7cd53607ec3253d9.pdf">Adobe AMF3 规范</a></p>
     </details>
   </section>
 </article>

@@ -1024,12 +1024,6 @@ svg {
   justify-content: end;
   margin-top: 10px;
 }
-.sol-desktop [data-sol-web-only] {
-  display: none;
-}
-.sol-desktop .sol-intro {
-  padding-top: 0;
-}
 .sol-actions,
 .sol-workspace-bar,
 .sol-fields-heading,

@@ -3,7 +3,7 @@ import {
   fieldPath, findSolField, MAX_SOL_SIZE, parseSol, parseSolPath, parseSolValue, SOL_TYPES, solPathVersion,
 } from './sol-format.mjs?v=2';
 import { sortSolFields } from './sol-sort.mjs';
-import { mountSolScanner } from './sol-scan.mjs';
+import { mountSolScanner } from './sol-scan.mjs?v=2';
 
 const editor = document.querySelector('[data-sol-editor]');
 const find = (selector) => editor.querySelector(selector);

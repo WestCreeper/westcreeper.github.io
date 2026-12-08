@@ -46,33 +46,11 @@ export async function scanSolDirectory(root) {
   return result;
 }
 
-function desktopBridge(webview) {
-  let sequence = 0;
-  const pending = new Map();
-  webview.addEventListener('message', ({ data }) => {
-    const job = pending.get(data?.request);
-    if (!job) return;
-    pending.delete(data.request);
-    if (data.error) job.reject(new Error(data.error));
-    else job.resolve(data.value);
-  });
-  return (action, id) => new Promise((resolve, reject) => {
-    const request = ++sequence;
-    pending.set(request, { resolve, reject });
-    try { webview.postMessage({ request, action, id }); }
-    catch (error) {
-      pending.delete(request);
-      reject(error);
-    }
-  });
-}
-
 export function mountSolScanner(editor, openFile) {
   const panel = editor.querySelector('[data-sol-scanner]');
   if (!panel) return;
   const get = (name) => panel.querySelector(`[data-sol-scan-${name}]`);
   const folder = get('folder');
-  const defaults = get('default');
   const picker = get('picker');
   const status = get('status');
   const filter = panel.querySelector('#sol-scan-filter');
@@ -81,8 +59,6 @@ export function mountSolScanner(editor, openFile) {
   const range = get('range');
   const previous = get('prev');
   const next = get('next');
-  const native = document.documentElement.classList.contains('sol-desktop') && window.chrome?.webview;
-  const desktop = native ? desktopBridge(native) : null;
   const compare = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' });
   let files = [];
   let page = 1;
@@ -108,18 +84,10 @@ export function mountSolScanner(editor, openFile) {
   }
 
   async function load(entry) {
-    if (desktop) {
-      return openFile({ name: entry.name, size: entry.size, async arrayBuffer() {
-        const response = await fetch(`/saves/${entry.id}`, { cache: 'no-store' });
-        if (!response.ok) throw new Error('文件已移动、无法读取或超过大小上限。请重新扫描。');
-        return response.arrayBuffer();
-      } });
-    }
     return openFile(entry.source || await entry.getFile());
   }
 
   async function locate(entry) {
-    if (desktop) return desktop('reveal', entry.id);
     if (navigator.clipboard?.writeText) {
       try {
         await navigator.clipboard.writeText(entry.directory);
@@ -143,7 +111,7 @@ export function mountSolScanner(editor, openFile) {
       row.insertCell().textContent = entry.directory;
       const actions = document.createElement('div');
       actions.className = 'sol-row-actions';
-      actions.append(action('编辑', () => load(entry)), action(desktop ? '打开所在文件夹' : '复制目录', () => locate(entry)));
+      actions.append(action('编辑', () => load(entry)), action('复制目录', () => locate(entry)));
       row.insertCell().append(actions);
       content.append(row);
     }
@@ -156,7 +124,7 @@ export function mountSolScanner(editor, openFile) {
   async function scan(task) {
     if (busy) return;
     busy = true;
-    defaults.disabled = folder.disabled = true;
+    folder.disabled = true;
     const previousStatus = status.textContent;
     say('正在扫描 .sol 文件…');
     try {
@@ -173,19 +141,13 @@ export function mountSolScanner(editor, openFile) {
       say(error.name === 'AbortError' ? previousStatus : '无法扫描目录。' + error.message);
     } finally {
       busy = false;
-      defaults.disabled = folder.disabled = false;
+      folder.disabled = false;
     }
   }
 
   panel.hidden = false;
-  if (desktop) {
-    defaults.hidden = false;
-    get('help').textContent = '扫描 Flash Player、Ruffle 和旧版浏览器的常见存档目录，也可以选择游戏的安装或备份目录。';
-    defaults.addEventListener('click', () => scan(() => desktop('scan-defaults')));
-  }
   folder.addEventListener('click', () => {
-    if (desktop) scan(() => desktop('scan-folder'));
-    else if (window.showDirectoryPicker) scan(async () => scanSolDirectory(await window.showDirectoryPicker({ mode: 'read' })));
+    if (window.showDirectoryPicker) scan(async () => scanSolDirectory(await window.showDirectoryPicker({ mode: 'read' })));
     else picker.click();
   });
   picker.addEventListener('change', () => {
