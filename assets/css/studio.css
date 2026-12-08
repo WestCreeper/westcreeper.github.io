@@ -985,6 +985,51 @@ svg {
 .sol-file-info p {
   margin-top: 4px;
 }
+.sol-intro .sol-local-download,
+.sol-scan-heading,
+.sol-scan-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.sol-intro .sol-local-download {
+  margin-top: 14px;
+  max-width: none;
+  font-size: 13px;
+}
+.sol-scan {
+  margin-top: 14px;
+  padding: 16px clamp(12px, 2vw, 22px);
+}
+.sol-scan-heading {
+  justify-content: space-between;
+}
+.sol-scan-heading p,
+.sol-scan-status {
+  margin: 4px 0 0;
+}
+.sol-scan input[type="search"] {
+  max-width: 330px;
+  margin: 14px 0 8px;
+}
+.sol-scan-table td {
+  overflow-wrap: anywhere;
+}
+.sol-scan-table td:nth-child(2) {
+  color: var(--muted);
+  user-select: text;
+}
+.sol-scan-pages {
+  justify-content: end;
+  margin-top: 10px;
+}
+.sol-desktop [data-sol-web-only] {
+  display: none;
+}
+.sol-desktop .sol-intro {
+  padding-top: 0;
+}
 .sol-actions,
 .sol-workspace-bar,
 .sol-fields-heading,
@@ -1121,6 +1166,9 @@ svg {
 .sol-table th:first-child { width: 40%; }
 .sol-table th:nth-child(2) { width: 15%; }
 .sol-table th:last-child { width: 100px; }
+.sol-scan-table th:first-child { width: 26%; }
+.sol-scan-table th:nth-child(2) { width: auto; }
+.sol-scan-table th:last-child { width: 145px; }
 .sol-sort-button {
   display: inline-flex;
   align-items: center;

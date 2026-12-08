@@ -3,6 +3,7 @@ import {
   fieldPath, findSolField, MAX_SOL_SIZE, parseSol, parseSolPath, parseSolValue, SOL_TYPES, solPathVersion,
 } from './sol-format.mjs?v=2';
 import { sortSolFields } from './sol-sort.mjs';
+import { mountSolScanner } from './sol-scan.mjs';
 
 const editor = document.querySelector('[data-sol-editor]');
 const find = (selector) => editor.querySelector(selector);
@@ -528,13 +529,19 @@ async function openFile(selectedFile) {
   try {
     if (selectedFile.size > MAX_SOL_SIZE) throw new Error('存档超过 32 MB 上限');
     const bytes = new Uint8Array(await selectedFile.arrayBuffer());
-    if (currentLoad === loadId) load(bytes, selectedFile.name);
+    if (currentLoad !== loadId) return;
+    if (bytes.byteLength > MAX_SOL_SIZE) throw new Error('存档超过 32 MB 上限');
+    load(bytes, selectedFile.name);
+    return true;
   } catch (exception) {
     if (currentLoad === loadId) notifyError('无法打开存档。' + exception.message);
   }
 }
 
 find('[data-sol-controls]').hidden = false;
+mountSolScanner(editor, async (source) => {
+  if (await openFile(source)) workspace.scrollIntoView({ block: 'start' });
+});
 find('[data-sol-open]').addEventListener('click', () => picker.click());
 picker.addEventListener('change', () => {
   openFile(picker.files[0]);
