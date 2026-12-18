@@ -1,3 +1,15 @@
+- id: siegius-hd
+  title: Siegius HD 简体中文版
+  original_title: Siegius HD
+  language: 汉化版
+  translated: true
+  author: Sky9 Games
+  html_url: https://games.westcreeper.com/games/Siegius_HD_CN.html
+  cover: /swf/games/siegius-hd/thumbnail.png
+  source: https://sky9games.com/play/siegius/
+  description: 走上罗马与高卢的战场，派矿工采金，指挥军团推进。等双方打得不可开交时，野猪也要参战了。
+  tags:
+  - 策略
 - id: the-heist-2
   title: 大劫案 2
   original_title: The Heist 2

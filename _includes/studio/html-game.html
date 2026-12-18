@@ -1,0 +1,36 @@
+<section class="player-shell html-game" aria-label="{{ game.title | escape }}在线游玩">
+  <div class="player-stage" style="aspect-ratio:16/9;width:100%">
+    <img class="player-backdrop" src="{{ game.cover | relative_url }}" alt="">
+    <div class="player-launch">
+      <h2>{{ game.title | escape }}</h2>
+      <button type="button" class="button button-primary" data-html-start>{% include studio/icon.html name='play' %}开始游戏</button>
+      <small>首次加载约 94 MB，建议连接 Wi-Fi 后游玩。</small>
+    </div>
+    <iframe class="player-mount" hidden title="{{ game.title | escape }}" style="width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen sandbox="allow-scripts allow-same-origin allow-downloads allow-modals"></iframe>
+  </div>
+</section>
+<p class="player-message">
+  <a data-html-url href="{{ game.html_url | escape }}" target="_blank" rel="noopener noreferrer">在新窗口打开中文版 {% include studio/icon.html name='external' %}</a>
+  {% if game.source and game.source != '' %} · <a href="{{ game.source | escape }}" target="_blank" rel="noopener noreferrer">英文原作 · {{ game.author | escape }} {% include studio/icon.html name='external' %}</a>{% endif %}
+</p>
+<script>
+(() => {
+  const shell = document.querySelector(".html-game");
+  const link = document.querySelector("[data-html-url]");
+  const frame = shell.querySelector("iframe");
+  const start = shell.querySelector("[data-html-start]");
+  const played = () => window.WCGameLibrary?.played({{ game.id | jsonify }});
+  link.addEventListener("click", played);
+  start.addEventListener("click", () => {
+    start.disabled = true;
+    start.textContent = "正在加载游戏…";
+    frame.addEventListener("load", () => {
+      shell.querySelector(".player-launch").hidden = true;
+      frame.hidden = false;
+      frame.focus();
+      played();
+    }, {once: true});
+    frame.src = link.href;
+  }, {once: true});
+})();
+</script>
